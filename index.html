@@ -11,7 +11,7 @@
   <link id="dynamic_favicon" rel="icon" type="image/png" href="./icon-192.png">
   <link id="dynamic_apple_icon" rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <title>스마트 월급·퇴직금 계산기 v10.1</title>
+  <title>스마트 월급·퇴직금 계산기 v10.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -219,17 +219,17 @@
                 <div class="bg-sky-50/80 p-2 rounded-xl border border-sky-200">
                   <label class="text-[9.5px] font-extrabold text-sky-950 block mb-0.5 nowrap">1. 급여 (근로급여)</label>
                   <span class="text-[8px] font-bold text-sky-700 block mb-1 nowrap">퇴직금 3개월평균 직결</span>
-                  <input type="number" inputmode="numeric" id="input_exact_wage" step="10" placeholder="자동계산" oninput="App.onExtraInput()" class="w-full p-1 border border-sky-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                  <input type="text" inputmode="numeric" autocomplete="off" id="input_exact_wage" placeholder="자동계산" oninput="App.onExtraInput(this)" class="w-full p-1 border border-sky-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
                 </div>
                 <div class="bg-indigo-50/80 p-2 rounded-xl border border-indigo-200">
                   <label class="text-[9.5px] font-extrabold text-indigo-950 block mb-0.5 nowrap">2. 상여 (상여·성과)</label>
                   <span class="text-[8px] font-bold text-indigo-700 block mb-1 nowrap">연봉합산·퇴직금제외</span>
-                  <input type="number" inputmode="numeric" id="input_exact_bonus" step="10" placeholder="자동계산" oninput="App.onExtraInput()" class="w-full p-1 border border-indigo-300 rounded-lg font-black text-right bg-white text-indigo-900 text-[11px] tnum">
+                  <input type="text" inputmode="numeric" autocomplete="off" id="input_exact_bonus" placeholder="자동계산" oninput="App.onExtraInput(this)" class="w-full p-1 border border-indigo-300 rounded-lg font-black text-right bg-white text-indigo-900 text-[11px] tnum">
                 </div>
                 <div class="bg-emerald-50/80 p-2 rounded-xl border border-emerald-300">
                   <label class="text-[9.5px] font-extrabold text-emerald-950 block mb-0.5 nowrap">3. 차감지급액(세후)</label>
                   <span class="text-[8px] font-bold text-emerald-700 block mb-1 nowrap">지급현황표 세후금액</span>
-                  <input type="number" inputmode="numeric" id="input_exact_net" step="10" placeholder="자동계산" oninput="App.onExtraInput()" class="w-full p-1 border border-emerald-400 rounded-lg font-black text-right bg-white text-emerald-900 text-[11px] tnum">
+                  <input type="text" inputmode="numeric" autocomplete="off" id="input_exact_net" placeholder="자동계산" oninput="App.onExtraInput(this)" class="w-full p-1 border border-emerald-400 rounded-lg font-black text-right bg-white text-emerald-900 text-[11px] tnum">
                 </div>
               </div>
 
@@ -247,19 +247,19 @@
                 <div class="grid grid-cols-2 gap-1.5">
                   <div>
                     <label class="text-[8.8px] font-extrabold text-rose-950 block mb-0.5 nowrap">건강보험 (장기요양 포함)</label>
-                    <input type="number" inputmode="numeric" id="input_ins_health" step="10" placeholder="건강보험 입력" oninput="App.onExtraInput()" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_ins_health" placeholder="건강보험 입력" oninput="App.onExtraInput(this)" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
                   </div>
                   <div>
                     <label class="text-[8.8px] font-extrabold text-rose-950 block mb-0.5 nowrap">국민연금</label>
-                    <input type="number" inputmode="numeric" id="input_ins_pension" step="10" placeholder="국민연금 입력" oninput="App.onExtraInput()" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_ins_pension" placeholder="국민연금 입력" oninput="App.onExtraInput(this)" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
                   </div>
                   <div>
                     <label class="text-[8.8px] font-extrabold text-rose-950 block mb-0.5 nowrap">고용보험</label>
-                    <input type="number" inputmode="numeric" id="input_ins_emp" step="10" placeholder="고용보험 입력" oninput="App.onExtraInput()" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_ins_emp" placeholder="고용보험 입력" oninput="App.onExtraInput(this)" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
                   </div>
                   <div>
                     <label class="text-[8.8px] font-extrabold text-rose-950 block mb-0.5 nowrap">주택자금상환 (이자 제외)</label>
-                    <input type="number" inputmode="numeric" id="input_ins_loan" step="10" placeholder="사내대출 원금만" oninput="App.onExtraInput()" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_ins_loan" placeholder="사내대출 원금만" oninput="App.onExtraInput(this)" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
                   </div>
                 </div>
                 <div class="text-[8.5px] font-bold text-rose-700 leading-snug tracking-tight bg-rose-100/70 border border-rose-200/80 rounded-lg px-2 py-1">
@@ -281,7 +281,7 @@
                   <label class="text-[9.5px] font-extrabold text-blue-950">1. 당월 기본급(기본급 변동 시 수정바람)(자동이월)</label>
                   <span id="badge_month_base_state" class="text-[8px] font-bold text-blue-600 shrink-0">이전달 유지</span>
                 </div>
-                <input type="number" inputmode="numeric" id="input_month_base_pay" step="1000" placeholder="기본급 입력(이후 자동이월)" oninput="App.onExtraInput()" class="w-full p-1 border border-blue-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
+                <input type="text" inputmode="numeric" autocomplete="off" id="input_month_base_pay" placeholder="기본급 입력(이후 자동이월)" oninput="App.onExtraInput(this)" class="w-full p-1 border border-blue-300 rounded-lg font-black text-right bg-white text-slate-900 text-[11px] tnum">
               </div>
 
               <!-- 2. 소급분 반영 -->
@@ -293,11 +293,11 @@
                 <div class="grid grid-cols-2 gap-1.5 text-xs">
                   <div>
                     <label class="text-[9px] font-extrabold text-amber-900 block mb-0.5 nowrap">소급분(지급 · 세전)</label>
-                    <input type="number" inputmode="numeric" id="input_retro_gross" step="10" placeholder="0 (평소 공란)" oninput="App.onExtraInput()" class="w-full p-1 border border-amber-300 rounded-lg font-black text-right bg-white text-amber-950 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_retro_gross" placeholder="0 (평소 공란)" oninput="App.onExtraInput(this, true)" class="w-full p-1 border border-amber-300 rounded-lg font-black text-right bg-white text-amber-950 text-[11px] tnum">
                   </div>
                   <div>
                     <label class="text-[9px] font-extrabold text-rose-800 block mb-0.5 nowrap">소급분(공제 · 세금등)</label>
-                    <input type="number" inputmode="numeric" id="input_retro_ded" step="10" placeholder="0 (평소 공란)" oninput="App.onExtraInput()" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-rose-900 text-[11px] tnum">
+                    <input type="text" inputmode="numeric" autocomplete="off" id="input_retro_ded" placeholder="0 (평소 공란)" oninput="App.onExtraInput(this, true)" class="w-full p-1 border border-rose-300 rounded-lg font-black text-right bg-white text-rose-900 text-[11px] tnum">
                   </div>
                 </div>
               </div>
@@ -368,11 +368,11 @@
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div>
               <label class="block text-[10px] font-bold text-slate-600 mb-0.5">인상 전 기본급 (원)</label>
-              <input type="number" inputmode="numeric" id="retro_old_base" value="0" step="1000" oninput="App.onRetroSimInput()" class="w-full p-1.5 border border-slate-300 rounded-xl font-black text-right bg-slate-50">
+              <input type="text" inputmode="numeric" autocomplete="off" id="retro_old_base" value="" placeholder="0" oninput="App.onRetroSimInput(this)" class="w-full p-1.5 border border-slate-300 rounded-xl font-black text-right bg-slate-50 tnum">
             </div>
             <div>
               <label class="block text-[10px] font-bold text-emerald-800 mb-0.5">인상 후 기본급 (원)</label>
-              <input type="number" inputmode="numeric" id="retro_new_base" value="0" step="1000" oninput="App.onRetroSimInput()" class="w-full p-1.5 border-2 border-emerald-500 rounded-xl font-black text-right bg-white text-emerald-900">
+              <input type="text" inputmode="numeric" autocomplete="off" id="retro_new_base" value="" placeholder="0" oninput="App.onRetroSimInput(this)" class="w-full p-1.5 border-2 border-emerald-500 rounded-xl font-black text-right bg-white text-emerald-900 tnum">
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
@@ -466,6 +466,7 @@
           </div>
         </div>
       </div>
+
       <!-- TAB 4: 수당 단가표 -->
       <div id="tab_rates" class="hidden space-y-2.5 px-2 pt-2">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
@@ -507,11 +508,11 @@
           </div>
           <div class="space-y-1.5 text-xs">
             <div class="flex items-center justify-between gap-1 nowrap">
-              <label class="text-[10.5px] font-extrabold text-sky-300 truncate">🔑 내 깃허브 열쇠 번호 (ghp_...)</label>
+              <label class="text-[10.5px] font-extrabold text-sky-300 truncate">🔑 내 깃허브 액세스 열쇠</label>
               <a href="https://github.com/settings/tokens/new?description=My_Pay_Vault&scopes=gist" target="_blank" class="shrink-0 text-[9.5px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-lg shadow-sm">🔗 열쇠 10초 발급 ↗</a>
             </div>
             <div class="flex items-center gap-1.5">
-              <input type="password" id="input_gh_token" placeholder="ghp_ 로 시작하는 열쇠 붙여넣기" oninput="App.saveGithubToken()" onchange="App.saveGithubToken()" class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-600 text-white font-mono text-xs">
+              <input type="password" id="input_gh_token" placeholder="깃허브 개인 열쇠 붙여넣기" oninput="App.saveGithubToken()" onchange="App.saveGithubToken()" class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-600 text-white font-mono text-xs">
               <button onclick="App.toggleTokenVisibility()" class="shrink-0 px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-[10px] font-bold text-slate-300">보기</button>
             </div>
           </div>
@@ -637,7 +638,7 @@
               </div>
               <div class="col-span-6">
                 <label class="text-[9px] font-extrabold text-rose-900 block mb-0.5">차감할 금액 직접 입력 (원)</label>
-                <input type="number" inputmode="numeric" id="modal_pay_ded_input" step="100" placeholder="예: 42000, 50000" class="w-full p-1.5 rounded-xl border border-rose-300 bg-white font-black text-right text-rose-900 text-xs box-border tnum">
+                <input type="text" inputmode="numeric" autocomplete="off" id="modal_pay_ded_input" placeholder="예: 42,000, 50,000" oninput="App.formatMoneyInputEl(this)" class="w-full p-1.5 rounded-xl border border-rose-300 bg-white font-black text-right text-rose-900 text-xs box-border tnum">
               </div>
             </div>
             <div class="grid grid-cols-4 gap-1 text-[10px] font-extrabold">
@@ -655,23 +656,23 @@
               <input type="text" id="modal_comphol_name" maxlength="10" oninput="App.updateCompHolBtnLabel()" placeholder="휴일명(비우면 약정휴일)" class="w-[44%] py-2 px-2 rounded-xl border border-rose-300 bg-white font-bold text-slate-800 text-[10.5px] box-border">
               <button id="btn_company_holiday" onclick="App.toggleCompanyHoliday()" class="flex-1 py-2 px-2 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-700 font-black text-[11px] truncate active:scale-95 transition">🎉 약정·임시휴일 지정</button>
             </div>
-            <button onclick="App.applyDay('GONGGA',0)" class="py-2 px-2 rounded-xl border-2 border-sky-400 bg-sky-50 text-sky-800 font-black text-[11px] truncate active:scale-95 transition">🏥 유급공가(검진·경조)</button>
-            <button onclick="App.applyDay('REQ_EDU',0)" class="py-2 px-2 rounded-xl border-2 border-teal-400 bg-teal-50 text-teal-900 font-black text-[11px] truncate active:scale-95 transition">🏫 필수교육(09~18시)</button>
+            <button id="btn_work_gongga" onclick="App.applyDay('GONGGA',0)" class="py-2 px-2 rounded-xl border border-sky-300 bg-white text-sky-800 font-extrabold text-[11px] truncate active:scale-95 transition">🏥 유급공가(검진·경조)</button>
+            <button id="btn_work_req_edu" onclick="App.applyDay('REQ_EDU',0)" class="py-2 px-2 rounded-xl border border-teal-300 bg-white text-teal-900 font-extrabold text-[11px] truncate active:scale-95 transition">🏫 필수교육(09~18시)</button>
           </div>
 
           <div class="bg-red-50/60 p-2.5 rounded-2xl border border-red-200 w-full box-border">
             <div class="flex items-center justify-between gap-1 mb-1.5"><span class="font-extrabold text-red-900 text-xs">☀️ 주간특근 (배지 '초')</span><span class="text-[9.5px] font-bold text-red-600">평일·주말 특근</span></div>
             <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-              <button onclick="App.applyDay('HOLIDAY',12,'DAY')" class="py-2 rounded-xl bg-red-600 text-white font-black shadow-sm">☀️ 주간 12h 특근</button>
-              <button onclick="App.applyDay('HOLIDAY',8,'DAY')" class="py-2 rounded-xl bg-rose-500 text-white font-black shadow-sm">☀️ 주간 8h 특근</button>
+              <button id="btn_hol_day_12" onclick="App.applyDay('HOLIDAY',12,'DAY')" class="py-2 rounded-xl bg-white border-2 border-red-300 text-red-700 font-extrabold active:scale-95 transition">☀️ 주간 12h 특근</button>
+              <button id="btn_hol_day_8" onclick="App.applyDay('HOLIDAY',8,'DAY')" class="py-2 rounded-xl bg-white border-2 border-rose-300 text-rose-700 font-extrabold active:scale-95 transition">☀️ 주간 8h 특근</button>
             </div>
             <div id="modal_day_hol_btns" class="grid grid-cols-5 gap-1 text-[11px]"></div>
           </div>
           <div class="bg-purple-50/70 p-2.5 rounded-2xl border border-purple-200 w-full box-border">
             <div class="flex items-center justify-between gap-1 mb-1.5"><span class="font-extrabold text-purple-950 text-xs">🌙 야간특근 (배지 '야')</span><span class="text-[9.5px] font-bold text-purple-700">야간가산 포함</span></div>
             <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-              <button onclick="App.applyDay('HOLIDAY',12,'NIGHT')" class="py-2 rounded-xl bg-purple-700 text-yellow-200 font-black shadow-sm">🌙 야간 12h 특근</button>
-              <button onclick="App.applyDay('HOLIDAY',8,'NIGHT')" class="py-2 rounded-xl bg-purple-600 text-white font-black shadow-sm">🌙 야간 8h 특근</button>
+              <button id="btn_hol_night_12" onclick="App.applyDay('HOLIDAY',12,'NIGHT')" class="py-2 rounded-xl bg-white border-2 border-purple-300 text-purple-800 font-extrabold active:scale-95 transition">🌙 야간 12h 특근</button>
+              <button id="btn_hol_night_8" onclick="App.applyDay('HOLIDAY',8,'NIGHT')" class="py-2 rounded-xl bg-white border-2 border-purple-300 text-purple-800 font-extrabold active:scale-95 transition">🌙 야간 8h 특근</button>
             </div>
             <div id="modal_night_hol_btns" class="grid grid-cols-5 gap-1 text-[11px]"></div>
           </div>
@@ -756,7 +757,6 @@
           try {
             const fmt = new Intl.DateTimeFormat(loc, { month: 'numeric', day: 'numeric', timeZone: 'Asia/Seoul' });
             const getMD = (y, m, d) => {
-              /* UTC 03:00 = 전 세계 어디서 접속해도 무조건 한국시간(KST) 정오 12:00 */
               const parts = fmt.formatToParts(new Date(Date.UTC(y, m - 1, d, 3, 0, 0)));
               return {
                 m: parts.find(p => p.type === 'month')?.value || '',
@@ -849,7 +849,7 @@
         const mayKey = this.fmt(year, 5, 1);
         if (!map[mayKey]) map[mayKey] = '근로자의날';
 
-        /* 2026년 이후 정기 법정 선거일 자동 계산 (공직선거법 제34조: 총선 4/9 이후·지선 5/31 이후 첫 수요일) */
+        /* 2026년 이후 정기 법정 선거일 자동 계산 */
         if (year >= 2026) {
           const resolveWedElection = (startM, startD, label) => {
             let cur = this.addDays(year, startM, startD, 0);
@@ -949,6 +949,55 @@
 
       summaryCache: {},
       currentGridCells: [],
+
+      /* [3번 수정] 금액 천 단위 콤마 포맷 · 커서 위치 보정 · 숫자 파싱 유틸리티 */
+      formatMoneyStr(val, allowNeg = false) {
+        if (val === '' || val === null || val === undefined) return '';
+        const s = String(val).replace(/,/g, '').trim();
+        if (s === '') return '';
+        if (allowNeg && s === '-') return '-';
+        const neg = allowNeg && s.startsWith('-');
+        const digits = s.replace(/[^0-9]/g, '');
+        if (!digits) return neg ? '-' : '';
+        const num = Number(digits);
+        if (!Number.isFinite(num)) return '';
+        return (neg ? '-' : '') + num.toLocaleString('ko-KR');
+      },
+      parseMoneyRaw(str, allowNeg = false) {
+        const s = String(str ?? '').replace(/,/g, '').trim();
+        if (s === '' || (allowNeg && s === '-')) return null;
+        const neg = allowNeg && s.startsWith('-');
+        const digits = s.replace(/[^0-9]/g, '');
+        if (!digits) return null;
+        const num = Number(digits);
+        if (!Number.isFinite(num)) return null;
+        return neg ? -num : num;
+      },
+      formatMoneyInputEl(el, allowNeg = false) {
+        if (!el) return;
+        const raw = el.value || '';
+        const selStart = el.selectionStart ?? raw.length;
+        const prefix = raw.slice(0, selStart);
+        const prefixDigits = prefix.replace(/[^0-9]/g, '').length;
+        const prefixHasMinus = allowNeg && prefix.startsWith('-');
+        const formatted = this.formatMoneyStr(raw, allowNeg);
+        if (el.value !== formatted) {
+          el.value = formatted;
+          let pos = 0, seenDigits = 0;
+          if (prefixHasMinus && formatted.startsWith('-')) pos = 1;
+          while (pos < formatted.length && seenDigits < prefixDigits) {
+            if (formatted[pos] >= '0' && formatted[pos] <= '9') seenDigits++;
+            pos++;
+          }
+          try { el.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      },
+      setMoneyInputVal(id, val, allowNeg = false) {
+        const el = $(id);
+        if (!el) return;
+        if (val === undefined || val === null || val === '') el.value = '';
+        else el.value = this.formatMoneyStr(val, allowNeg);
+      },
 
       invalidateSummaryCache() {
         this.summaryCache = {};
@@ -1193,11 +1242,10 @@
         }
         sm.innerHTML = hS; em.innerHTML = hE;
       },
-      onRetroSimInput() {
-        const oldRaw = ($('retro_old_base')?.value || '').trim();
-        const newRaw = ($('retro_new_base')?.value || '').trim();
-        this.retroOldBase = oldRaw === '' ? 0 : (Number(oldRaw) || 0);
-        this.retroNewBase = newRaw === '' ? 0 : (Number(newRaw) || 0);
+      onRetroSimInput(el) {
+        if (el) this.formatMoneyInputEl(el);
+        this.retroOldBase = this.parseMoneyRaw($('retro_old_base')?.value) || 0;
+        this.retroNewBase = this.parseMoneyRaw($('retro_new_base')?.value) || 0;
         this.retroStartM = Number($('retro_start_m')?.value) || 3;
         this.retroEndM = Number($('retro_end_m')?.value) || 7;
         this.renderRetroSimulator();
@@ -1205,8 +1253,8 @@
       },
       renderRetroSimulator() {
         const oldEl = $('retro_old_base'), newEl = $('retro_new_base');
-        const oldB = oldEl ? (oldEl.value.trim() === '' ? 0 : (Number(oldEl.value) || 0)) : (this.retroOldBase || 0);
-        const newB = newEl ? (newEl.value.trim() === '' ? 0 : (Number(newEl.value) || 0)) : (this.retroNewBase || 0);
+        const oldB = oldEl ? (this.parseMoneyRaw(oldEl.value) || 0) : (this.retroOldBase || 0);
+        const newB = newEl ? (this.parseMoneyRaw(newEl.value) || 0) : (this.retroNewBase || 0);
         let sm = Number($('retro_start_m')?.value) || this.retroStartM || 3;
         let em = Number($('retro_end_m')?.value) || this.retroEndM || 7;
         if (sm > em) [sm, em] = [em, sm];
@@ -1513,17 +1561,71 @@
       },
       initModalButtons() {
         const hs = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11];
-        setHtml('modal_day_hol_btns', hs.map(h => `<button onclick="App.applyDay('HOLIDAY',${h},'DAY')" class="py-1 rounded-lg bg-white border border-red-200 text-red-700 font-bold">${h}h</button>`).join(''));
-        setHtml('modal_night_hol_btns', hs.map(h => `<button onclick="App.applyDay('HOLIDAY',${h},'NIGHT')" class="py-1 rounded-lg bg-white border border-purple-200 text-purple-800 font-bold">${h}h</button>`).join(''));
+        setHtml('modal_day_hol_btns', hs.map(h => `<button id="btn_hol_day_${h}" onclick="App.applyDay('HOLIDAY',${h},'DAY')" class="py-1 rounded-lg bg-white border border-red-200 text-red-700 font-bold active:scale-95 transition">${h}h</button>`).join(''));
+        setHtml('modal_night_hol_btns', hs.map(h => `<button id="btn_hol_night_${h}" onclick="App.applyDay('HOLIDAY',${h},'NIGHT')" class="py-1 rounded-lg bg-white border border-purple-200 text-purple-800 font-bold active:scale-95 transition">${h}h</button>`).join(''));
         const os = [1, 2, 3, 4, 5, 6];
-        setHtml('modal_ot_btns', os.map(h => `<button onclick="App.applyDay('OT',${h})" class="py-1.5 rounded-lg ${h === 4 ? 'bg-blue-600 text-white font-black' : 'bg-white border border-blue-200 text-blue-800 font-bold'}">+${h}h</button>`).join(''));
-        setHtml('modal_night_ot_btns', os.map(h => `<button onclick="App.applyDay('NIGHT_OT',${h})" class="py-1.5 rounded-lg ${h === 4 ? 'bg-indigo-600 text-white font-black' : 'bg-white border border-indigo-200 text-indigo-800 font-bold'}">+${h}h</button>`).join(''));
+        setHtml('modal_ot_btns', os.map(h => `<button id="btn_ot_${h}" onclick="App.applyDay('OT',${h})" class="py-1.5 rounded-lg bg-white border border-blue-200 text-blue-800 font-bold active:scale-95 transition">+${h}h</button>`).join(''));
+        setHtml('modal_night_ot_btns', os.map(h => `<button id="btn_night_ot_${h}" onclick="App.applyDay('NIGHT_OT',${h})" class="py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-800 font-bold active:scale-95 transition">+${h}h</button>`).join(''));
         const ls = [1, 2, 3, 4, 5, 6, 7, 8];
         setHtml('modal_leave_btns', ls.map(lh => {
-          const wh = 8 - lh, isM = (lh === 4 || lh === 8), tl = lh === 8 ? '🌴8h연차' : (lh === 4 ? '🌴4h반차' : `🌴${lh}h휴가`), sl = lh === 8 ? '전일휴무' : `${wh}h근무`;
-          const bs = lh === 8 ? 'bg-emerald-600 text-white border-emerald-700 font-black' : (lh === 4 ? 'bg-emerald-500 text-white border-emerald-600 font-black' : 'bg-white text-emerald-900 border-emerald-300 font-bold');
-          return `<button onclick="App.applyDay('LEAVE',${lh / 8})" class="py-1.5 px-1 rounded-xl border ${bs} flex flex-col items-center justify-center leading-tight"><span class="text-[10.5px]">${tl}</span><span class="text-[8.5px] ${isM ? 'text-emerald-100' : 'text-emerald-600'}">(${sl})</span></button>`;
+          const wh = 8 - lh, tl = lh === 8 ? '🌴8h연차' : (lh === 4 ? '🌴4h반차' : `🌴${lh}h휴가`), sl = lh === 8 ? '전일휴무' : `${wh}h근무`;
+          return `<button id="btn_leave_${lh}" onclick="App.applyDay('LEAVE',${lh / 8})" class="py-1.5 px-1 rounded-xl border bg-white text-emerald-900 border-emerald-300 font-bold flex flex-col items-center justify-center leading-tight active:scale-95 transition"><span class="text-[10.5px]">${tl}</span><span id="btn_leave_sub_${lh}" class="text-[8.5px] text-emerald-600">(${sl})</span></button>`;
         }).join(''));
+      },
+
+      /* [2번 수정] 모달 열릴 때 현재 날짜에 선택된 근무 버튼만 실시간 강조 표시 */
+      updateModalWorkButtons(ev) {
+        const setCls = (id, cls) => { const el = $(id); if (el) el.className = cls; };
+
+        const isGongga = ev.type === 'GONGGA';
+        setCls('btn_work_gongga', isGongga
+          ? 'py-2 px-2 rounded-xl border-2 border-sky-700 bg-sky-600 text-white font-black text-[11px] truncate shadow-sm active:scale-95 transition'
+          : 'py-2 px-2 rounded-xl border border-sky-300 bg-white text-sky-800 font-extrabold text-[11px] truncate active:scale-95 transition');
+
+        const isReqEdu = ev.type === 'REQ_EDU';
+        setCls('btn_work_req_edu', isReqEdu
+          ? 'py-2 px-2 rounded-xl border-2 border-teal-700 bg-teal-600 text-white font-black text-[11px] truncate shadow-sm active:scale-95 transition'
+          : 'py-2 px-2 rounded-xl border border-teal-300 bg-white text-teal-900 font-extrabold text-[11px] truncate active:scale-95 transition');
+
+        const holH = ev.type === 'HOLIDAY' ? Math.round((ev.holBaseHours + ev.holOverHours) * 10) / 10 : 0;
+        const isDayHol = ev.type === 'HOLIDAY' && ev.holKind === 'DAY';
+        const isNightHol = ev.type === 'HOLIDAY' && ev.holKind === 'NIGHT';
+
+        [12, 8].forEach(h => {
+          setCls(`btn_hol_day_${h}`, (isDayHol && holH === h)
+            ? 'py-2 rounded-xl bg-red-600 border-2 border-red-700 text-white font-black shadow-sm active:scale-95 transition'
+            : 'py-2 rounded-xl bg-white border-2 border-red-200 text-red-700 font-extrabold active:scale-95 transition');
+          setCls(`btn_hol_night_${h}`, (isNightHol && holH === h)
+            ? 'py-2 rounded-xl bg-purple-700 border-2 border-purple-900 text-yellow-200 font-black shadow-sm active:scale-95 transition'
+            : 'py-2 rounded-xl bg-white border-2 border-purple-200 text-purple-800 font-extrabold active:scale-95 transition');
+        });
+
+        [1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(h => {
+          setCls(`btn_hol_day_${h}`, (isDayHol && holH === h)
+            ? 'py-1 rounded-lg bg-red-600 border border-red-700 text-white font-black shadow-sm active:scale-95 transition'
+            : 'py-1 rounded-lg bg-white border border-red-200 text-red-700 font-bold active:scale-95 transition');
+          setCls(`btn_hol_night_${h}`, (isNightHol && holH === h)
+            ? 'py-1 rounded-lg bg-purple-700 border border-purple-900 text-yellow-200 font-black shadow-sm active:scale-95 transition'
+            : 'py-1 rounded-lg bg-white border border-purple-200 text-purple-800 font-bold active:scale-95 transition');
+        });
+
+        [1, 2, 3, 4, 5, 6].forEach(h => {
+          setCls(`btn_ot_${h}`, (ev.type === 'OT' && Number(ev.otHours) === h)
+            ? 'py-1.5 rounded-lg bg-blue-600 border border-blue-700 text-white font-black shadow-sm active:scale-95 transition'
+            : 'py-1.5 rounded-lg bg-white border border-blue-200 text-blue-800 font-bold active:scale-95 transition');
+          setCls(`btn_night_ot_${h}`, (ev.type === 'NIGHT_OT' && Number(ev.otHours) === h)
+            ? 'py-1.5 rounded-lg bg-indigo-600 border border-indigo-700 text-white font-black shadow-sm active:scale-95 transition'
+            : 'py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-800 font-bold active:scale-95 transition');
+        });
+
+        const leaveH = ev.type === 'LEAVE' ? Math.round((ev.vacHours || (ev.vacDays * 8)) * 10) / 10 : 0;
+        [1, 2, 3, 4, 5, 6, 7, 8].forEach(lh => {
+          const active = ev.type === 'LEAVE' && leaveH === lh;
+          setCls(`btn_leave_${lh}`, active
+            ? 'py-1.5 px-1 rounded-xl border-2 bg-emerald-600 text-white border-emerald-700 font-black shadow-sm flex flex-col items-center justify-center leading-tight active:scale-95 transition'
+            : 'py-1.5 px-1 rounded-xl border bg-white text-emerald-900 border-emerald-300 font-bold flex flex-col items-center justify-center leading-tight active:scale-95 transition');
+          setCls(`btn_leave_sub_${lh}`, active ? 'text-[8.5px] text-emerald-100' : 'text-[8.5px] text-emerald-600');
+        });
       },
 
       fmtVacNum(d) { return Number(Number(d || 0).toFixed(3)); },
@@ -1593,7 +1695,10 @@
         if (p.retroStartM !== undefined) this.retroStartM = Number(p.retroStartM) || 3;
         if (p.retroEndM !== undefined) this.retroEndM = Number(p.retroEndM) || 7;
         if (p.fixedInsurance !== undefined) this.fixedInsurance = Number(p.fixedInsurance) || 0;
-        if (p.totalVacation !== undefined) this.totalVacation = Number(p.totalVacation) || 15;
+        if (p.totalVacation !== undefined) {
+          const tv = Number(p.totalVacation);
+          this.totalVacation = Number.isFinite(tv) ? tv : 15;
+        }
         if (p.priorUsedVacation !== undefined) this.priorUsedVacation = Math.max(0, Number(p.priorUsedVacation) || 0);
         if (p.vacationByYear && typeof p.vacationByYear === 'object') {
           this.vacationByYear = { ...p.vacationByYear };
@@ -1662,7 +1767,7 @@
 
       getExportPayload(inc = true) {
         const p = {
-          version: '10.1', exportedAt: new Date().toISOString(),
+          version: '10.2', exportedAt: new Date().toISOString(),
           basePay: this.basePay, fixedInsurance: this.fixedInsurance,
           retroOldBase: this.retroOldBase, retroNewBase: this.retroNewBase,
           retroStartM: this.retroStartM, retroEndM: this.retroEndM,
@@ -1873,7 +1978,6 @@
           if (!earliestKey || k < earliestKey) earliestKey = k;
         }
 
-        /* 1. 당월 또는 이전달에 항목별(개별) 입력 이력이 가장 최신인 경우 -> 항목별 개별 자동이월 합산 */
         if (latestItemKey && (!latestLegacyKey || latestItemKey >= latestLegacyKey)) {
           const parts = { ...emptyParts };
           fields.forEach(f => {
@@ -1901,7 +2005,6 @@
           };
         }
 
-        /* 2. 당월 또는 이전달에 기존 합계(exactIns) 이력이 있는 경우 -> 기존 데이터 100% 그대로 보존 */
         if (latestLegacyKey) {
           return {
             val: Number(this.monthExtras[latestLegacyKey].exactIns) || 0,
@@ -1914,7 +2017,6 @@
           };
         }
 
-        /* 3. 과거 월 조회 시 가장 빠른 미래 입력달 역참조 */
         if (earliestKey) {
           const ev = this.monthExtras[earliestKey];
           if (this.hasItemizedIns(ev)) {
@@ -1945,7 +2047,6 @@
           };
         }
 
-        /* 4. 최후 기본값 폴백 */
         if (this.fixedInsurance > 0) {
           return { val: this.fixedInsurance, source: 'DEFAULT', fromKey: null, mode: 'LEGACY', parts: { ...emptyParts }, isFirstTransition: false, prevLegacyVal: 0 };
         }
@@ -2014,10 +2115,10 @@
         if ($('input_total_vac')) $('input_total_vac').value = vacCfg.total;
         if ($('input_prior_used_vac')) $('input_prior_used_vac').value = vacCfg.prior;
         if ($('input_hire_date')) $('input_hire_date').value = this.hireDate || '2020-01-01';
-        if ($('retro_old_base')) $('retro_old_base').value = this.retroOldBase > 0 ? this.retroOldBase : '';
+        this.setMoneyInputVal('retro_old_base', this.retroOldBase > 0 ? this.retroOldBase : '');
         const latestBase = this.resolveEffectiveBaseInfo(this.reportYear, 12).val || this.basePay;
+        this.setMoneyInputVal('retro_new_base', this.retroNewBase > 0 ? this.retroNewBase : '');
         if ($('retro_new_base')) {
-          $('retro_new_base').value = this.retroNewBase > 0 ? this.retroNewBase : '';
           $('retro_new_base').placeholder = latestBase > 0 ? `현재 ${latestBase.toLocaleString()}` : '0';
         }
         if ($('retro_start_m')) $('retro_start_m').value = this.retroStartM || 3;
@@ -2112,58 +2213,57 @@
         return { hasHol: Boolean(fest), name: fest ? fest.name : null };
       },
 
-      onExtraInput() {
+      onExtraInput(el, allowNeg = false) {
+        if (el) this.formatMoneyInputEl(el, allowNeg);
         const pm = this.getActivePayYM(), ex = this.getMonthExtra(pm.y, pm.m, true);
         const hadCustomBase = ex.customBasePay !== undefined;
         const hadMonthIns = this.hasItemizedIns(ex) || ex.exactIns !== undefined;
 
-        const wRaw = ($('input_exact_wage')?.value || '').trim();
-        const bRaw = ($('input_exact_bonus')?.value || '').trim();
-        const nRaw = ($('input_exact_net')?.value || '').trim();
-        const baseRaw = ($('input_month_base_pay')?.value || '').trim();
-        const ihRaw = ($('input_ins_health')?.value || '').trim();
-        const ipRaw = ($('input_ins_pension')?.value || '').trim();
-        const ieRaw = ($('input_ins_emp')?.value || '').trim();
-        const ilRaw = ($('input_ins_loan')?.value || '').trim();
-        const rgRaw = ($('input_retro_gross')?.value || '').trim();
-        const rdRaw = ($('input_retro_ded')?.value || '').trim();
+        const wVal = this.parseMoneyRaw($('input_exact_wage')?.value);
+        const bVal = this.parseMoneyRaw($('input_exact_bonus')?.value);
+        const nVal = this.parseMoneyRaw($('input_exact_net')?.value);
+        const baseVal = this.parseMoneyRaw($('input_month_base_pay')?.value);
+        const ihVal = this.parseMoneyRaw($('input_ins_health')?.value);
+        const ipVal = this.parseMoneyRaw($('input_ins_pension')?.value);
+        const ieVal = this.parseMoneyRaw($('input_ins_emp')?.value);
+        const ilVal = this.parseMoneyRaw($('input_ins_loan')?.value);
+        const rgVal = this.parseMoneyRaw($('input_retro_gross')?.value, true);
+        const rdVal = this.parseMoneyRaw($('input_retro_ded')?.value, true);
 
-        if (wRaw === '') delete ex.exactWage;
-        else ex.exactWage = Number(wRaw);
+        if (wVal === null) delete ex.exactWage;
+        else ex.exactWage = wVal;
 
-        if (bRaw === '') delete ex.exactBonus;
-        else ex.exactBonus = Number(bRaw);
+        if (bVal === null) delete ex.exactBonus;
+        else ex.exactBonus = bVal;
 
-        /* 구버전 exactGross/exactDed는 사용자가 해당 항목을 직접 입력했을 때만 덮어쓰기 정리 */
-        if (wRaw !== '' || bRaw !== '') delete ex.exactGross;
+        if (wVal !== null || bVal !== null) delete ex.exactGross;
 
-        if (nRaw === '') delete ex.exactNet;
+        if (nVal === null) delete ex.exactNet;
         else {
-          ex.exactNet = Number(nRaw);
+          ex.exactNet = nVal;
           delete ex.exactDed;
         }
 
-        if (baseRaw === '' || Number(baseRaw) <= 0) {
+        if (baseVal === null || baseVal <= 0) {
           delete ex.customBasePay;
         } else {
-          ex.customBasePay = Number(baseRaw);
+          ex.customBasePay = baseVal;
         }
 
-        /* 기존 exactIns는 지우지 않고 보존 -> 개별 칸을 모두 비우면 원래 합계로 안전 복구됨 */
-        const setInsPart = (prop, raw) => {
-          if (raw === '' || Number(raw) < 0) delete ex[prop];
-          else ex[prop] = Number(raw);
+        const setInsPart = (prop, val) => {
+          if (val === null || val < 0) delete ex[prop];
+          else ex[prop] = val;
         };
-        setInsPart('insHealth', ihRaw);
-        setInsPart('insPension', ipRaw);
-        setInsPart('insEmp', ieRaw);
-        setInsPart('insLoan', ilRaw);
+        setInsPart('insHealth', ihVal);
+        setInsPart('insPension', ipVal);
+        setInsPart('insEmp', ieVal);
+        setInsPart('insLoan', ilVal);
 
-        if (rgRaw === '' || Number(rgRaw) === 0) delete ex.retroGross;
-        else ex.retroGross = Number(rgRaw);
+        if (rgVal === null || rgVal === 0) delete ex.retroGross;
+        else ex.retroGross = rgVal;
 
-        if (rdRaw === '' || Number(rdRaw) === 0) delete ex.retroDed;
-        else ex.retroDed = Number(rdRaw);
+        if (rdVal === null || rdVal === 0) delete ex.retroDed;
+        else ex.retroDed = rdVal;
 
         this.cleanupMonthExtra(pm.y, pm.m);
         this.syncFallbackBaseAndIns(!hadCustomBase, !hadMonthIns);
@@ -2602,6 +2702,7 @@
 
         if ($('modal_comphol_name')) $('modal_comphol_name').value = ev.compHolName || '';
         this.updateCompHolBtnLabel();
+        this.updateModalWorkButtons(ev);
         setText('modal_leave_SubInfo', ev.shift === 'NIGHT'
           ? '🌙 야간조: 휴가 시간만큼 당일 야간수당(8h)에서 차감'
           : '☀️ 초·중반조: 시간차 사용 시 급여차감 0원');
@@ -2610,7 +2711,7 @@
         $('modal_memo_input').value = ev.memo || '';
         this.updateModalMemoColorPreview(ev.memoColor);
         if ($('modal_pay_memo_input')) $('modal_pay_memo_input').value = ev.payMemo || '';
-        if ($('modal_pay_ded_input')) $('modal_pay_ded_input').value = ev.payDed > 0 ? ev.payDed : '';
+        this.setMoneyInputVal('modal_pay_ded_input', ev.payDed > 0 ? ev.payDed : '');
         const m = $('day_modal'); m.classList.remove('hidden'); m.classList.add('flex');
       },
 
@@ -2618,8 +2719,8 @@
         const dedEl = $('modal_pay_ded_input');
         const memoEl = $('modal_pay_memo_input');
         if (dedEl) {
-          const cur = Math.max(0, Number(dedEl.value) || 0);
-          dedEl.value = cur + amt;
+          const cur = Math.max(0, this.parseMoneyRaw(dedEl.value) || 0);
+          dedEl.value = this.formatMoneyStr(cur + amt);
         }
         if (memoEl && defaultLabel) {
           const curM = memoEl.value.trim();
@@ -2631,7 +2732,7 @@
       syncModalMemoToRecord(k) {
         const mt = ($('modal_memo_input')?.value || '').trim();
         const pmt = ($('modal_pay_memo_input')?.value || '').trim();
-        const pded = Math.max(0, Number($('modal_pay_ded_input')?.value) || 0);
+        const pded = Math.max(0, this.parseMoneyRaw($('modal_pay_ded_input')?.value) || 0);
         const c = this.records[k] || {};
         if (mt) {
           c.memo = mt;
@@ -2666,7 +2767,6 @@
         const nextColor = (curColor + 1) % PASTEL_PALETTE.length;
         if (this.selectedDayInfo) this.selectedDayInfo.memoColor = nextColor;
         this.updateModalMemoColorPreview(nextColor);
-        /* 이미 저장된 메모가 있는 경우에만 색상 즉시 반영 (미저장 신규 메모는 저장 버튼 클릭 시 반영) */
         if (c && c.memo) {
           c.memoColor = nextColor;
           this.save(); this.render();
@@ -3022,7 +3122,6 @@
         const wIn = $('input_exact_wage'), bIn = $('input_exact_bonus'), nIn = $('input_exact_net');
         const mBaseIn = $('input_month_base_pay');
         const ihIn = $('input_ins_health'), ipIn = $('input_ins_pension'), ieIn = $('input_ins_emp'), ilIn = $('input_ins_loan');
-        const rgIn = $('input_retro_gross'), rdIn = $('input_retro_ded');
 
         if (wIn) wIn.placeholder = `예상 ${calc.autoWage.toLocaleString()}`;
         if (bIn) bIn.placeholder = bonusPlaceholder;
@@ -3035,16 +3134,16 @@
         if (ilIn) ilIn.placeholder = (isItemMode && iparts.insLoan > 0) ? `적용중 ${iparts.insLoan.toLocaleString()}` : '사내대출 원금만';
 
         if (!skipInput) {
-          if (wIn) wIn.value = calc.ex.exactWage !== undefined ? calc.ex.exactWage : '';
-          if (bIn) bIn.value = calc.ex.exactBonus !== undefined ? calc.ex.exactBonus : '';
-          if (nIn) nIn.value = calc.ex.exactNet !== undefined ? calc.ex.exactNet : '';
-          if (mBaseIn) mBaseIn.value = calc.ex.customBasePay !== undefined ? calc.ex.customBasePay : '';
-          if (ihIn) ihIn.value = calc.ex.insHealth !== undefined ? calc.ex.insHealth : '';
-          if (ipIn) ipIn.value = calc.ex.insPension !== undefined ? calc.ex.insPension : '';
-          if (ieIn) ieIn.value = calc.ex.insEmp !== undefined ? calc.ex.insEmp : '';
-          if (ilIn) ilIn.value = calc.ex.insLoan !== undefined ? calc.ex.insLoan : '';
-          if (rgIn) rgIn.value = calc.ex.retroGross !== undefined ? calc.ex.retroGross : '';
-          if (rdIn) rdIn.value = calc.ex.retroDed !== undefined ? calc.ex.retroDed : '';
+          this.setMoneyInputVal('input_exact_wage', calc.ex.exactWage);
+          this.setMoneyInputVal('input_exact_bonus', calc.ex.exactBonus);
+          this.setMoneyInputVal('input_exact_net', calc.ex.exactNet);
+          this.setMoneyInputVal('input_month_base_pay', calc.ex.customBasePay);
+          this.setMoneyInputVal('input_ins_health', calc.ex.insHealth);
+          this.setMoneyInputVal('input_ins_pension', calc.ex.insPension);
+          this.setMoneyInputVal('input_ins_emp', calc.ex.insEmp);
+          this.setMoneyInputVal('input_ins_loan', calc.ex.insLoan);
+          this.setMoneyInputVal('input_retro_gross', calc.ex.retroGross, true);
+          this.setMoneyInputVal('input_retro_ded', calc.ex.retroDed, true);
         }
 
         const diffNotice = $('slip_diff_notice');
