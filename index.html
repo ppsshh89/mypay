@@ -67,8 +67,10 @@
     }
     @keyframes slideL { from { opacity: .7; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes slideR { from { opacity: .7; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
     .swipe-left-anim { animation: slideL .14s ease-out; }
     .swipe-right-anim { animation: slideR .14s ease-out; }
+    .toast-anim { animation: toastIn .18s ease-out; }
   </style>
 </head>
 <body>
@@ -94,28 +96,28 @@
     <main id="app_main_container" class="flex-1 w-full space-y-1.5 pb-4">
       <!-- TAB 1: 달력 & 홈 -->
       <div id="tab_home" class="space-y-1.5 w-full" style="touch-action:pan-y;">
-        <div id="calendar_swipe_zone" class="bg-white shadow-sm border-b border-slate-200 w-full overflow-hidden">
+        <div id="calendar_swipe_zone" class="bg-white shadow-sm border-b border-slate-200 w-full overflow-hidden" style="touch-action:pan-y;">
           <!-- 상단 1번째 줄: 월 이동 헤더 (중앙 제목 터치 시 연도·월 선택창 열림) -->
-          <div class="px-3 py-1.5 flex items-center justify-between gap-2 nowrap w-full box-border">
-            <button type="button" id="btn_prev_month" class="w-8 h-7 bg-slate-100 active:bg-slate-200 rounded-lg font-black text-xs text-slate-700 flex items-center justify-center active:scale-95 transition">◀</button>
-            <button type="button" id="btn_ym_picker_toggle" class="px-3 py-0.5 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200/80 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition">
+          <div class="px-2 py-1 flex items-center justify-between gap-1.5 nowrap w-full box-border">
+            <button type="button" id="btn_prev_month" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center active:scale-95 transition shrink-0">◀</button>
+            <button type="button" id="btn_ym_picker_toggle" class="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200/80 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition">
               <h2 id="big_ym_title" class="text-[16px] font-black text-slate-900 tracking-tight text-center">일정 달력</h2>
               <span id="big_ym_arrow" class="text-[10px] font-black text-blue-600">▼</span>
             </button>
-            <button type="button" id="btn_next_month" class="w-8 h-7 bg-slate-100 active:bg-slate-200 rounded-lg font-black text-xs text-slate-700 flex items-center justify-center active:scale-95 transition">▶</button>
+            <button type="button" id="btn_next_month" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center active:scale-95 transition shrink-0">▶</button>
           </div>
 
           <!-- 연도·월 원터치 이동 선택창 (제목 터치 시 펼침) -->
           <div id="ym_picker_bar" class="hidden bg-slate-100 border-t border-slate-200 px-2.5 py-2 space-y-2 shadow-inner">
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1">
-                <button type="button" onclick="App.changeCalendarYear(-1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-[10.5px] font-black text-slate-700 active:scale-95 transition">◀ -1년</button>
+                <button type="button" onclick="App.changeCalendarYear(-1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-slate-300 text-[10.5px] font-black text-slate-700 active:scale-95 transition flex items-center justify-center">◀ -1년</button>
                 <span id="ym_picker_year_label" class="text-xs font-black text-slate-900 px-1.5 tnum">2026년</span>
-                <button type="button" onclick="App.changeCalendarYear(1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-[10.5px] font-black text-slate-700 active:scale-95 transition">+1년 ▶</button>
+                <button type="button" onclick="App.changeCalendarYear(1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-slate-300 text-[10.5px] font-black text-slate-700 active:scale-95 transition flex items-center justify-center">+1년 ▶</button>
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="App.goToTodayFromPicker()" class="px-2 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-black shadow-sm active:scale-95 transition">오늘로</button>
-                <button type="button" onclick="App.toggleYmPicker(false)" class="px-2 py-1 rounded-lg bg-white border border-rose-200 text-[10px] font-black text-rose-600 active:scale-95 transition">닫기 ✕</button>
+                <button type="button" onclick="App.goToTodayFromPicker()" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-blue-600 text-white text-[10.5px] font-black shadow-sm active:scale-95 transition flex items-center justify-center">오늘로</button>
+                <button type="button" onclick="App.toggleYmPicker(false)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-[10.5px] font-black text-rose-600 active:scale-95 transition flex items-center justify-center">닫기 ✕</button>
               </div>
             </div>
             <div id="ym_picker_year_chips" class="grid grid-cols-5 gap-1 text-[10px] font-black tnum"></div>
@@ -123,14 +125,17 @@
           </div>
 
           <!-- 상단 2번째 줄: 오늘날짜/급여기간 + 도장입력 토글 바 -->
-          <div class="px-2 h-7 text-[10.5px] font-extrabold text-blue-800 flex items-center justify-between gap-1.5 bg-blue-50/70 border-t border-blue-100 w-full box-border overflow-hidden">
+          <div class="px-2 min-h-[44px] py-1 text-[11px] font-extrabold text-blue-800 flex items-center justify-between gap-1.5 bg-blue-50/70 border-t border-blue-100 w-full box-border overflow-hidden">
             <span id="subbar_left_text" class="truncate">📅 달력 및 급여 계산기</span>
-            <button type="button" id="btn_stamp_toggle" class="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition">🖌️ 도장입력 OFF</button>
+            <button type="button" id="btn_stamp_toggle" class="shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition flex items-center justify-center">🖌️ 도장입력 OFF</button>
           </div>
-          <div id="stamp_palette_bar" class="hidden bg-amber-50/95 border-t border-amber-200 px-1.5 py-1.5 space-y-1">
-            <div class="flex items-center justify-between px-1 text-[9.5px] font-extrabold text-amber-900">
-              <span>⚡ 도장 선택 후 날짜를 톡톡 터치하세요 (같은 도장 재터치 시 해제)</span>
-              <button type="button" onclick="App.toggleStampMode()" class="text-rose-600 font-black">닫기 ✕</button>
+          <div id="stamp_palette_bar" class="hidden bg-amber-50/95 border-t border-amber-200 px-1.5 py-1.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-1.5 px-0.5 text-[9.5px] font-extrabold text-amber-900">
+              <span class="min-w-0 truncate">⚡ 도장 선택 후 날짜 터치 (재터치 해제)</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="btn_stamp_undo" onclick="App.undoStamp()" disabled class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-400 bg-white text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition opacity-40 cursor-not-allowed nowrap">↩ 되돌리기</button>
+                <button type="button" onclick="App.toggleStampMode()" class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-rose-200 bg-white text-rose-600 font-black text-[10.5px] flex items-center justify-center active:scale-95 transition nowrap">닫기 ✕</button>
+              </div>
             </div>
             <div id="stamp_btns_grid" class="grid grid-cols-6 gap-1 text-[9.5px] font-black"></div>
           </div>
@@ -143,10 +148,10 @@
           <!-- 달력 바로 밑: 중앙 기준 80% 폭 · 좌우 여백 · 2개 동일 크기 고속 반응 버튼 바 -->
           <div class="py-1.5 bg-slate-100 border-t border-slate-200 w-full box-border">
             <div class="w-[80%] mx-auto grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-xl border border-slate-300/70 box-border">
-              <button type="button" id="btm_view_btn_MEMO" class="w-full py-1.5 rounded-lg text-[11.5px] font-black transition bg-white text-blue-700 shadow-sm border border-blue-200 flex items-center justify-center gap-1 active:scale-95 nowrap">
+              <button type="button" id="btm_view_btn_MEMO" class="w-full min-h-[44px] py-2 rounded-lg text-[11.5px] font-black transition bg-white text-blue-700 shadow-sm border border-blue-200 flex items-center justify-center gap-1 active:scale-95 nowrap">
                 <span>📝</span><span>메모뷰</span>
               </button>
-              <button type="button" id="btm_view_btn_PAY" class="w-full py-1.5 rounded-lg text-[11.5px] font-bold transition text-slate-500 flex items-center justify-center gap-1 active:scale-95 nowrap">
+              <button type="button" id="btm_view_btn_PAY" class="w-full min-h-[44px] py-2 rounded-lg text-[11.5px] font-bold transition text-slate-500 flex items-center justify-center gap-1 active:scale-95 nowrap">
                 <span>💰</span><span>급여뷰</span>
               </button>
             </div>
@@ -325,9 +330,9 @@
       <!-- TAB 2: 연간 리포트 & 임금협상 소급금 가상 계산기 -->
       <div id="tab_report" class="hidden space-y-2.5 px-2 pt-2">
         <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex items-center justify-between">
-          <button onclick="App.changeReportYear(-1)" class="w-8 h-8 bg-slate-100 rounded-xl font-black text-xs text-slate-700">◀</button>
+          <button type="button" onclick="App.changeReportYear(-1)" aria-label="이전 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center active:scale-95 transition">◀</button>
           <div class="text-center nowrap"><span class="text-[10px] font-bold text-blue-600 block">ANNUAL REPORT</span><h2 id="report_year_title" class="text-sm font-black text-slate-900">누적 연봉·특근 리포트</h2></div>
-          <button onclick="App.changeReportYear(1)" class="w-8 h-8 bg-slate-100 rounded-xl font-black text-xs text-slate-700">▶</button>
+          <button type="button" onclick="App.changeReportYear(1)" aria-label="다음 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center active:scale-95 transition">▶</button>
         </div>
         <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 text-white rounded-3xl p-3.5 shadow-md space-y-2.5">
           <div class="flex justify-between items-start gap-2 nowrap">
@@ -349,6 +354,23 @@
             <div><span class="text-slate-400 text-[9px] block">연간 야간</span><strong id="rep_sum_night" class="text-purple-400 font-black tnum">0h</strong></div>
             <div><span class="text-slate-400 text-[9px] block">사용 연차</span><strong id="rep_sum_vac" class="text-emerald-400 font-black tnum">0일</strong></div>
           </div>
+        </div>
+
+        <!-- 1~12월 세후 실수령액 순수 SVG 막대그래프 -->
+        <div id="rep_chart_card" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-1 nowrap">
+            <div>
+              <span class="text-[9.5px] font-black text-emerald-600 tracking-tight block">월별 세후 추이 (단위: 만원 · 터치 시 상세)</span>
+              <h3 class="text-xs font-black text-slate-900">📊 1~12월 세후 실수령액 그래프</h3>
+            </div>
+            <div class="flex items-center gap-1.5 text-[9px] font-extrabold text-slate-500 shrink-0">
+              <span class="inline-flex items-center gap-0.5"><span class="w-2 h-2 rounded-sm bg-emerald-500 inline-block"></span>일반</span>
+              <span class="inline-flex items-center gap-0.5"><span class="w-2 h-2 rounded-sm bg-blue-500 inline-block"></span>상여</span>
+              <span class="inline-flex items-center gap-0.5"><span class="w-2 h-2 rounded-sm bg-amber-500 inline-block"></span>최고</span>
+            </div>
+          </div>
+          <div id="rep_svg_chart_box" class="w-full overflow-hidden"></div>
+          <div id="rep_chart_selected_info" class="hidden bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10.5px]"></div>
         </div>
 
         <!-- 임금협상 소급금 가상 계산기 -->
@@ -416,11 +438,11 @@
       <!-- TAB 3: 예상 퇴직금 -->
       <div id="tab_severance" class="hidden space-y-2.5 px-2 pt-2">
         <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex items-center justify-between gap-1">
-          <button onclick="App.changeSeveranceMonth(-1)" class="w-8 h-8 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-xs text-slate-700 shrink-0">◀</button>
+          <button type="button" onclick="App.changeSeveranceMonth(-1)" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center shrink-0">◀</button>
           <div class="text-center min-w-0"><span id="sev_sub_period" class="text-[10px] font-extrabold text-blue-600 block truncate">직전 3개월 급여 연동</span><h2 id="sev_month_title" class="text-sm font-black text-slate-900 truncate">예상퇴직금 조회</h2></div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="App.changeSeveranceMonth(1)" class="w-8 h-8 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-xs text-slate-700">▶</button>
-            <button onclick="App.resetSeveranceToOct()" class="px-2 h-8 bg-amber-100 text-amber-900 rounded-xl font-black text-[10px] nowrap">당월기준</button>
+            <button type="button" onclick="App.changeSeveranceMonth(1)" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center">▶</button>
+            <button type="button" onclick="App.resetSeveranceToOct()" class="min-h-[44px] px-2.5 h-11 bg-amber-100 text-amber-900 rounded-xl font-black text-[10.5px] nowrap flex items-center justify-center">당월기준</button>
           </div>
         </div>
         <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-3.5 shadow-md space-y-3">
@@ -529,10 +551,10 @@
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-1 nowrap">
             <h2 class="text-sm font-black text-slate-900 truncate">🌴 연차 · 입사일 관리</h2>
-            <div class="inline-flex items-center gap-1 bg-emerald-100/90 border border-emerald-300 rounded-lg px-1.5 py-0.5 shrink-0">
-              <button type="button" onclick="App.changeSettingsVacYear(-1)" class="text-[10px] font-black text-emerald-800 px-1 active:scale-90">◀</button>
-              <span id="set_vac_year_badge" class="text-[10px] font-black text-emerald-950 tnum">2026년 연차</span>
-              <button type="button" onclick="App.changeSettingsVacYear(1)" class="text-[10px] font-black text-emerald-800 px-1 active:scale-90">▶</button>
+            <div class="inline-flex items-center gap-0.5 bg-emerald-100/90 border border-emerald-300 rounded-xl px-1 py-0.5 shrink-0">
+              <button type="button" onclick="App.changeSettingsVacYear(-1)" aria-label="이전 연차 연도" class="min-w-[44px] min-h-[44px] text-xs font-black text-emerald-800 flex items-center justify-center active:scale-90">◀</button>
+              <span id="set_vac_year_badge" class="text-[10.5px] font-black text-emerald-950 px-1 tnum">2026년 연차</span>
+              <button type="button" onclick="App.changeSettingsVacYear(1)" aria-label="다음 연차 연도" class="min-w-[44px] min-h-[44px] text-xs font-black text-emerald-800 flex items-center justify-center active:scale-90">▶</button>
             </div>
           </div>
           <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2 nowrap tnum">
@@ -574,30 +596,35 @@
         </div>
 
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between nowrap"><h2 class="text-sm font-black text-slate-900">💾 수동 코드 백업 및 복원</h2><span class="text-[10px] font-bold text-emerald-600">개인정보 100% 기기 내 격리</span></div>
-          <div class="grid grid-cols-2 gap-2 text-xs pt-1">
-            <button onclick="App.copyBackupCode()" class="py-2 px-3 bg-slate-800 text-white font-black rounded-xl nowrap">📋 백업코드 복사</button>
-            <button onclick="App.toggleRestoreBox()" class="py-2 px-3 bg-emerald-600 text-white font-black rounded-xl nowrap">📥 코드 붙여넣어 복원</button>
+          <div class="flex items-center justify-between nowrap"><h2 class="text-sm font-black text-slate-900">💾 수동 파일 · 코드 백업 및 복원</h2><span class="text-[10px] font-bold text-emerald-600">개인정보 100% 기기 내 격리</span></div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] sm:text-xs pt-1">
+            <button type="button" onclick="App.exportBackupJsonFile()" class="min-h-[44px] py-2 px-2 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl nowrap flex items-center justify-center gap-1 shadow-sm active:scale-95 transition">💾 백업 파일(.json) 저장</button>
+            <button type="button" onclick="App.triggerImportBackupJsonFile()" class="min-h-[44px] py-2 px-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl nowrap flex items-center justify-center gap-1 shadow-sm active:scale-95 transition">📂 백업 파일 불러오기</button>
+          </div>
+          <input type="file" id="input_backup_json_file" accept=".json,application/json" class="hidden" onchange="App.handleBackupFileSelected(event)">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="App.copyBackupCode()" class="min-h-[44px] py-2 px-3 bg-slate-800 text-white font-black rounded-xl nowrap flex items-center justify-center active:scale-95 transition">📋 백업코드 복사</button>
+            <button type="button" onclick="App.toggleRestoreBox()" class="min-h-[44px] py-2 px-3 bg-emerald-600 text-white font-black rounded-xl nowrap flex items-center justify-center active:scale-95 transition">📥 코드 붙여넣어 복원</button>
           </div>
           <div id="restore_code_box" class="hidden pt-2 space-y-2">
             <textarea id="textarea_restore_code" rows="3" placeholder="백업코드를 여기에 붙여넣으세요..." class="w-full p-2.5 border border-blue-300 rounded-xl text-[11px] font-mono bg-slate-50"></textarea>
-            <button onclick="App.restoreFromCode()" class="w-full py-2.5 bg-emerald-600 text-white font-black rounded-xl text-xs nowrap">✔️ 이 백업코드로 데이터 즉시 복원하기</button>
+            <button type="button" onclick="App.restoreFromCode()" class="min-h-[44px] w-full py-2.5 bg-emerald-600 text-white font-black rounded-xl text-xs nowrap">✔️ 이 백업코드로 데이터 즉시 복원하기</button>
           </div>
         </div>
       </div>
     </main>
 
     <!-- 하단 네비게이션 -->
-    <nav class="fixed-bottom-nav bg-white/95 backdrop-blur border-t border-slate-300 px-0.5 py-2 grid grid-cols-5 text-center text-[10px] tracking-tighter font-bold text-slate-400 nowrap">
-      <button id="nav_home" onclick="App.switchTab('home', true)" class="py-0.5 flex flex-col items-center gap-0.5 active:scale-95 transition bottom-nav-active"><span class="text-base leading-none">📅</span><span>달력·홈</span></button>
-      <button id="nav_report" onclick="App.switchTab('report', true)" class="py-0.5 flex flex-col items-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">📊</span><span>연간리포트</span></button>
-      <button id="nav_severance" onclick="App.switchTab('severance', true)" class="py-0.5 flex flex-col items-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">🏦</span><span>예상퇴직금</span></button>
-      <button id="nav_rates" onclick="App.switchTab('rates', true)" class="py-0.5 flex flex-col items-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">💰</span><span>수당단가표</span></button>
-      <button id="nav_settings" onclick="App.switchTab('settings', true)" class="py-0.5 flex flex-col items-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">⚙️</span><span>설정·백업</span></button>
+    <nav class="fixed-bottom-nav bg-white/95 backdrop-blur border-t border-slate-300 px-0.5 py-1.5 grid grid-cols-5 text-center text-[10px] tracking-tighter font-bold text-slate-400 nowrap">
+      <button id="nav_home" onclick="App.switchTab('home', true)" class="min-h-[44px] py-1 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition bottom-nav-active"><span class="text-base leading-none">📅</span><span>달력·홈</span></button>
+      <button id="nav_report" onclick="App.switchTab('report', true)" class="min-h-[44px] py-1 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">📊</span><span>연간리포트</span></button>
+      <button id="nav_severance" onclick="App.switchTab('severance', true)" class="min-h-[44px] py-1 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">🏦</span><span>예상퇴직금</span></button>
+      <button id="nav_rates" onclick="App.switchTab('rates', true)" class="min-h-[44px] py-1 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">💰</span><span>수당단가표</span></button>
+      <button id="nav_settings" onclick="App.switchTab('settings', true)" class="min-h-[44px] py-1 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition"><span class="text-base leading-none">⚙️</span><span>설정·백업</span></button>
     </nav>
 
     <!-- 일자별 상세 설정 모달 (어두운 배경 터치 시 닫힘) -->
-    <div id="day_modal" onclick="if(event.target.id==='day_modal') App.closeDayModal()" class="fixed inset-0 bg-slate-900/60 hidden items-end justify-center z-50">
+    <div id="day_modal" onclick="if(event.target.id==='day_modal') App.requestCloseDayModal()" class="fixed inset-0 bg-slate-900/60 hidden items-end justify-center z-50">
       <div class="bg-white rounded-t-3xl max-w-[430px] w-full p-3.5 max-h-[92vh] overflow-y-auto overflow-x-hidden box-border shadow-2xl">
         <div class="flex justify-between items-center border-b border-slate-100 pb-2 mb-2.5 gap-2">
           <div class="min-w-0 flex-1">
@@ -608,7 +635,7 @@
             </div>
             <h3 id="modal_date_title" class="text-base font-black text-slate-900 mt-1 truncate">날짜 선택</h3>
           </div>
-          <button onclick="App.closeDayModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none px-1.5 shrink-0">&times;</button>
+          <button type="button" onclick="App.requestCloseDayModal()" aria-label="창 닫기" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 active:bg-slate-200 text-2xl font-bold leading-none shrink-0">&times;</button>
         </div>
         <div class="space-y-2.5 text-xs w-full box-border">
           <!-- 1. 일상 스케줄 · 메모 (메모뷰 달력 표시용) -->
@@ -696,6 +723,26 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- 앱 내부 커스텀 확인 모달 -->
+    <div id="app_confirm_modal" onclick="if(event.target.id==='app_confirm_modal') App.resolveConfirmModal(false)" class="fixed inset-0 bg-slate-900/65 backdrop-blur-[1px] hidden items-center justify-center z-[60] px-4">
+      <div class="bg-white rounded-3xl max-w-[360px] w-full p-4 shadow-2xl border border-slate-200 space-y-3 box-border">
+        <div class="flex items-center gap-2">
+          <span id="confirm_modal_icon" class="text-lg shrink-0">⚠️</span>
+          <h3 id="confirm_modal_title" class="text-sm font-black text-slate-900 truncate">확인</h3>
+        </div>
+        <p id="confirm_modal_message" class="text-xs font-bold text-slate-700 leading-relaxed whitespace-pre-line break-keep"></p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" id="confirm_modal_cancel" onclick="App.resolveConfirmModal(false)" class="min-h-[44px] py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-100 text-slate-700 font-black text-xs active:scale-95 transition">취소</button>
+          <button type="button" id="confirm_modal_ok" onclick="App.resolveConfirmModal(true)" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-rose-600 text-white font-black text-xs shadow-sm active:scale-95 transition">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 화면 하단 토스트 알림 -->
+    <div id="app_toast" role="status" aria-live="polite" class="fixed bottom-[78px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[400px] z-[70] pointer-events-none hidden">
+      <div id="app_toast_box" class="px-3.5 py-2.5 rounded-2xl shadow-xl border text-xs font-extrabold text-center leading-snug break-keep transition-all duration-200"></div>
     </div>
   </div>
   <script>
@@ -933,18 +980,27 @@
 
       stampMode: false,
       activeStampId: 'OT4',
+      stampUndoStack: [],
       ymPickerOpen: false,
 
       memoHubExpanded: false,
       focusedDateKey: null,
       focusClearTimer: null,
       focusDelayTimer: null,
+      lastKnownTodayKey: '',
 
       ghToken: '', ghGistId: '', ghAutoSync: true, ghLastSync: '',
       autoSyncTimer: null,
       isCloudSyncing: false,
       inputSaveTimer: null,
       calendarView: 'MEMO', selectedDateKey: null, selectedDayInfo: null,
+      modalInitialState: null,
+      confirmModalResolver: null,
+      confirmOpenedFromPop: false,
+      toastTimer: null,
+      _ignorePopCount: 0,
+      reportChartItems: [],
+      reportChartSelectedMonth: null,
       swipeAnimClass: '',
 
       summaryCache: {},
@@ -1010,6 +1066,8 @@
         this.initFastControlButtons();
         this.initSwipeGesture();
         this.initGridDelegation();
+        this.initHistoryNavigation();
+        this.initVisibilityRefresh();
 
         window.addEventListener('pagehide', () => this.flushPendingSave());
 
@@ -1027,9 +1085,162 @@
           }
         }
         this.resetBothViewsToToday();
+        this.lastKnownTodayKey = this.getTodayInfo().key;
         this.syncSettingsInputs();
         this.updateGithubUiStatus();
         this.render();
+      },
+
+      /* 화면 하단 토스트 알림 */
+      showToast(message, type = 'info', duration = 2700) {
+        const wrap = $('app_toast'), box = $('app_toast_box');
+        if (!wrap || !box) return;
+        const themeMap = {
+          success: 'bg-slate-900/95 text-emerald-300 border-emerald-500/60',
+          warn: 'bg-amber-950/95 text-amber-200 border-amber-400/70',
+          error: 'bg-rose-950/95 text-rose-200 border-rose-500/70',
+          info: 'bg-slate-900/95 text-sky-200 border-sky-500/60'
+        };
+        box.className = `px-3.5 py-2.5 rounded-2xl shadow-xl border text-xs font-extrabold text-center leading-snug break-keep ${themeMap[type] || themeMap.info}`;
+        box.innerText = String(message ?? '');
+        wrap.classList.remove('hidden', 'toast-anim');
+        void wrap.offsetWidth;
+        wrap.classList.add('toast-anim');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => {
+          wrap.classList.add('hidden');
+        }, duration);
+      },
+
+      /* 앱 내부 커스텀 확인 모달 (브라우저 기본 confirm 대체) */
+      showConfirmModal({ title = '확인', message = '', confirmText = '확인', cancelText = '취소', danger = true, fromPopstate = false } = {}) {
+        const modal = $('app_confirm_modal');
+        if (!modal) return Promise.resolve(false);
+        if (this.confirmModalResolver) {
+          this.confirmModalResolver(false);
+          this.confirmModalResolver = null;
+        }
+        setText('confirm_modal_icon', danger ? '⚠️' : '💡');
+        setText('confirm_modal_title', title);
+        setText('confirm_modal_message', message);
+        const cancelBtn = $('confirm_modal_cancel'), okBtn = $('confirm_modal_ok');
+        if (cancelBtn) cancelBtn.innerText = cancelText;
+        if (okBtn) {
+          okBtn.innerText = confirmText;
+          okBtn.className = danger
+            ? 'min-h-[44px] py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-sm active:scale-95 transition'
+            : 'min-h-[44px] py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow-sm active:scale-95 transition';
+        }
+        this.confirmOpenedFromPop = Boolean(fromPopstate);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (!fromPopstate) {
+          this.pushHistoryLayer('confirm');
+        }
+        return new Promise(resolve => {
+          this.confirmModalResolver = resolve;
+        });
+      },
+
+      resolveConfirmModal(result, fromPopstate = false) {
+        const modal = $('app_confirm_modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        const resolver = this.confirmModalResolver;
+        this.confirmModalResolver = null;
+        const wasFromPop = this.confirmOpenedFromPop;
+        this.confirmOpenedFromPop = false;
+        if (!fromPopstate && !wasFromPop && window.history?.state?._payApp && window.history.state.layer === 'confirm') {
+          // 확인 모달에서 '확인'을 눌러 day_modal까지 연속으로 닫아야 하는 경우는 호출측에서 처리할 수 있으므로 false일 때만 여기서 뒤로가기
+          if (!result || $('day_modal')?.classList.contains('hidden')) {
+            this.popHistoryLayerIfMatches('confirm');
+          }
+        }
+        if (resolver) resolver(Boolean(result));
+      },
+
+      /* 안드로이드 뒤로가기(history.pushState / popstate) 연동 */
+      initHistoryNavigation() {
+        if (!window.history || !window.history.replaceState) return;
+        window.history.replaceState({ _payApp: true, layer: 'root' }, '');
+        window.addEventListener('popstate', e => this.onPopState(e));
+      },
+
+      pushHistoryLayer(layer, extra = {}) {
+        if (!window.history || !window.history.pushState) return;
+        const cur = window.history.state;
+        if (cur && cur._payApp && cur.layer === layer) {
+          if (layer === 'tab') {
+            window.history.replaceState({ _payApp: true, layer, ...extra }, '');
+          }
+          return;
+        }
+        if (layer === 'tab' && cur && cur._payApp && cur.layer === 'ym_picker') {
+          window.history.replaceState({ _payApp: true, layer, ...extra }, '');
+          return;
+        }
+        window.history.pushState({ _payApp: true, layer, ...extra }, '');
+      },
+
+      popHistoryLayers(count = 1) {
+        if (!window.history || !window.history.back) return;
+        this._ignorePopCount = (this._ignorePopCount || 0) + 1;
+        if (count > 1) window.history.go(-count);
+        else window.history.back();
+      },
+
+      popHistoryLayerIfMatches(expectedLayer) {
+        const cur = window.history?.state;
+        if (cur && cur._payApp && cur.layer === expectedLayer) {
+          this.popHistoryLayers(1);
+        }
+      },
+
+      onPopState() {
+        if (this._ignorePopCount > 0) {
+          this._ignorePopCount--;
+          return;
+        }
+        const confirmEl = $('app_confirm_modal');
+        if (confirmEl && !confirmEl.classList.contains('hidden')) {
+          const wasFromPop = this.confirmOpenedFromPop;
+          this.resolveConfirmModal(false, true);
+          if (wasFromPop) {
+            this.closeDayModal(true, true);
+          }
+          return;
+        }
+        const dayModalEl = $('day_modal');
+        if (dayModalEl && !dayModalEl.classList.contains('hidden')) {
+          this.requestCloseDayModal(true);
+          return;
+        }
+        if (this.ymPickerOpen) {
+          this.toggleYmPicker(false, true);
+          return;
+        }
+        if (this.activeTab !== 'home') {
+          this.switchTab('home', false, true);
+          return;
+        }
+      },
+
+      /* 자정 날짜 변경 자동 감지 및 갱신 */
+      initVisibilityRefresh() {
+        this.lastKnownTodayKey = this.getTodayInfo().key;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') return;
+          const nowInfo = this.getTodayInfo();
+          if (this.lastKnownTodayKey && this.lastKnownTodayKey !== nowInfo.key) {
+            this.lastKnownTodayKey = nowInfo.key;
+            this.invalidateSummaryCache();
+            const tag = document.activeElement?.tagName;
+            const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+            this.render(isTyping, false);
+          }
+        });
       },
 
       bindFastTap(id, handler) {
@@ -1072,9 +1283,16 @@
         this.bindFastTap('btn_stamp_toggle', () => this.toggleStampMode());
       },
 
-      toggleYmPicker(forceState) {
+      toggleYmPicker(forceState, fromPopstate = false) {
         this.flushPendingSave();
-        this.ymPickerOpen = forceState !== undefined ? forceState : !this.ymPickerOpen;
+        const prev = this.ymPickerOpen;
+        const next = forceState !== undefined ? forceState : !this.ymPickerOpen;
+        this.ymPickerOpen = next;
+        if (!prev && next && !fromPopstate) {
+          this.pushHistoryLayer('ym_picker');
+        } else if (prev && !next && !fromPopstate) {
+          this.popHistoryLayerIfMatches('ym_picker');
+        }
         this.renderYmPicker();
       },
 
@@ -1092,7 +1310,7 @@
       },
 
       goToTodayFromPicker() {
-        this.ymPickerOpen = false;
+        if (this.ymPickerOpen) this.toggleYmPicker(false);
         this.goToTodayMonth(true, true);
       },
 
@@ -1105,13 +1323,13 @@
         if (!this.ymPickerOpen) {
           bar.classList.add('hidden');
           if (arrow) arrow.innerText = '▼';
-          if (btn) btn.className = 'px-3 py-0.5 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200/80 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition';
+          if (btn) btn.className = 'min-h-[44px] px-3.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200/80 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition';
           return;
         }
 
         bar.classList.remove('hidden');
         if (arrow) arrow.innerText = '▲';
-        if (btn) btn.className = 'px-3 py-0.5 rounded-xl bg-blue-50 border border-blue-300 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition';
+        if (btn) btn.className = 'min-h-[44px] px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-300 flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition';
         setText('ym_picker_year_label', `${ay}년`);
 
         const yChipsEl = $('ym_picker_year_chips');
@@ -1119,8 +1337,8 @@
           const years = [ay - 2, ay - 1, ay, ay + 1, ay + 2];
           yChipsEl.innerHTML = years.map(y => {
             const cls = (y === ay)
-              ? 'py-1 rounded-lg bg-slate-900 text-amber-300 font-black shadow-sm active:scale-95 transition'
-              : 'py-1 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold active:scale-95 transition';
+              ? 'min-h-[40px] py-1.5 rounded-xl bg-slate-900 text-amber-300 font-black shadow-sm active:scale-95 transition'
+              : 'min-h-[40px] py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold active:scale-95 transition';
             return `<button type="button" onclick="App.selectCalendarYear(${y})" class="${cls}">${y}년</button>`;
           }).join('');
         }
@@ -1130,8 +1348,8 @@
           let h = '';
           for (let m = 1; m <= 12; m++) {
             const cls = (m === am)
-              ? 'py-1.5 rounded-lg bg-blue-600 text-white font-black shadow-sm active:scale-95 transition'
-              : 'py-1.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 text-slate-800 font-black active:scale-95 transition';
+              ? 'min-h-[44px] py-2 rounded-xl bg-blue-600 text-white font-black shadow-sm active:scale-95 transition'
+              : 'min-h-[44px] py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-800 font-black active:scale-95 transition';
             h += `<button type="button" onclick="App.jumpToCalendarMonth(${m})" class="${cls}">${m}월</button>`;
           }
           mGridEl.innerHTML = h;
@@ -1159,7 +1377,7 @@
       },
 
       initStampPalette() {
-        setHtml('stamp_btns_grid', STAMP_PRESETS.map(s => `<button id="stamp_item_${s.id}" onclick="App.selectStamp('${s.id}')" class="py-1.5 px-0.5 rounded-lg truncate transition ${s.cls}">${s.label}</button>`).join(''));
+        setHtml('stamp_btns_grid', STAMP_PRESETS.map(s => `<button id="stamp_item_${s.id}" onclick="App.selectStamp('${s.id}')" class="min-h-[40px] py-2 px-0.5 rounded-lg truncate transition ${s.cls}">${s.label}</button>`).join(''));
         this.updateStampUI();
       },
       toggleStampMode() {
@@ -1171,17 +1389,25 @@
         this.updateStampUI();
       },
       updateStampUI() {
-        const btn = $('btn_stamp_toggle'), bar = $('stamp_palette_bar');
+        const btn = $('btn_stamp_toggle'), bar = $('stamp_palette_bar'), undoBtn = $('btn_stamp_undo');
         if (!btn || !bar) return;
         if (this.stampMode) {
           const cur = STAMP_PRESETS.find(s => s.id === this.activeStampId) || STAMP_PRESETS[0];
           btn.innerText = `🖌️ 도장ON: ${cur.label}`;
-          btn.className = 'shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black border border-amber-500 bg-amber-400 text-slate-950 shadow-sm active:scale-95 transition';
+          btn.className = 'shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-amber-500 bg-amber-400 text-slate-950 shadow-sm active:scale-95 transition flex items-center justify-center';
           bar.classList.remove('hidden');
         } else {
           btn.innerText = '🖌️ 도장입력 OFF';
-          btn.className = 'shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition';
+          btn.className = 'shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition flex items-center justify-center';
           bar.classList.add('hidden');
+        }
+        if (undoBtn) {
+          const cnt = this.stampUndoStack.length;
+          undoBtn.disabled = cnt === 0;
+          undoBtn.innerText = cnt > 0 ? `↩ 되돌리기 (${cnt})` : '↩ 되돌리기';
+          undoBtn.className = cnt > 0
+            ? 'min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-500 bg-white text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition nowrap'
+            : 'min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-300 bg-white/70 text-amber-800/50 font-black text-[10.5px] flex items-center justify-center gap-1 cursor-not-allowed nowrap';
         }
         STAMP_PRESETS.forEach(s => {
           const el = $(`stamp_item_${s.id}`);
@@ -1200,17 +1426,20 @@
           this.setWorkRecord(k, keptShift ? { type: 'NORMAL', hours: 0, shift: keptShift, customShift: true } : null);
         };
 
+        if (preset.type !== 'DEFAULT' && ev.isRedOffDay && preset.type !== 'HOLIDAY') {
+          if (preset.type === 'OT' || preset.type === 'NIGHT_OT') {
+            this.showToast('주말·공휴일(휴무일) 근무는 [주간특근] 또는 [야간특근] 도장을 사용해 주세요.', 'warn');
+          } else {
+            this.showToast('주말·공휴일(휴무일)은 이미 유급 휴무일이므로 휴가·공가·필수교육을 찍을 수 없습니다.', 'warn');
+          }
+          return;
+        }
+
+        const beforeJson = JSON.stringify(this.records[k] || null);
+
         if (preset.type === 'DEFAULT') {
           clearOrRestoreShift();
         } else {
-          if (ev.isRedOffDay && preset.type !== 'HOLIDAY') {
-            if (preset.type === 'OT' || preset.type === 'NIGHT_OT') {
-              alert('주말·공휴일(휴무일) 근무는 [주간특근] 또는 [야간특근] 도장을 사용해 주세요.');
-            } else {
-              alert('주말·공휴일(휴무일)은 이미 유급 휴무일이므로 휴가·공가·필수교육을 찍을 수 없습니다.');
-            }
-            return;
-          }
           const isSame = curRec.type === preset.type &&
             ((preset.type !== 'OT' && preset.type !== 'NIGHT_OT') || Number(curRec.hours) === preset.hours) &&
             (preset.type !== 'HOLIDAY' || (Number(curRec.hours) === preset.hours && curRec.holKind === preset.holKind)) &&
@@ -1228,8 +1457,36 @@
             this.setWorkRecord(k, nextRec);
           }
         }
+
+        const afterJson = JSON.stringify(this.records[k] || null);
+        if (beforeJson !== afterJson) {
+          this.stampUndoStack.push({
+            key: k,
+            prevRecord: beforeJson === 'null' ? null : JSON.parse(beforeJson)
+          });
+          if (this.stampUndoStack.length > 5) this.stampUndoStack.shift();
+        }
+
         this.save();
         this.render(true);
+      },
+      undoStamp() {
+        if (this.stampUndoStack.length === 0) {
+          this.showToast('되돌릴 도장 입력 내역이 없습니다.', 'info');
+          return;
+        }
+        const item = this.stampUndoStack.pop();
+        this.invalidateSummaryCache();
+        if (item.prevRecord === null) delete this.records[item.key];
+        else this.records[item.key] = item.prevRecord;
+        this.save();
+        this.render(true);
+        const [, mm, dd] = item.key.split('-').map(Number);
+        const grid = $('calendar_grid');
+        if (grid && grid.querySelector(`[data-date-key="${item.key}"]`)) {
+          this.triggerFocusFlash(item.key);
+        }
+        this.showToast(`↩ ${mm}월 ${dd}일 도장 입력을 되돌렸습니다.`, 'info', 2000);
       },
 
       initRetroSelectors() {
@@ -1351,9 +1608,9 @@
       jumpToDateOnCalendar(y, m, d) {
         this.memoYear = y;
         this.memoMonth = m;
-        this.memoPayOffset = 0;
+        this.memoPayOffset = (d <= 20) ? 0 : 1;
         this.calendarView = 'MEMO';
-        this.ymPickerOpen = false;
+        if (this.ymPickerOpen) this.toggleYmPicker(false);
         this.syncViewButtonsUI();
         const k = this.formatKey(y, m, d);
         this.focusedDateKey = null;
@@ -1406,12 +1663,12 @@
       },
 
       initSwipeGesture() {
-        const z = $('tab_home');
+        const z = $('calendar_swipe_zone');
         if (!z) return;
         let sx = 0, sy = 0, ignoreSwipe = false, isHorizSwipe = false;
         z.addEventListener('touchstart', e => {
           if (e.touches.length === 1) {
-            ignoreSwipe = Boolean(e.target?.closest('button, input, textarea, select, a, summary'));
+            ignoreSwipe = Boolean(e.target?.closest('#ym_picker_bar, #stamp_palette_bar, button, input, textarea, select, a, summary'));
             isHorizSwipe = false;
             sx = e.touches[0].clientX;
             sy = e.touches[0].clientY;
@@ -1486,12 +1743,12 @@
           if (silent) {
             this.autoSyncTimer = setTimeout(() => this.cloudBackupToGithub(true), 1500);
           } else {
-            alert('⏳ 현재 클라우드 동기화가 진행 중입니다. 1~2초 후 다시 눌러주세요.');
+            this.showToast('⏳ 현재 클라우드 동기화가 진행 중입니다. 1~2초 후 다시 눌러주세요.', 'info');
           }
           return;
         }
         const t = ($('input_gh_token')?.value || '').trim() || this.ghToken;
-        if (!t) { if (!silent) alert('깃허브 열쇠 번호를 입력해 주세요.'); return; }
+        if (!t) { if (!silent) this.showToast('깃허브 열쇠 번호를 입력해 주세요.', 'warn'); return; }
         this.ghToken = t;
         this.isCloudSyncing = true;
         this.updateGithubUiStatus('⏳ 백업 중...');
@@ -1505,25 +1762,25 @@
           const d = await r.json(); this.ghGistId = d.id;
           const now = new Date(); this.ghLastSync = `${now.getMonth() + 1}.${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           this.save(true); this.updateGithubUiStatus('✔ 백업 완료');
-          if (!silent) alert('☁️ 깃허브 비공개 금고에 백업되었습니다!');
-        } catch (e) { this.updateGithubUiStatus('⚠️ 열쇠 확인', true); if (!silent) alert('백업 실패: 열쇠 번호를 확인해 주세요.'); }
+          if (!silent) this.showToast('☁️ 깃허브 비공개 금고에 백업되었습니다!', 'success');
+        } catch (e) { this.updateGithubUiStatus('⚠️ 열쇠 확인', true); if (!silent) this.showToast('백업 실패: 열쇠 번호를 확인해 주세요.', 'error'); }
         finally { this.isCloudSyncing = false; }
       },
       async cloudRestoreFromGithub() {
         clearTimeout(this.autoSyncTimer);
         this.autoSyncTimer = null;
         if (this.isCloudSyncing) {
-          alert('⏳ 현재 클라우드 동기화가 진행 중입니다. 1~2초 후 다시 눌러주세요.');
+          this.showToast('⏳ 현재 클라우드 동기화가 진행 중입니다. 1~2초 후 다시 눌러주세요.', 'info');
           return;
         }
         const t = ($('input_gh_token')?.value || '').trim() || this.ghToken;
-        if (!t) return alert('깃허브 열쇠 번호를 먼저 입력해 주세요.');
+        if (!t) { this.showToast('깃허브 열쇠 번호를 먼저 입력해 주세요.', 'warn'); return; }
         this.ghToken = t;
         this.isCloudSyncing = true;
         this.updateGithubUiStatus('⏳ 복원 중...');
         try {
           this.ghGistId = ''; const gid = await this.findExistingGistId(t);
-          if (!gid) { this.updateGithubUiStatus(); return alert('백업 파일을 찾지 못했습니다.'); }
+          if (!gid) { this.updateGithubUiStatus(); this.showToast('백업 파일을 찾지 못했습니다.', 'error'); return; }
           const r = await fetch(`https://api.github.com/gists/${gid}?_t=${Date.now()}`, { headers: this.getGithubHeaders(t), cache: 'no-store' });
           if (!r.ok) throw new Error('ERR');
           const d = await r.json();
@@ -1534,8 +1791,9 @@
           if (this.priorUsedVacation < 0) this.priorUsedVacation = 0;
           this.save(true); this.syncSettingsInputs(); this.render();
           this.updateGithubUiStatus('✔ 복원 완료');
-          alert('📥 깃허브 금고에서 데이터를 복원했습니다!'); this.switchTab('home');
-        } catch (e) { this.updateGithubUiStatus('⚠️ 복원 오류', true); alert('복원에 실패했습니다.'); }
+          this.showToast('📥 깃허브 금고에서 데이터를 복원했습니다!', 'success');
+          this.switchTab('home');
+        } catch (e) { this.updateGithubUiStatus('⚠️ 복원 오류', true); this.showToast('복원에 실패했습니다.', 'error'); }
         finally { this.isCloudSyncing = false; }
       },
 
@@ -1544,10 +1802,12 @@
         const ty = this.calendarView === 'PAY' ? this.payViewYear : this.memoYear;
         this.memoYear = ty; this.memoMonth = m; this.memoPayOffset = 0;
         this.payViewYear = ty; this.payViewMonth = m;
+        const wasPickerOpen = this.ymPickerOpen;
         this.ymPickerOpen = false;
         if (this.activeTab !== 'home') {
           this.switchTab('home');
         } else {
+          if (wasPickerOpen) this.popHistoryLayerIfMatches('ym_picker');
           this.render(false);
         }
       },
@@ -1689,6 +1949,7 @@
       },
 
       loadStateObject(p, mergeExistingMemos = false) {
+        this.stampUndoStack = [];
         if (p.basePay !== undefined) this.basePay = Number(p.basePay) || 0;
         if (p.retroOldBase !== undefined) this.retroOldBase = Number(p.retroOldBase) || 0;
         if (p.retroNewBase !== undefined) this.retroNewBase = Number(p.retroNewBase) || 0;
@@ -1813,8 +2074,8 @@
 
       syncViewButtonsUI() {
         const v = this.calendarView;
-        const activeCls = 'w-full py-1.5 rounded-lg text-[11.5px] font-black transition bg-white text-blue-700 shadow-sm border border-blue-200 flex items-center justify-center gap-1 active:scale-95 nowrap';
-        const inactiveCls = 'w-full py-1.5 rounded-lg text-[11.5px] font-bold transition text-slate-500 flex items-center justify-center gap-1 active:scale-95 nowrap';
+        const activeCls = 'w-full min-h-[44px] py-2 rounded-lg text-[11.5px] font-black transition bg-white text-blue-700 shadow-sm border border-blue-200 flex items-center justify-center gap-1 active:scale-95 nowrap';
+        const inactiveCls = 'w-full min-h-[44px] py-2 rounded-lg text-[11.5px] font-bold transition text-slate-500 flex items-center justify-center gap-1 active:scale-95 nowrap';
 
         const btmMemo = $('btm_view_btn_MEMO'), btmPay = $('btm_view_btn_PAY');
         if (btmMemo) btmMemo.className = (v === 'MEMO') ? activeCls : inactiveCls;
@@ -1870,29 +2131,129 @@
         this.save(); this.render();
       },
 
+      exportBackupJsonFile() {
+        this.flushPendingSave();
+        this.save(true);
+        const payload = this.getExportPayload(false);
+        const ti = this.getTodayInfo();
+        const ymd = `${ti.y}${String(ti.m).padStart(2, '0')}${String(ti.d).padStart(2, '0')}`;
+        const filename = `월급달력_백업_${ymd}.json`;
+        try {
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          this.showToast(`💾 '${filename}' 파일이 저장되었습니다!`, 'success');
+        } catch (e) {
+          this.showToast('백업 파일 저장 중 오류가 발생했습니다.', 'error');
+        }
+      },
+      triggerImportBackupJsonFile() {
+        const input = $('input_backup_json_file');
+        if (!input) return;
+        input.value = '';
+        input.click();
+      },
+      async handleBackupFileSelected(event) {
+        const file = event?.target?.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+            (parsed.records === undefined && parsed.monthExtras === undefined && parsed.version === undefined && parsed.basePay === undefined)) {
+            this.showToast('올바른 월급달력 백업(.json) 파일이 아닙니다.', 'error');
+            return;
+          }
+          const recCount = parsed.records && typeof parsed.records === 'object' ? Object.keys(parsed.records).length : 0;
+          const exportedLabel = parsed.exportedAt ? `\n저장 시각: ${String(parsed.exportedAt).slice(0, 16).replace('T', ' ')}` : '';
+          const ok = await this.showConfirmModal({
+            title: '백업 파일 복원 확인',
+            message: `'${file.name}' 파일(기록 ${recCount}일${exportedLabel})로 현재 데이터를 덮어써서 복원할까요?`,
+            confirmText: '복원하기',
+            cancelText: '취소',
+            danger: false
+          });
+          if (!ok) return;
+          this.loadStateObject(parsed, false);
+          if (this.priorUsedVacation < 0) this.priorUsedVacation = 0;
+          this.save(true);
+          this.syncSettingsInputs();
+          this.render();
+          this.showToast('📂 백업 파일에서 데이터를 복원했습니다!', 'success');
+          this.switchTab('home');
+        } catch (e) {
+          this.showToast('JSON 파일을 읽는 데 실패했습니다. 파일 형식을 확인해 주세요.', 'error');
+        } finally {
+          if (event?.target) event.target.value = '';
+        }
+      },
+      fallbackCopyText(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      },
       copyBackupCode() {
         this.save(true);
         const s = JSON.stringify(this.getExportPayload(false));
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(s)
-            .then(() => alert('백업코드가 복사되었습니다!'))
-            .catch(() => prompt('아래 백업코드를 전체 선택하여 복사하세요:', s));
+            .then(() => this.showToast('📋 백업코드가 클립보드에 복사되었습니다!', 'success'))
+            .catch(() => {
+              if (this.fallbackCopyText(s)) {
+                this.showToast('📋 백업코드가 복사되었습니다!', 'success');
+              } else {
+                const box = $('restore_code_box'), ta = $('textarea_restore_code');
+                if (box && ta) {
+                  box.classList.remove('hidden');
+                  ta.value = s;
+                  ta.focus();
+                  ta.select();
+                }
+                this.showToast('자동 복사에 실패했습니다. 아래 입력창에서 직접 복사해 주세요.', 'warn', 3600);
+              }
+            });
+        } else if (this.fallbackCopyText(s)) {
+          this.showToast('📋 백업코드가 복사되었습니다!', 'success');
         } else {
-          prompt('아래 백업코드를 전체 선택하여 복사하세요:', s);
+          const box = $('restore_code_box'), ta = $('textarea_restore_code');
+          if (box && ta) {
+            box.classList.remove('hidden');
+            ta.value = s;
+            ta.focus();
+            ta.select();
+          }
+          this.showToast('자동 복사가 지원되지 않습니다. 아래 입력창에서 직접 복사해 주세요.', 'warn', 3600);
         }
       },
       toggleRestoreBox() { $('restore_code_box').classList.toggle('hidden'); },
       restoreFromCode() {
         const raw = $('textarea_restore_code').value.trim();
-        if (!raw) return;
+        if (!raw) {
+          this.showToast('복원할 백업코드를 입력해 주세요.', 'warn');
+          return;
+        }
         try {
           this.loadStateObject(JSON.parse(raw), false);
           this.save();
           this.syncSettingsInputs();
           this.render();
-          alert('✔ 백업코드 복원이 완료되었습니다!');
+          this.showToast('✔ 백업코드 복원이 완료되었습니다!', 'success');
           this.switchTab('home');
-        } catch (e) { alert('코드 형식 오류입니다.'); }
+        } catch (e) { this.showToast('백업코드 형식 오류입니다. 코드를 다시 확인해 주세요.', 'error'); }
       },
       getTodayInfo() {
         const n = new Date(), y = n.getFullYear(), m = n.getMonth() + 1, d = n.getDate(), dow = n.getDay();
@@ -2078,8 +2439,15 @@
         return u;
       },
 
-      switchTab(tab, fromNav = false) {
+      switchTab(tab, fromNav = false, fromPopstate = false) {
         this.flushPendingSave();
+        if (tab !== 'home') {
+          this.ymPickerOpen = false;
+          this.pushHistoryLayer('tab', { tab });
+        } else if (!fromPopstate) {
+          this.popHistoryLayerIfMatches('tab');
+        }
+
         if (fromNav && tab === 'home') {
           this.activeTab = 'home';
           ['home', 'report', 'severance', 'rates', 'settings'].forEach(t => {
@@ -2670,6 +3038,8 @@
           this.applyStampOnCell(ev);
           return;
         }
+        const m = $('day_modal');
+        const wasOpen = Boolean(m && !m.classList.contains('hidden'));
         this.selectedDateKey = ev.key; this.selectedDayInfo = ev;
         setText('modal_date_title', `${ev.y}년 ${ev.m}월 ${ev.d}일 (${ev.dayName}요일)`);
         const b = $('modal_shift_badge');
@@ -2712,7 +3082,15 @@
         this.updateModalMemoColorPreview(ev.memoColor);
         if ($('modal_pay_memo_input')) $('modal_pay_memo_input').value = ev.payMemo || '';
         this.setMoneyInputVal('modal_pay_ded_input', ev.payDed > 0 ? ev.payDed : '');
-        const m = $('day_modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        this.modalInitialState = {
+          memo: $('modal_memo_input')?.value || '',
+          payMemo: $('modal_pay_memo_input')?.value || '',
+          payDed: this.parseMoneyRaw($('modal_pay_ded_input')?.value) || 0
+        };
+        m.classList.remove('hidden'); m.classList.add('flex');
+        if (!wasOpen) {
+          this.pushHistoryLayer('day_modal');
+        }
       },
 
       addQuickPayDed(amt, defaultLabel = '') {
@@ -2796,9 +3174,9 @@
         if (!this.selectedDateKey) return;
         if (this.selectedDayInfo?.isRedOffDay && type !== 'DEFAULT' && type !== 'HOLIDAY') {
           if (type === 'OT' || type === 'NIGHT_OT') {
-            alert('주말·공휴일(휴무일) 근무는 [주간특근] 또는 [야간특근]으로 선택해 주세요.');
+            this.showToast('주말·공휴일(휴무일) 근무는 [주간특근] 또는 [야간특근]으로 선택해 주세요.', 'warn');
           } else {
-            alert('주말·공휴일(휴무일)은 이미 유급 휴무일이므로 휴가·공가·필수교육을 지정할 수 없습니다.');
+            this.showToast('주말·공휴일(휴무일)은 이미 유급 휴무일이므로 휴가·공가·필수교육을 지정할 수 없습니다.', 'warn');
           }
           return;
         }
@@ -2832,7 +3210,7 @@
         const p = this.records[this.selectedDateKey] || {};
         let tt = p.type || this.selectedDayInfo.type;
         if (this.selectedDayInfo?.isRedOffDay && tt !== 'HOLIDAY') {
-          alert('주말·공휴일(휴무일)입니다. 휴일 근무 시에는 위쪽의 [주간특근] 또는 [야간특근] 버튼을 선택해 주세요.');
+          this.showToast('주말·공휴일(휴무일)입니다. 휴일 근무 시에는 위쪽의 [주간특근] 또는 [야간특근] 버튼을 선택해 주세요.', 'warn');
           $('modal_shift_select').value = this.selectedDayInfo.shift;
           return;
         }
@@ -2876,7 +3254,53 @@
         const updatedEv = this.evaluateDay(this.selectedDayInfo.y, this.selectedDayInfo.m, this.selectedDayInfo.d, this.selectedDayInfo.isOtherMonth);
         this.onCellTap(updatedEv, true);
       },
-      closeDayModal() { const m = $('day_modal'); m.classList.add('hidden'); m.classList.remove('flex'); this.selectedDateKey = null; },
+      isDayModalDirty() {
+        const m = $('day_modal');
+        if (!this.selectedDateKey || !m || m.classList.contains('hidden')) return false;
+        const init = this.modalInitialState || { memo: '', payMemo: '', payDed: 0 };
+        const curMemo = $('modal_memo_input')?.value || '';
+        const curPayMemo = $('modal_pay_memo_input')?.value || '';
+        const curPayDed = this.parseMoneyRaw($('modal_pay_ded_input')?.value) || 0;
+        return curMemo !== init.memo || curPayMemo !== init.payMemo || curPayDed !== init.payDed;
+      },
+      async requestCloseDayModal(fromPopstate = false) {
+        const m = $('day_modal');
+        if (!m || m.classList.contains('hidden')) return;
+        if (!this.isDayModalDirty()) {
+          this.closeDayModal(false, fromPopstate);
+          return;
+        }
+        const ok = await this.showConfirmModal({
+          title: '작성 중인 내용 확인',
+          message: '입력 중인 내용을 저장하지 않고 닫을까요?',
+          confirmText: '저장 안 함 · 닫기',
+          cancelText: '계속 입력',
+          danger: true,
+          fromPopstate
+        });
+        if (ok) {
+          if (!fromPopstate && window.history?.state?._payApp && window.history.state.layer === 'confirm') {
+            this.popHistoryLayers(2);
+            this.closeDayModal(true, false);
+          } else {
+            this.closeDayModal(false, fromPopstate);
+          }
+        } else if (fromPopstate) {
+          this.pushHistoryLayer('day_modal');
+        }
+      },
+      closeDayModal(skipHistoryPop = false, fromPopstate = false) {
+        const m = $('day_modal');
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+        this.selectedDateKey = null;
+        this.modalInitialState = null;
+        if (!skipHistoryPop && !fromPopstate) {
+          this.popHistoryLayerIfMatches('day_modal');
+        }
+      },
 
       changeMonth(d) {
         this.flushPendingSave();
@@ -2893,11 +3317,18 @@
         }
         this.render();
       },
-      changeReportYear(d) { this.reportYear += d; this.render(); },
+      changeReportYear(d) { this.reportYear += d; this.reportChartSelectedMonth = null; this.render(); },
       jumpToMonthFromReport(y, m) { this.jumpToPayMonth(y, m); },
-      resetCurrentMonth() {
+      async resetCurrentMonth() {
         const pm = this.getActivePayYM();
-        if (!confirm(`${pm.m}월 급여 근무 내역 및 현황표(급여·상여·세후·소급) 입력값을 초기화하시겠습니까? (개인 메모 및 기본급·4대보험 설정은 유지됩니다)`)) return;
+        const ok = await this.showConfirmModal({
+          title: `${pm.m}월 급여 초기화`,
+          message: `${pm.m}월 급여 근무 내역 및 현황표(급여·상여·세후·소급) 입력값을 초기화하시겠습니까?\n(개인 메모 및 기본급·4대보험 설정은 유지됩니다)`,
+          confirmText: '초기화',
+          cancelText: '취소',
+          danger: true
+        });
+        if (!ok) return;
         this.getCutoffDates(pm.y, pm.m).forEach(dt => this.setWorkRecord(this.formatKey(dt.y, dt.m, dt.d), null));
         const k = this.getMonthKey(pm.y, pm.m), ex = this.monthExtras[k];
         if (ex) {
@@ -2914,7 +3345,9 @@
             delete this.monthExtras[k];
           }
         }
+        this.stampUndoStack = [];
         this.save(); this.render();
+        this.showToast(`↺ ${pm.m}월 급여 입력값이 초기화되었습니다.`, 'info');
       },
       escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); },
       buildCellHeaderHtml(dtTxt, dc, isT, bk) {
@@ -3330,10 +3763,19 @@
         const unusedPay = Math.round(rem * oneDayVacPay);
         let tg = 0, tn = 0, tw = 0, tb = 0, td = 0, to = 0, thc = 0, thh = 0, tni = 0;
         const rows = [];
+        const monthlyChartItems = [];
         for (let m = 1; m <= 12; m++) {
           const c = this.calculateMonthSummary(y, m);
           tg += c.finalGross; tn += c.finalNet; tw += c.finalWage; tb += (c.finalBonus + c.retroGross); td += c.finalDed;
           to += c.sumOtH; thc += c.holCount; thh += (c.sumHolBaseH + c.sumHolOverH); tni += c.sumNightH;
+          monthlyChartItems.push({
+            y, m,
+            net: Math.round(c.finalNet),
+            gross: Math.round(c.finalGross),
+            hasBonus: (c.finalBonus + c.retroGross) > 0,
+            isVerified: c.isVerifiedSlip,
+            hasRetro: c.hasRetro
+          });
           const tags = `${c.isVerifiedSlip ? '<span class="ml-0.5 text-[8.5px] text-sky-600">✔</span>' : ''}${c.hasRetro ? '<span class="ml-0.5 text-[8px] bg-amber-100 text-amber-900 px-1 rounded font-black">소급</span>' : ''}`;
           rows.push(`<tr onclick="App.jumpToMonthFromReport(${y},${m})" class="cursor-pointer hover:bg-slate-50"><td class="py-2 pl-2 font-extrabold">${m}월${tags}</td><td class="py-2 px-0.5 text-right text-slate-600">${Math.round(c.finalWage).toLocaleString()}</td><td class="py-2 px-0.5 text-right font-bold text-slate-800">${Math.round(c.finalGross).toLocaleString()}</td><td class="py-2 pr-2 text-right font-black text-emerald-700">${Math.round(c.finalNet).toLocaleString()}</td></tr>`);
         }
@@ -3350,6 +3792,111 @@
         setText('rep_sum_night', `${tni}h`);
         setText('rep_sum_vac', `${this.fmtVacNum(totalUsed)}일`);
         setHtml('rep_monthly_tbody', rows.join(''));
+        this.renderAnnualNetPayChart(y, monthlyChartItems);
+      },
+
+      renderAnnualNetPayChart(y, items) {
+        const box = $('rep_svg_chart_box');
+        if (!box) return;
+        this.reportChartItems = items || [];
+        const maxVal = Math.max(...items.map(it => it.net), 0);
+        const minVal = Math.min(...items.map(it => it.net), 0);
+
+        if (maxVal === 0 && minVal === 0) {
+          box.innerHTML = `<svg viewBox="0 0 380 130" class="w-full h-auto block select-none" role="img" aria-label="${y}년 월별 세후 실수령액 막대그래프">
+            <line x1="36" y1="92" x2="372" y2="92" stroke="#cbd5e1" stroke-width="1.2"/>
+            ${items.map((it, i) => {
+              const cx = 36 + i * 28 + 14;
+              return `<rect x="${cx - 9}" y="89" width="18" height="3" rx="1.5" fill="#cbd5e1"/>
+                      <text x="${cx}" y="108" text-anchor="middle" font-size="9" font-weight="800" fill="#64748b">${it.m}월</text>`;
+            }).join('')}
+            <text x="204" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#94a3b8">기본급을 입력하면 1~12월 세후 실수령액 그래프가 표시됩니다</text>
+          </svg>`;
+          const infoEl = $('rep_chart_selected_info');
+          if (infoEl) infoEl.classList.add('hidden');
+          return;
+        }
+
+        const stepUnit = maxVal >= 5000000 ? 1000000 : 500000;
+        const yMax = Math.max(stepUnit, Math.ceil((maxVal * 1.14) / stepUnit) * stepUnit);
+        const yMin = minVal < 0 ? Math.floor((minVal * 1.1) / 500000) * 500000 : 0;
+        const span = Math.max(1, yMax - yMin);
+
+        const W = 380, H = 192, padL = 36, padR = 8, padT = 24, padB = 24;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const toY = val => padT + ((yMax - val) / span) * plotH;
+        const zeroY = toY(0);
+
+        const gridVals = [yMax, Math.round(yMax / 2), 0];
+        if (yMin < 0) gridVals.push(yMin);
+        const gridSvg = gridVals.map(gv => {
+          const gy = toY(gv);
+          const isZero = gv === 0;
+          const lbl = gv === 0 ? '0' : `${Math.round(gv / 10000)}만`;
+          return `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="${isZero ? '#94a3b8' : '#e2e8f0'}" stroke-width="${isZero ? '1.2' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>
+                  <text x="${padL - 4}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#64748b">${lbl}</text>`;
+        }).join('');
+
+        const slotW = plotW / 12;
+        const barW = 18;
+        const barsSvg = items.map((it, idx) => {
+          const cx = padL + idx * slotW + slotW / 2;
+          const bx = cx - barW / 2;
+          const isBest = maxVal > 0 && it.net === maxVal;
+          const isSelected = this.reportChartSelectedMonth === it.m;
+          const valY = toY(it.net);
+          const barTop = it.net >= 0 ? valY : zeroY;
+          const rawH = Math.abs(zeroY - valY);
+          const bh = it.net === 0 ? 2 : Math.max(3, rawH);
+          const yPos = it.net === 0 ? zeroY - 2 : barTop;
+
+          let fill = '#10b981';
+          if (it.net < 0) fill = '#f43f5e';
+          else if (isBest) fill = '#f59e0b';
+          else if (it.hasBonus) fill = '#3b82f6';
+
+          const manVal = Math.round(it.net / 10000);
+          const valLabel = it.net === 0 ? '0' : `${manVal.toLocaleString()}`;
+          const valLabelY = it.net >= 0 ? Math.max(11, yPos - 4) : Math.min(H - padB - 2, yPos + bh + 10);
+          const labelColor = isSelected ? '#0f172a' : (isBest ? '#b45309' : (it.net < 0 ? '#be123c' : '#475569'));
+          const selStroke = isSelected ? 'stroke="#0f172a" stroke-width="1.8"' : '';
+
+          return `<g class="cursor-pointer" onclick="App.selectReportChartMonth(${y},${it.m})">
+            <rect x="${(padL + idx * slotW).toFixed(1)}" y="${padT - 10}" width="${slotW.toFixed(1)}" height="${(plotH + padB + 8).toFixed(1)}" fill="transparent"/>
+            <rect x="${bx.toFixed(1)}" y="${yPos.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" ${selStroke}/>
+            ${isBest ? `<text x="${cx.toFixed(1)}" y="${Math.max(8, valLabelY - 9).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="900" fill="#d97706">★</text>` : ''}
+            <text x="${cx.toFixed(1)}" y="${valLabelY.toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="900" fill="${labelColor}">${valLabel}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" font-weight="${isSelected ? '900' : '800'}" fill="${isSelected ? '#2563eb' : '#475569'}">${it.m}월</text>
+          </g>`;
+        }).join('');
+
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none" role="img" aria-label="${y}년 1~12월 세후 실수령액 막대그래프">${gridSvg}${barsSvg}</svg>`;
+        this.updateReportChartSelectedInfo(y);
+      },
+
+      selectReportChartMonth(y, m) {
+        this.reportChartSelectedMonth = (this.reportChartSelectedMonth === m) ? null : m;
+        this.renderAnnualNetPayChart(y, this.reportChartItems);
+      },
+
+      updateReportChartSelectedInfo(y) {
+        const infoEl = $('rep_chart_selected_info');
+        if (!infoEl) return;
+        const item = this.reportChartItems.find(it => it.m === this.reportChartSelectedMonth && it.y === y);
+        if (!item) {
+          infoEl.classList.add('hidden');
+          return;
+        }
+        infoEl.classList.remove('hidden');
+        const badges = `${item.isVerified ? ' · ✔현황표' : ''}${item.hasRetro ? ' · 소급포함' : ''}`;
+        infoEl.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-black text-slate-900 truncate">📌 ${y}년 ${item.m}월 세후 <span class="text-emerald-700">${item.net.toLocaleString()}원</span></div>
+            <div class="text-[9.5px] font-bold text-slate-500 truncate">세전 지급계 ${item.gross.toLocaleString()}원${badges}</div>
+          </div>
+          <button type="button" onclick="App.jumpToMonthFromReport(${y},${item.m})" class="shrink-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-blue-600 text-white font-black text-[10px] active:scale-95 transition nowrap">급여 이동 ➔</button>
+        `;
       },
 
       renderRateTable(base, rate) {
