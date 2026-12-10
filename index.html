@@ -39,11 +39,11 @@
     .bottom-nav-active { color: #2563eb; font-weight: 900; }
     .nowrap { white-space: nowrap; }
     .tnum { font-variant-numeric: tabular-nums; }
-    .memo-chip { width: 100%; color: #0f172a; font-size: clamp(7.4px, 2vw, 8.5px); font-weight: 800; letter-spacing: -.05em; line-height: 1.2; padding: 2px; border-radius: 3px; word-break: keep-all; overflow-wrap: break-word; white-space: normal; text-align: left; box-sizing: border-box; }
-    .memo-chip-rec-solar { border-left: 3px solid #2563eb !important; padding-left: 3px; }
-    .memo-chip-rec-lunar { border-left: 3px solid #7c3aed !important; padding-left: 3px; }
-    /* [안 A] 메모뷰 근무 기록 원색 솔리드 배지 (360px 소형 화면 잘림 방지 보정) */
-    .work-top-chip { width: 100%; font-size: clamp(6.8px, 1.9vw, 8.1px); font-weight: 900; letter-spacing: -.06em; line-height: 1.24; padding: 1.5px 0.5px; border-radius: 3px; text-align: center; white-space: nowrap; overflow: hidden; box-sizing: border-box; box-shadow: 0 1px 1.5px rgba(15,23,42,0.16); }
+    .memo-chip { width: 100%; color: #1e293b; font-size: clamp(7.4px, 2vw, 8.5px); font-weight: 800; letter-spacing: -.05em; line-height: 1.2; padding: 2px 3px; border-radius: 4px; word-break: keep-all; overflow-wrap: break-word; white-space: normal; text-align: left; box-sizing: border-box; }
+    .memo-chip-rec-solar { border: none; border-left: 3px solid #2563eb; padding-left: 3.5px; }
+    .memo-chip-rec-lunar { border: none; border-left: 3px solid #7c3aed; padding-left: 3.5px; }
+    /* [안 A] 메모뷰 근무 기록 원색 솔리드 알약 배지 (360px 소형 화면 잘림 방지 보정) */
+    .work-top-chip { width: 100%; font-size: clamp(7.3px, 2.05vw, 8.6px); font-weight: 900; letter-spacing: -.06em; line-height: 1.24; padding: 1.5px 2px; border-radius: 9999px; text-align: center; white-space: nowrap; overflow: hidden; box-sizing: border-box; box-shadow: 0 1px 1.5px rgba(15,23,42,0.16); }
     .work-chip-hol-day { background: #dc2626; color: #ffffff; }
     .work-chip-hol-night { background: #6b21a8; color: #fef08a; }
     .work-chip-ot { background: #2563eb; color: #ffffff; }
@@ -754,11 +754,11 @@
     const AUTO_MEMO_GARBAGE = new Set(['필수교육(09~18시)', '교육수당(150%)', '공가(종합검진)']);
 
     const PASTEL_PALETTE = [
-      { bg: '#fef08a', border: '#eab308' }, { bg: '#fecdd3', border: '#fb7185' },
-      { bg: '#bae6fd', border: '#38bdf8' }, { bg: '#bbf7d0', border: '#4ade80' },
-      { bg: '#e9d5ff', border: '#c084fc' }, { bg: '#fed7aa', border: '#fb923c' },
-      { bg: '#c7d2fe', border: '#818cf8' }, { bg: '#d9f99d', border: '#a3e635' },
-      { bg: '#f5d0fe', border: '#e879f9' }, { bg: '#a5f3fc', border: '#22d3ee' }
+      { bg: '#fef9c3', border: '#eab308' }, { bg: '#ffe4e6', border: '#fb7185' },
+      { bg: '#e0f2fe', border: '#38bdf8' }, { bg: '#dcfce7', border: '#4ade80' },
+      { bg: '#f3e8ff', border: '#c084fc' }, { bg: '#ffedd5', border: '#fb923c' },
+      { bg: '#e0e7ff', border: '#818cf8' }, { bg: '#ecfccb', border: '#84cc16' },
+      { bg: '#fae8ff', border: '#e879f9' }, { bg: '#cffafe', border: '#22d3ee' }
     ];
 
     /* 수십 년간(1900~2100+) 한국 표준시(KST 정오 고정·단기력) 기반 자동 공휴일·대체공휴일·정기선거일 엔진 */
@@ -2770,9 +2770,14 @@
 
       getLeaveChipLabel(ev, isPay = false) {
         const vh = ev.vacHours || (ev.vacDays * 8);
-        if (vh >= 8) return isPay ? '🌴연차8h' : '🌴휴가-1일';
-        if (vh === 4) return '🌴반차4h';
-        return `🌴휴가${vh}h`;
+        if (isPay) {
+          if (vh >= 8) return '🌴연차8h';
+          if (vh === 4) return '🌴반차4h';
+          return `🌴휴가${vh}h`;
+        }
+        if (vh >= 8) return '휴가 1일';
+        if (vh === 4) return '반차 4h';
+        return `휴가 ${vh}h`;
       },
 
       estimateMonthlyIncomeTax(nbGross, regBonus, prevHol, base) {
@@ -3878,24 +3883,24 @@
             if (ev.type === 'HOLIDAY') {
               const th = this.fmtHoursLabel(ev.holBaseHours + ev.holOverHours);
               chips.push(ev.holKind === 'NIGHT'
-                ? `<div class="work-top-chip work-chip-hol-night">🌙야특${th}</div>`
-                : `<div class="work-top-chip work-chip-hol-day">☀️주특${th}</div>`);
-            } else if (ev.type === 'OT') chips.push(`<div class="work-top-chip work-chip-ot">⚡+${ev.otHours}h잔업</div>`);
-            else if (ev.type === 'NIGHT_OT') chips.push(`<div class="work-top-chip work-chip-night-ot">🦉+${ev.otHours}h야잔</div>`);
+                ? `<div class="work-top-chip work-chip-hol-night">야특${th}</div>`
+                : `<div class="work-top-chip work-chip-hol-day">주특${th}</div>`);
+            } else if (ev.type === 'OT') chips.push(`<div class="work-top-chip work-chip-ot">+${ev.otHours}h잔업</div>`);
+            else if (ev.type === 'NIGHT_OT') chips.push(`<div class="work-top-chip work-chip-night-ot">+${ev.otHours}h야잔</div>`);
             else if (ev.type === 'LEAVE') chips.push(`<div class="work-top-chip work-chip-leave">${this.getLeaveChipLabel(ev, false)}</div>`);
-            else if (ev.type === 'GONGGA') chips.push(`<div class="work-top-chip work-chip-gongga">🏥유급공가</div>`);
-            else if (ev.type === 'REQ_EDU') chips.push(`<div class="work-top-chip work-chip-req-edu">🏫필수교육</div>`);
+            else if (ev.type === 'GONGGA') chips.push(`<div class="work-top-chip work-chip-gongga">유급공가</div>`);
+            else if (ev.type === 'REQ_EDU') chips.push(`<div class="work-top-chip work-chip-req-edu">필수교육</div>`);
             if (ev.memo) {
               ev.memo.split('\n').map(l => l.trim()).filter(Boolean).forEach((ln, mIdx) => {
                 const pal = PASTEL_PALETTE[(ev.memoColor + mIdx * 3) % PASTEL_PALETTE.length];
-                chips.push(`<div class="memo-chip" style="background:${pal.bg};border:1px solid ${pal.border}">${this.escapeHtml(ln)}</div>`);
+                chips.push(`<div class="memo-chip" style="background:${pal.bg}">${this.escapeHtml(ln)}</div>`);
               });
             }
             this.getRecurringMemosForDay(ev.y, ev.m, ev.d).forEach(rm => {
               const pal = PASTEL_PALETTE[rm.color % PASTEL_PALETTE.length];
               const recCls = rm.repeatType === 'YEARLY_LUNAR' ? 'memo-chip-rec-lunar' : 'memo-chip-rec-solar';
               rm.text.split('\n').map(l => l.trim()).filter(Boolean).forEach(ln => {
-                chips.push(`<div class="memo-chip ${recCls}" style="background:${pal.bg};border:1px solid ${pal.border}">${this.escapeHtml(ln)}</div>`);
+                chips.push(`<div class="memo-chip ${recCls}" style="background:${pal.bg}">${this.escapeHtml(ln)}</div>`);
               });
             });
             htmlParts.push(`<div data-cell-idx="${idx}" data-date-key="${ev.key}" class="p-1 ${ch} min-w-0 overflow-hidden flex flex-col justify-start cursor-pointer active:scale-95 transition ${cs}">${this.buildCellHeaderHtml(dl, dc, isT, ev.badgeKey)}${ev.holidayName ? `<div class="text-[7.5px] font-extrabold text-red-600 leading-tight truncate text-center mb-0.5">${this.escapeHtml(ev.holidayName)}</div>` : ''}<div class="flex flex-col gap-[2px] w-full">${chips.join('')}</div></div>`);
