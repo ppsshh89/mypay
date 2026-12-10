@@ -124,20 +124,9 @@
             <div id="ym_picker_month_grid" class="grid grid-cols-6 gap-1 text-[10.5px] font-black tracking-tight tnum"></div>
           </div>
 
-          <!-- 상단 2번째 줄: 오늘날짜/급여기간 + 도장입력 토글 바 -->
-          <div class="px-2 min-h-[44px] py-1 text-[11px] font-extrabold text-blue-800 flex items-center justify-between gap-1.5 bg-blue-50/70 border-t border-blue-100 w-full box-border overflow-hidden">
+          <!-- 상단 2번째 줄: 오늘날짜/급여기간 표시 바 -->
+          <div class="px-2.5 py-1.5 text-[11px] font-extrabold text-blue-800 flex items-center bg-blue-50/70 border-t border-blue-100 w-full box-border overflow-hidden">
             <span id="subbar_left_text" class="truncate">📅 달력 및 급여 계산기</span>
-            <button type="button" id="btn_stamp_toggle" class="shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition flex items-center justify-center">🖌️ 도장입력 OFF</button>
-          </div>
-          <div id="stamp_palette_bar" class="hidden bg-amber-50/95 border-t border-amber-200 px-1.5 py-1.5 space-y-1.5">
-            <div class="flex items-center justify-between gap-1.5 px-0.5 text-[9.5px] font-extrabold text-amber-900">
-              <span class="min-w-0 truncate">⚡ 도장 선택 후 날짜 터치 (재터치 해제)</span>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" id="btn_stamp_undo" onclick="App.undoStamp()" disabled class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-400 bg-white text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition opacity-40 cursor-not-allowed nowrap">↩ 되돌리기</button>
-                <button type="button" onclick="App.toggleStampMode()" class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-rose-200 bg-white text-rose-600 font-black text-[10.5px] flex items-center justify-center active:scale-95 transition nowrap">닫기 ✕</button>
-              </div>
-            </div>
-            <div id="stamp_btns_grid" class="grid grid-cols-6 gap-1 text-[9.5px] font-black"></div>
           </div>
 
           <div class="grid grid-cols-7 text-center text-[10px] font-extrabold py-0.5 border-t border-b border-slate-200 bg-slate-50/70 w-full">
@@ -327,7 +316,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: 연간 리포트 & 임금협상 소급금 가상 계산기 -->
+      <!-- TAB 2: 연간 리포트 -->
       <div id="tab_report" class="hidden space-y-2.5 px-2 pt-2">
         <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex items-center justify-between">
           <button type="button" onclick="App.changeReportYear(-1)" aria-label="이전 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 bg-slate-100 active:bg-slate-200 rounded-xl font-black text-sm text-slate-700 flex items-center justify-center active:scale-95 transition">◀</button>
@@ -371,57 +360,6 @@
           </div>
           <div id="rep_svg_chart_box" class="w-full overflow-hidden"></div>
           <div id="rep_chart_selected_info" class="hidden bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10.5px]"></div>
-        </div>
-
-        <!-- 임금협상 소급금 가상 계산기 -->
-        <div id="retro_calc_card" class="bg-white rounded-2xl p-3 shadow-sm border-2 border-emerald-500 space-y-2.5">
-          <div class="flex items-center justify-between nowrap gap-1">
-            <div>
-              <div class="flex items-center gap-1">
-                <span class="text-[9.5px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded">VIRTUAL SIMULATOR</span>
-                <span class="text-[9px] font-extrabold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">독립형 가상 계산기</span>
-              </div>
-              <h3 class="text-xs font-black text-slate-900 mt-1">📈 임금협상 소급금 가상 계산기 (단순 미리보기용)</h3>
-            </div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-2.5 py-1.5 text-[10px] font-bold leading-snug">
-            💡 <strong>안심하세요!</strong> 이 계산기는 타결 후 받을 소급금을 미리 구경해 보는 <strong>독립된 가상 계산기</strong>입니다. 실제 받은 소급분 반영은 홈 화면의 <strong>소급분 반영 칸</strong>에 입력해 주세요.
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">인상 전 기본급 (원)</label>
-              <input type="text" inputmode="numeric" autocomplete="off" id="retro_old_base" value="" placeholder="0" oninput="App.onRetroSimInput(this)" class="w-full p-1.5 border border-slate-300 rounded-xl font-black text-right bg-slate-50 tnum">
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-emerald-800 mb-0.5">인상 후 기본급 (원)</label>
-              <input type="text" inputmode="numeric" autocomplete="off" id="retro_new_base" value="" placeholder="0" oninput="App.onRetroSimInput(this)" class="w-full p-1.5 border-2 border-emerald-500 rounded-xl font-black text-right bg-white text-emerald-900 tnum">
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] font-bold text-slate-600 shrink-0">소급 시작:</span>
-              <select id="retro_start_m" onchange="App.onRetroSimInput()" class="w-full p-1 border border-slate-300 rounded-lg font-black bg-white"></select>
-            </div>
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] font-bold text-slate-600 shrink-0">소급 종료:</span>
-              <select id="retro_end_m" onchange="App.onRetroSimInput()" class="w-full p-1 border border-slate-300 rounded-lg font-black bg-white"></select>
-            </div>
-          </div>
-          <div class="bg-emerald-950 text-white rounded-2xl p-2.5 space-y-1.5 tnum">
-            <div class="flex justify-between items-center">
-              <span class="text-[10.5px] font-bold text-emerald-300">가상 소급금 총액 (세전 미리보기)</span>
-              <strong id="retro_total_gross" class="text-base font-black text-amber-300">+0원</strong>
-            </div>
-            <div class="flex justify-between items-center text-[10.5px] border-t border-emerald-800/80 pt-1">
-              <span class="text-slate-300">가상 세후 실수령 (세금 약 12% 가정)</span>
-              <strong id="retro_total_net" class="font-black text-emerald-400">약 +0원</strong>
-            </div>
-            <div id="retro_summary_sub" class="text-[9.5px] text-slate-300">※ 달력에 찍힌 잔업·특근 시간을 빌려와 모의 계산만 수행합니다 (실제 급여·연봉과 무관)</div>
-          </div>
-          <details class="text-[10.5px]">
-            <summary class="cursor-pointer font-extrabold text-emerald-800 flex justify-between py-0.5"><span>📋 월별 가상 소급금 산출 내역 보기</span><span>펼치기 ▼</span></summary>
-            <div id="retro_month_detail_list" class="mt-1.5 pt-1.5 border-t border-slate-200 space-y-1 tnum"></div>
-          </details>
         </div>
 
         <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200">
@@ -535,12 +473,12 @@
             </div>
             <div class="flex items-center gap-1.5">
               <input type="password" id="input_gh_token" placeholder="깃허브 개인 열쇠 붙여넣기" oninput="App.saveGithubToken()" onchange="App.saveGithubToken()" class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-600 text-white font-mono text-xs">
-              <button onclick="App.toggleTokenVisibility()" class="shrink-0 px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-[10px] font-bold text-slate-300">보기</button>
+              <button type="button" onclick="App.toggleTokenVisibility()" class="shrink-0 min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-[10.5px] font-bold text-slate-300 active:scale-95 transition">보기</button>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs pt-0.5">
-            <button onclick="App.cloudBackupToGithub(false)" class="py-2.5 px-2 bg-sky-500 text-slate-950 font-black rounded-xl shadow-sm nowrap">☁️ 깃허브에 딸깍 백업</button>
-            <button onclick="App.cloudRestoreFromGithub()" class="py-2.5 px-2 bg-emerald-500 text-slate-950 font-black rounded-xl shadow-sm nowrap">📥 깃허브에서 딸깍 복원</button>
+            <button type="button" onclick="App.cloudBackupToGithub(false)" class="min-h-[44px] py-2.5 px-2 bg-sky-500 text-slate-950 font-black rounded-xl shadow-sm nowrap active:scale-95 transition">☁️ 깃허브에 딸깍 백업</button>
+            <button type="button" onclick="App.cloudRestoreFromGithub()" class="min-h-[44px] py-2.5 px-2 bg-emerald-500 text-slate-950 font-black rounded-xl shadow-sm nowrap active:scale-95 transition">📥 깃허브에서 딸깍 복원</button>
           </div>
           <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between gap-1 text-[10.5px] nowrap">
             <label class="flex items-center gap-1.5 cursor-pointer min-w-0"><input type="checkbox" id="chk_gh_auto_sync" onchange="App.toggleGithubAutoSync()" class="w-4 h-4 accent-sky-400 rounded shrink-0"><span class="font-bold text-slate-200 truncate">🔄 기록 수정 시마다 자동 백업</span></label>
@@ -589,9 +527,9 @@
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between nowrap"><h2 class="text-sm font-black text-slate-900">🔄 내 근무조 패턴 설정</h2><span class="text-[10px] font-bold text-blue-600">오늘이 속한 주 기준</span></div>
           <div class="grid grid-cols-3 gap-2 text-xs font-black pt-1">
-            <button id="btn_set_shift_EARLY" onclick="App.setThisWeekShift('EARLY')" class="py-2.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 nowrap transition">☀️ 이번주 초반</button>
-            <button id="btn_set_shift_MID" onclick="App.setThisWeekShift('MID')" class="py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 nowrap transition">🌤️ 이번주 중반</button>
-            <button id="btn_set_shift_NIGHT" onclick="App.setThisWeekShift('NIGHT')" class="py-2.5 rounded-xl border border-purple-300 bg-purple-50 text-purple-900 nowrap transition">🌙 이번주 야간</button>
+            <button type="button" id="btn_set_shift_EARLY" onclick="App.setThisWeekShift('EARLY')" class="min-h-[44px] py-2.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 nowrap transition active:scale-95">☀️ 이번주 초반</button>
+            <button type="button" id="btn_set_shift_MID" onclick="App.setThisWeekShift('MID')" class="min-h-[44px] py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 nowrap transition active:scale-95">🌤️ 이번주 중반</button>
+            <button type="button" id="btn_set_shift_NIGHT" onclick="App.setThisWeekShift('NIGHT')" class="min-h-[44px] py-2.5 rounded-xl border border-purple-300 bg-purple-50 text-purple-900 nowrap transition active:scale-95">🌙 이번주 야간</button>
           </div>
         </div>
 
@@ -649,7 +587,7 @@
               </div>
             </div>
             <textarea id="modal_memo_input" rows="2" oninput="App.updateModalMemoColorPreview()" placeholder="일상 메모 입력 (엔터로 새 색상박스 구분)" class="w-full p-2 rounded-xl border-2 border-amber-300 bg-white font-bold text-slate-900 text-xs box-border transition-colors"></textarea>
-            <button onclick="App.saveMemoOnly()" class="w-full py-2 rounded-xl bg-slate-900 text-white font-black text-xs shadow-sm active:scale-95 transition">💾 메모만 바로 저장하기</button>
+            <button type="button" onclick="App.saveMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-slate-900 text-white font-black text-xs shadow-sm active:scale-95 transition">💾 메모만 바로 저장하기</button>
           </div>
 
           <!-- 2. 급여뷰 전용 공제 메모 & 금액 직접 입력 (예상 세후월급 차감 반영) -->
@@ -674,7 +612,7 @@
               <button type="button" onclick="App.addQuickPayDed(5000,'푸드코트')" class="py-1 rounded-lg bg-white border border-rose-200 text-rose-700 active:scale-95">+5천</button>
               <button type="button" onclick="document.getElementById('modal_pay_ded_input').value='';" class="py-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-600 active:scale-95">금액지움</button>
             </div>
-            <button onclick="App.saveMemoOnly()" class="w-full py-2 rounded-xl bg-rose-600 text-white font-black text-xs shadow-sm active:scale-95 transition">💸 급여뷰 공제·메모 바로 저장하기</button>
+            <button type="button" onclick="App.saveMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-rose-600 text-white font-black text-xs shadow-sm active:scale-95 transition">💸 급여뷰 공제·메모 바로 저장하기</button>
           </div>
 
           <!-- 특수 근태·휴일·공가·교육 정식 배지 지정 -->
@@ -752,21 +690,6 @@
 
     const LEGACY_U = String.fromCharCode(76, 71, 69, 83);
     const LEGACY_L = String.fromCharCode(108, 103, 101, 115);
-
-    const STAMP_PRESETS = [
-      { id: 'OT4', label: '⚡4h잔업', cls: 'bg-blue-600 text-white', type: 'OT', hours: 4 },
-      { id: 'OT2', label: '⚡2h잔업', cls: 'bg-blue-100 text-blue-900 border border-blue-300', type: 'OT', hours: 2 },
-      { id: 'NOT4', label: '🦉4h야잔', cls: 'bg-indigo-600 text-white', type: 'NIGHT_OT', hours: 4 },
-      { id: 'HD12', label: '☀️12h주특', cls: 'bg-red-600 text-white', type: 'HOLIDAY', hours: 12, holKind: 'DAY' },
-      { id: 'HN12', label: '🌙12h야특', cls: 'bg-purple-800 text-yellow-200', type: 'HOLIDAY', hours: 12, holKind: 'NIGHT' },
-      { id: 'HD8', label: '☀️8h주특', cls: 'bg-rose-500 text-white', type: 'HOLIDAY', hours: 8, holKind: 'DAY' },
-      { id: 'HN8', label: '🌙8h야특', cls: 'bg-purple-600 text-white', type: 'HOLIDAY', hours: 8, holKind: 'NIGHT' },
-      { id: 'LV1', label: '🌴연차1일', cls: 'bg-emerald-600 text-white', type: 'LEAVE', hours: 0, vacDays: 1 },
-      { id: 'LV05', label: '🌴반차4h', cls: 'bg-emerald-100 text-emerald-900 border border-emerald-400', type: 'LEAVE', hours: 0, vacDays: 0.5 },
-      { id: 'GONGGA', label: '🏥유급공가', cls: 'bg-sky-100 text-sky-900 border border-sky-400', type: 'GONGGA', hours: 0, vacDays: 0 },
-      { id: 'REQ_EDU', label: '🏫필수교육', cls: 'bg-teal-100 text-teal-900 border border-teal-400', type: 'REQ_EDU', hours: 0 },
-      { id: 'CLEAR', label: '🧹지우개', cls: 'bg-slate-800 text-white', type: 'DEFAULT', hours: 0 }
-    ];
 
     const AUTO_MEMO_GARBAGE = new Set(['필수교육(09~18시)', '교육수당(150%)', '공가(종합검진)']);
 
@@ -972,15 +895,11 @@
       settingsVacYear: 2026,
 
       basePay: 0, fixedInsurance: 0,
-      retroOldBase: 0, retroNewBase: 0, retroStartM: 3, retroEndM: 7,
       totalVacation: 15, priorUsedVacation: 0,
       vacationByYear: {},
       hireDate: '2020-01-01', shiftOffset: 0,
       records: {}, monthExtras: {},
 
-      stampMode: false,
-      activeStampId: 'OT4',
-      stampUndoStack: [],
       ymPickerOpen: false,
 
       memoHubExpanded: false,
@@ -999,6 +918,9 @@
       confirmOpenedFromPop: false,
       toastTimer: null,
       _ignorePopCount: 0,
+      _actualDepth: 0,
+      _scheduledDepth: 0,
+      _historyBackQueued: false,
       reportChartItems: [],
       reportChartSelectedMonth: null,
       swipeAnimClass: '',
@@ -1061,8 +983,6 @@
 
       async init() {
         this.initModalButtons();
-        this.initStampPalette();
-        this.initRetroSelectors();
         this.initFastControlButtons();
         this.initSwipeGesture();
         this.initGridDelegation();
@@ -1134,9 +1054,7 @@
         this.confirmOpenedFromPop = Boolean(fromPopstate);
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        if (!fromPopstate) {
-          this.pushHistoryLayer('confirm');
-        }
+        this.syncHistoryWithUI();
         return new Promise(resolve => {
           this.confirmModalResolver = resolve;
         });
@@ -1152,11 +1070,8 @@
         this.confirmModalResolver = null;
         const wasFromPop = this.confirmOpenedFromPop;
         this.confirmOpenedFromPop = false;
-        if (!fromPopstate && !wasFromPop && window.history?.state?._payApp && window.history.state.layer === 'confirm') {
-          // 확인 모달에서 '확인'을 눌러 day_modal까지 연속으로 닫아야 하는 경우는 호출측에서 처리할 수 있으므로 false일 때만 여기서 뒤로가기
-          if (!result || $('day_modal')?.classList.contains('hidden')) {
-            this.popHistoryLayerIfMatches('confirm');
-          }
+        if (!fromPopstate && !(wasFromPop && result)) {
+          this.syncHistoryWithUI();
         }
         if (resolver) resolver(Boolean(result));
       },
@@ -1164,45 +1079,90 @@
       /* 안드로이드 뒤로가기(history.pushState / popstate) 연동 */
       initHistoryNavigation() {
         if (!window.history || !window.history.replaceState) return;
-        window.history.replaceState({ _payApp: true, layer: 'root' }, '');
+        this._actualDepth = 0;
+        this._scheduledDepth = 0;
+        this._historyBackQueued = false;
+        this._ignorePopCount = 0;
+        window.history.replaceState({ _payApp: true, depth: 0, layer: 'root' }, '');
         window.addEventListener('popstate', e => this.onPopState(e));
       },
 
-      pushHistoryLayer(layer, extra = {}) {
+      getDesiredHistoryDepth() {
+        let d = 0;
+        if (this.activeTab !== 'home') d += 1;
+        else if (this.ymPickerOpen) d += 1;
+        const dayModal = $('day_modal');
+        if (dayModal && !dayModal.classList.contains('hidden')) d += 1;
+        const confirmModal = $('app_confirm_modal');
+        if (confirmModal && !confirmModal.classList.contains('hidden')) d += 1;
+        if (this.confirmOpenedFromPop) d = Math.max(0, d - 2);
+        return d;
+      },
+
+      getTopHistoryLayerName() {
+        if (this.confirmOpenedFromPop) {
+          return (this.activeTab === 'home' && this.ymPickerOpen) ? 'ym_picker' : 'root';
+        }
+        const confirmModal = $('app_confirm_modal');
+        if (confirmModal && !confirmModal.classList.contains('hidden')) return 'confirm';
+        const dayModal = $('day_modal');
+        if (dayModal && !dayModal.classList.contains('hidden')) return 'day_modal';
+        if (this.activeTab !== 'home') return 'tab';
+        if (this.ymPickerOpen) return 'ym_picker';
+        return 'root';
+      },
+
+      syncHistoryWithUI() {
         if (!window.history || !window.history.pushState) return;
-        const cur = window.history.state;
-        if (cur && cur._payApp && cur.layer === layer) {
-          if (layer === 'tab') {
-            window.history.replaceState({ _payApp: true, layer, ...extra }, '');
+        const desired = this.getDesiredHistoryDepth();
+        const topLayer = this.getTopHistoryLayerName();
+
+        if (desired > this._scheduledDepth) {
+          // 열림 시점에는 유저 제스처 컨텍스트 보존을 위해 즉시 동기 pushState 수행
+          while (this._scheduledDepth < desired) {
+            this._scheduledDepth += 1;
+            const layerName = (this._scheduledDepth === desired) ? topLayer : 'layer';
+            window.history.pushState({ _payApp: true, depth: this._scheduledDepth, layer: layerName }, '');
+          }
+          this._actualDepth = this._scheduledDepth;
+          return;
+        }
+
+        if (desired === this._scheduledDepth) {
+          const cur = window.history.state;
+          if (cur && cur._payApp && cur.layer !== topLayer && !this._historyBackQueued) {
+            window.history.replaceState({ _payApp: true, depth: desired, layer: topLayer }, '');
           }
           return;
         }
-        if (layer === 'tab' && cur && cur._payApp && cur.layer === 'ym_picker') {
-          window.history.replaceState({ _payApp: true, layer, ...extra }, '');
-          return;
-        }
-        window.history.pushState({ _payApp: true, layer, ...extra }, '');
-      },
 
-      popHistoryLayers(count = 1) {
-        if (!window.history || !window.history.back) return;
-        this._ignorePopCount = (this._ignorePopCount || 0) + 1;
-        if (count > 1) window.history.go(-count);
-        else window.history.back();
-      },
-
-      popHistoryLayerIfMatches(expectedLayer) {
-        const cur = window.history?.state;
-        if (cur && cur._payApp && cur.layer === expectedLayer) {
-          this.popHistoryLayers(1);
+        // 닫힘 시점에는 같은 틱의 연속 닫기(예: confirm + tab)를 합쳐 한 번의 history.go(-k)로 처리
+        if (!this._historyBackQueued) {
+          this._historyBackQueued = true;
+          queueMicrotask(() => {
+            this._historyBackQueued = false;
+            const target = this.getDesiredHistoryDepth();
+            const delta = target - this._scheduledDepth;
+            if (delta < 0 && window.history.go) {
+              this._scheduledDepth = target;
+              this._ignorePopCount = (this._ignorePopCount || 0) + 1;
+              window.history.go(delta);
+            } else if (delta > 0) {
+              this.syncHistoryWithUI();
+            }
+          });
         }
       },
 
-      onPopState() {
+      onPopState(e) {
+        const poppedDepth = (e?.state && e.state._payApp && typeof e.state.depth === 'number') ? e.state.depth : 0;
+        this._actualDepth = poppedDepth;
         if (this._ignorePopCount > 0) {
           this._ignorePopCount--;
           return;
         }
+        this._scheduledDepth = poppedDepth;
+
         const confirmEl = $('app_confirm_modal');
         if (confirmEl && !confirmEl.classList.contains('hidden')) {
           const wasFromPop = this.confirmOpenedFromPop;
@@ -1280,18 +1240,14 @@
         this.bindFastTap('btn_prev_month', () => this.changeMonth(-1));
         this.bindFastTap('btn_next_month', () => this.changeMonth(1));
         this.bindFastTap('btn_ym_picker_toggle', () => this.toggleYmPicker());
-        this.bindFastTap('btn_stamp_toggle', () => this.toggleStampMode());
       },
 
       toggleYmPicker(forceState, fromPopstate = false) {
         this.flushPendingSave();
-        const prev = this.ymPickerOpen;
         const next = forceState !== undefined ? forceState : !this.ymPickerOpen;
         this.ymPickerOpen = next;
-        if (!prev && next && !fromPopstate) {
-          this.pushHistoryLayer('ym_picker');
-        } else if (prev && !next && !fromPopstate) {
-          this.popHistoryLayerIfMatches('ym_picker');
+        if (!fromPopstate) {
+          this.syncHistoryWithUI();
         }
         this.renderYmPicker();
       },
@@ -1374,172 +1330,6 @@
           const ev = this.currentGridCells[Number(cell.dataset.cellIdx)];
           if (ev) this.onCellTap(ev);
         });
-      },
-
-      initStampPalette() {
-        setHtml('stamp_btns_grid', STAMP_PRESETS.map(s => `<button id="stamp_item_${s.id}" onclick="App.selectStamp('${s.id}')" class="min-h-[40px] py-2 px-0.5 rounded-lg truncate transition ${s.cls}">${s.label}</button>`).join(''));
-        this.updateStampUI();
-      },
-      toggleStampMode() {
-        this.stampMode = !this.stampMode;
-        this.updateStampUI();
-      },
-      selectStamp(id) {
-        this.activeStampId = id;
-        this.updateStampUI();
-      },
-      updateStampUI() {
-        const btn = $('btn_stamp_toggle'), bar = $('stamp_palette_bar'), undoBtn = $('btn_stamp_undo');
-        if (!btn || !bar) return;
-        if (this.stampMode) {
-          const cur = STAMP_PRESETS.find(s => s.id === this.activeStampId) || STAMP_PRESETS[0];
-          btn.innerText = `🖌️ 도장ON: ${cur.label}`;
-          btn.className = 'shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-amber-500 bg-amber-400 text-slate-950 shadow-sm active:scale-95 transition flex items-center justify-center';
-          bar.classList.remove('hidden');
-        } else {
-          btn.innerText = '🖌️ 도장입력 OFF';
-          btn.className = 'shrink-0 min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl text-[10.5px] font-black border border-slate-300 bg-white text-slate-700 shadow-sm active:scale-95 transition flex items-center justify-center';
-          bar.classList.add('hidden');
-        }
-        if (undoBtn) {
-          const cnt = this.stampUndoStack.length;
-          undoBtn.disabled = cnt === 0;
-          undoBtn.innerText = cnt > 0 ? `↩ 되돌리기 (${cnt})` : '↩ 되돌리기';
-          undoBtn.className = cnt > 0
-            ? 'min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-500 bg-white text-amber-950 font-black text-[10.5px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition nowrap'
-            : 'min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-amber-300 bg-white/70 text-amber-800/50 font-black text-[10.5px] flex items-center justify-center gap-1 cursor-not-allowed nowrap';
-        }
-        STAMP_PRESETS.forEach(s => {
-          const el = $(`stamp_item_${s.id}`);
-          if (el) {
-            const active = this.activeStampId === s.id;
-            el.style.outline = active ? '2.5px solid #0f172a' : 'none';
-            el.style.opacity = active ? '1' : '0.78';
-          }
-        });
-      },
-      applyStampOnCell(ev) {
-        const preset = STAMP_PRESETS.find(s => s.id === this.activeStampId) || STAMP_PRESETS[0];
-        const k = ev.key, curRec = this.records[k] || {};
-        const keptShift = (curRec.customShift && curRec.shift && curRec.shift !== ev.defaultShift) ? curRec.shift : undefined;
-        const clearOrRestoreShift = () => {
-          this.setWorkRecord(k, keptShift ? { type: 'NORMAL', hours: 0, shift: keptShift, customShift: true } : null);
-        };
-
-        if (preset.type !== 'DEFAULT' && ev.isRedOffDay && preset.type !== 'HOLIDAY') {
-          if (preset.type === 'OT' || preset.type === 'NIGHT_OT') {
-            this.showToast('주말·공휴일(휴무일) 근무는 [주간특근] 또는 [야간특근] 도장을 사용해 주세요.', 'warn');
-          } else {
-            this.showToast('주말·공휴일(휴무일)은 이미 유급 휴무일이므로 휴가·공가·필수교육을 찍을 수 없습니다.', 'warn');
-          }
-          return;
-        }
-
-        const beforeJson = JSON.stringify(this.records[k] || null);
-
-        if (preset.type === 'DEFAULT') {
-          clearOrRestoreShift();
-        } else {
-          const isSame = curRec.type === preset.type &&
-            ((preset.type !== 'OT' && preset.type !== 'NIGHT_OT') || Number(curRec.hours) === preset.hours) &&
-            (preset.type !== 'HOLIDAY' || (Number(curRec.hours) === preset.hours && curRec.holKind === preset.holKind)) &&
-            (preset.type !== 'LEAVE' || Number(curRec.vacDays) === preset.vacDays);
-
-          if (isSame) {
-            clearOrRestoreShift();
-          } else if (preset.type === 'HOLIDAY') {
-            this.setWorkRecord(k, { type: 'HOLIDAY', hours: preset.hours, holKind: preset.holKind });
-          } else {
-            const nextRec = { type: preset.type, hours: preset.hours || 0 };
-            if (preset.type === 'LEAVE') nextRec.vacDays = preset.vacDays;
-            if (preset.type === 'GONGGA' || preset.type === 'REQ_EDU') nextRec.vacDays = 0;
-            if (keptShift) { nextRec.shift = keptShift; nextRec.customShift = true; }
-            this.setWorkRecord(k, nextRec);
-          }
-        }
-
-        const afterJson = JSON.stringify(this.records[k] || null);
-        if (beforeJson !== afterJson) {
-          this.stampUndoStack.push({
-            key: k,
-            prevRecord: beforeJson === 'null' ? null : JSON.parse(beforeJson)
-          });
-          if (this.stampUndoStack.length > 5) this.stampUndoStack.shift();
-        }
-
-        this.save();
-        this.render(true);
-      },
-      undoStamp() {
-        if (this.stampUndoStack.length === 0) {
-          this.showToast('되돌릴 도장 입력 내역이 없습니다.', 'info');
-          return;
-        }
-        const item = this.stampUndoStack.pop();
-        this.invalidateSummaryCache();
-        if (item.prevRecord === null) delete this.records[item.key];
-        else this.records[item.key] = item.prevRecord;
-        this.save();
-        this.render(true);
-        const [, mm, dd] = item.key.split('-').map(Number);
-        const grid = $('calendar_grid');
-        if (grid && grid.querySelector(`[data-date-key="${item.key}"]`)) {
-          this.triggerFocusFlash(item.key);
-        }
-        this.showToast(`↩ ${mm}월 ${dd}일 도장 입력을 되돌렸습니다.`, 'info', 2000);
-      },
-
-      initRetroSelectors() {
-        const sm = $('retro_start_m'), em = $('retro_end_m');
-        if (!sm || !em) return;
-        let hS = '', hE = '';
-        for (let m = 1; m <= 12; m++) {
-          hS += `<option value="${m}" ${m === (this.retroStartM || 3) ? 'selected' : ''}>${m}월 급여부터</option>`;
-          hE += `<option value="${m}" ${m === (this.retroEndM || 7) ? 'selected' : ''}>${m}월 급여까지</option>`;
-        }
-        sm.innerHTML = hS; em.innerHTML = hE;
-      },
-      onRetroSimInput(el) {
-        if (el) this.formatMoneyInputEl(el);
-        this.retroOldBase = this.parseMoneyRaw($('retro_old_base')?.value) || 0;
-        this.retroNewBase = this.parseMoneyRaw($('retro_new_base')?.value) || 0;
-        this.retroStartM = Number($('retro_start_m')?.value) || 3;
-        this.retroEndM = Number($('retro_end_m')?.value) || 7;
-        this.renderRetroSimulator();
-        this.saveDebounced();
-      },
-      renderRetroSimulator() {
-        const oldEl = $('retro_old_base'), newEl = $('retro_new_base');
-        const oldB = oldEl ? (this.parseMoneyRaw(oldEl.value) || 0) : (this.retroOldBase || 0);
-        const newB = newEl ? (this.parseMoneyRaw(newEl.value) || 0) : (this.retroNewBase || 0);
-        let sm = Number($('retro_start_m')?.value) || this.retroStartM || 3;
-        let em = Number($('retro_end_m')?.value) || this.retroEndM || 7;
-        if (sm > em) [sm, em] = [em, sm];
-
-        const oldRate = this.getHourlyRate(oldB), newRate = this.getHourlyRate(newB);
-        const oldNightU = this.getNightHourlyRate(oldB), newNightU = this.getNightHourlyRate(newB);
-        const oldLms = this.getLmsAllowance(oldB), newLms = this.getLmsAllowance(newB);
-
-        let totalDiffGross = 0;
-        const rows = [];
-        for (let m = sm; m <= em; m++) {
-          const c = this.calculateMonthSummary(this.reportYear, m);
-          const dBase = (newB - oldB) + (newLms - oldLms);
-          const dBonus = (c.isEven ? (newB - oldB) : 0) + (c.autoHolName ? (newB - oldB) : 0);
-          const dOt = Math.round(c.sumOtH * 1.5 * newRate) - Math.round(c.sumOtH * 1.5 * oldRate);
-          const dHolB = Math.round(c.sumHolBaseH * 1.5 * newRate) - Math.round(c.sumHolBaseH * 1.5 * oldRate);
-          const dHolO = Math.round(c.sumHolOverH * 2.0 * newRate) - Math.round(c.sumHolOverH * 2.0 * oldRate);
-          const dNight = Math.round(c.sumNightH * newNightU) - Math.round(c.sumNightH * oldNightU);
-          const mDiff = (oldB > 0 && newB > oldB) ? Math.max(0, dBase + dBonus + dOt + dHolB + dHolO + dNight) : 0;
-          totalDiffGross += mDiff;
-          rows.push(`<div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded border border-slate-200">
-            <span class="font-bold text-slate-700">${m}월 <span class="text-[9.5px] text-slate-500">(잔${c.sumOtH}h·특${c.holCount}회·야${c.sumNightH}h${c.isEven ? '·상여' : ''})</span></span>
-            <strong class="text-emerald-700 font-black">+${mDiff.toLocaleString()}원</strong>
-          </div>`);
-        }
-        setText('retro_total_gross', `+${totalDiffGross.toLocaleString()}원`);
-        setText('retro_total_net', `약 +${Math.round(totalDiffGross * 0.88).toLocaleString()}원`);
-        setHtml('retro_month_detail_list', rows.join(''));
       },
 
       toggleMemoHubExpand() {
@@ -1668,7 +1458,7 @@
         let sx = 0, sy = 0, ignoreSwipe = false, isHorizSwipe = false;
         z.addEventListener('touchstart', e => {
           if (e.touches.length === 1) {
-            ignoreSwipe = Boolean(e.target?.closest('#ym_picker_bar, #stamp_palette_bar, button, input, textarea, select, a, summary'));
+            ignoreSwipe = Boolean(e.target?.closest('#ym_picker_bar, button, input, textarea, select, a, summary'));
             isHorizSwipe = false;
             sx = e.touches[0].clientX;
             sy = e.touches[0].clientY;
@@ -1802,12 +1592,11 @@
         const ty = this.calendarView === 'PAY' ? this.payViewYear : this.memoYear;
         this.memoYear = ty; this.memoMonth = m; this.memoPayOffset = 0;
         this.payViewYear = ty; this.payViewMonth = m;
-        const wasPickerOpen = this.ymPickerOpen;
         this.ymPickerOpen = false;
         if (this.activeTab !== 'home') {
           this.switchTab('home');
         } else {
-          if (wasPickerOpen) this.popHistoryLayerIfMatches('ym_picker');
+          this.syncHistoryWithUI();
           this.render(false);
         }
       },
@@ -1949,12 +1738,7 @@
       },
 
       loadStateObject(p, mergeExistingMemos = false) {
-        this.stampUndoStack = [];
         if (p.basePay !== undefined) this.basePay = Number(p.basePay) || 0;
-        if (p.retroOldBase !== undefined) this.retroOldBase = Number(p.retroOldBase) || 0;
-        if (p.retroNewBase !== undefined) this.retroNewBase = Number(p.retroNewBase) || 0;
-        if (p.retroStartM !== undefined) this.retroStartM = Number(p.retroStartM) || 3;
-        if (p.retroEndM !== undefined) this.retroEndM = Number(p.retroEndM) || 7;
         if (p.fixedInsurance !== undefined) this.fixedInsurance = Number(p.fixedInsurance) || 0;
         if (p.totalVacation !== undefined) {
           const tv = Number(p.totalVacation);
@@ -2021,7 +1805,6 @@
         if (p.ghGistId !== undefined) this.ghGistId = p.ghGistId;
         if (p.ghAutoSync !== undefined) this.ghAutoSync = Boolean(p.ghAutoSync);
         if (p.ghLastSync !== undefined) this.ghLastSync = p.ghLastSync;
-        this.initRetroSelectors();
         this.syncFallbackBaseAndIns(true, true);
         this.invalidateSummaryCache();
       },
@@ -2030,8 +1813,6 @@
         const p = {
           version: '10.2', exportedAt: new Date().toISOString(),
           basePay: this.basePay, fixedInsurance: this.fixedInsurance,
-          retroOldBase: this.retroOldBase, retroNewBase: this.retroNewBase,
-          retroStartM: this.retroStartM, retroEndM: this.retroEndM,
           totalVacation: this.totalVacation, priorUsedVacation: this.priorUsedVacation,
           vacationByYear: this.vacationByYear,
           hireDate: this.hireDate, shiftOffset: this.shiftOffset,
@@ -2443,9 +2224,6 @@
         this.flushPendingSave();
         if (tab !== 'home') {
           this.ymPickerOpen = false;
-          this.pushHistoryLayer('tab', { tab });
-        } else if (!fromPopstate) {
-          this.popHistoryLayerIfMatches('tab');
         }
 
         if (fromNav && tab === 'home') {
@@ -2456,6 +2234,7 @@
           });
           this.calendarView = 'MEMO';
           this.ymPickerOpen = false;
+          if (!fromPopstate) this.syncHistoryWithUI();
           this.syncViewButtonsUI();
           this.goToTodayMonth(true, true);
           this.scrollToTopClean();
@@ -2469,6 +2248,7 @@
           $(`tab_${t}`).classList.toggle('hidden', t !== tab);
           $(`nav_${t}`).classList.toggle('bottom-nav-active', t === tab);
         });
+        if (!fromPopstate) this.syncHistoryWithUI();
         if (tab === 'settings' || tab === 'report') this.syncSettingsInputs();
         this.render();
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -2483,14 +2263,6 @@
         if ($('input_total_vac')) $('input_total_vac').value = vacCfg.total;
         if ($('input_prior_used_vac')) $('input_prior_used_vac').value = vacCfg.prior;
         if ($('input_hire_date')) $('input_hire_date').value = this.hireDate || '2020-01-01';
-        this.setMoneyInputVal('retro_old_base', this.retroOldBase > 0 ? this.retroOldBase : '');
-        const latestBase = this.resolveEffectiveBaseInfo(this.reportYear, 12).val || this.basePay;
-        this.setMoneyInputVal('retro_new_base', this.retroNewBase > 0 ? this.retroNewBase : '');
-        if ($('retro_new_base')) {
-          $('retro_new_base').placeholder = latestBase > 0 ? `현재 ${latestBase.toLocaleString()}` : '0';
-        }
-        if ($('retro_start_m')) $('retro_start_m').value = this.retroStartM || 3;
-        if ($('retro_end_m')) $('retro_end_m').value = this.retroEndM || 7;
         if ($('input_gh_token')) $('input_gh_token').value = this.ghToken || '';
         if ($('chk_gh_auto_sync')) $('chk_gh_auto_sync').checked = this.ghAutoSync;
       },
@@ -3033,11 +2805,7 @@
         }
       },
 
-      onCellTap(ev, forceModal = false) {
-        if (this.stampMode && !forceModal) {
-          this.applyStampOnCell(ev);
-          return;
-        }
+      onCellTap(ev) {
         const m = $('day_modal');
         const wasOpen = Boolean(m && !m.classList.contains('hidden'));
         this.selectedDateKey = ev.key; this.selectedDayInfo = ev;
@@ -3089,7 +2857,7 @@
         };
         m.classList.remove('hidden'); m.classList.add('flex');
         if (!wasOpen) {
-          this.pushHistoryLayer('day_modal');
+          this.syncHistoryWithUI();
         }
       },
 
@@ -3241,7 +3009,7 @@
               delete this.records[this.selectedDateKey];
               this.save(); this.render();
               const updatedEv = this.evaluateDay(this.selectedDayInfo.y, this.selectedDayInfo.m, this.selectedDayInfo.d, this.selectedDayInfo.isOtherMonth);
-              this.onCellTap(updatedEv, true);
+              this.onCellTap(updatedEv);
               return;
             }
           }
@@ -3252,7 +3020,7 @@
         this.records[this.selectedDateKey] = c;
         this.save(); this.render();
         const updatedEv = this.evaluateDay(this.selectedDayInfo.y, this.selectedDayInfo.m, this.selectedDayInfo.d, this.selectedDayInfo.isOtherMonth);
-        this.onCellTap(updatedEv, true);
+        this.onCellTap(updatedEv);
       },
       isDayModalDirty() {
         const m = $('day_modal');
@@ -3279,14 +3047,9 @@
           fromPopstate
         });
         if (ok) {
-          if (!fromPopstate && window.history?.state?._payApp && window.history.state.layer === 'confirm') {
-            this.popHistoryLayers(2);
-            this.closeDayModal(true, false);
-          } else {
-            this.closeDayModal(false, fromPopstate);
-          }
+          this.closeDayModal(false, fromPopstate);
         } else if (fromPopstate) {
-          this.pushHistoryLayer('day_modal');
+          this.syncHistoryWithUI();
         }
       },
       closeDayModal(skipHistoryPop = false, fromPopstate = false) {
@@ -3298,7 +3061,7 @@
         this.selectedDateKey = null;
         this.modalInitialState = null;
         if (!skipHistoryPop && !fromPopstate) {
-          this.popHistoryLayerIfMatches('day_modal');
+          this.syncHistoryWithUI();
         }
       },
 
@@ -3345,7 +3108,6 @@
             delete this.monthExtras[k];
           }
         }
-        this.stampUndoStack = [];
         this.save(); this.render();
         this.showToast(`↺ ${pm.m}월 급여 입력값이 초기화되었습니다.`, 'info');
       },
@@ -3385,6 +3147,7 @@
 
       render(skipInput = false, skipGrid = false) {
         const ti = this.getTodayInfo();
+        this.lastKnownTodayKey = ti.key;
         setText('today_header_info', `오늘 ${ti.m}.${ti.d} (${ti.dayName})`);
         this.updateGithubUiStatus();
         this.syncViewButtonsUI();
@@ -3406,7 +3169,6 @@
 
         if (this.activeTab === 'report') {
           this.renderAnnualReport();
-          this.renderRetroSimulator();
           return;
         }
         if (this.activeTab === 'severance') {
@@ -3439,7 +3201,6 @@
 
         if (!skipGrid) {
           this.renderYmPicker();
-          this.updateStampUI();
           this.renderMemoHub();
         }
 
@@ -3857,7 +3618,7 @@
           else if (it.hasBonus) fill = '#3b82f6';
 
           const manVal = Math.round(it.net / 10000);
-          const valLabel = it.net === 0 ? '0' : `${manVal.toLocaleString()}`;
+          const valLabel = it.net === 0 ? '0' : `${manVal}`;
           const valLabelY = it.net >= 0 ? Math.max(11, yPos - 4) : Math.min(H - padB - 2, yPos + bh + 10);
           const labelColor = isSelected ? '#0f172a' : (isBest ? '#b45309' : (it.net < 0 ? '#be123c' : '#475569'));
           const selStroke = isSelected ? 'stroke="#0f172a" stroke-width="1.8"' : '';
@@ -3866,7 +3627,7 @@
             <rect x="${(padL + idx * slotW).toFixed(1)}" y="${padT - 10}" width="${slotW.toFixed(1)}" height="${(plotH + padB + 8).toFixed(1)}" fill="transparent"/>
             <rect x="${bx.toFixed(1)}" y="${yPos.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" ${selStroke}/>
             ${isBest ? `<text x="${cx.toFixed(1)}" y="${Math.max(8, valLabelY - 9).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="900" fill="#d97706">★</text>` : ''}
-            <text x="${cx.toFixed(1)}" y="${valLabelY.toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="900" fill="${labelColor}">${valLabel}</text>
+            <text x="${cx.toFixed(1)}" y="${valLabelY.toFixed(1)}" text-anchor="middle" font-size="7.8" font-weight="900" fill="${labelColor}">${valLabel}</text>
             <text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" font-weight="${isSelected ? '900' : '800'}" fill="${isSelected ? '#2563eb' : '#475569'}">${it.m}월</text>
           </g>`;
         }).join('');
@@ -3895,7 +3656,7 @@
             <div class="font-black text-slate-900 truncate">📌 ${y}년 ${item.m}월 세후 <span class="text-emerald-700">${item.net.toLocaleString()}원</span></div>
             <div class="text-[9.5px] font-bold text-slate-500 truncate">세전 지급계 ${item.gross.toLocaleString()}원${badges}</div>
           </div>
-          <button type="button" onclick="App.jumpToMonthFromReport(${y},${item.m})" class="shrink-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-blue-600 text-white font-black text-[10px] active:scale-95 transition nowrap">급여 이동 ➔</button>
+          <button type="button" onclick="App.jumpToMonthFromReport(${y},${item.m})" class="shrink-0 min-h-[44px] px-3 py-1 rounded-xl bg-blue-600 text-white font-black text-[10.5px] active:scale-95 transition nowrap">급여 이동 ➔</button>
         `;
       },
 
