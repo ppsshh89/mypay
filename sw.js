@@ -1,9 +1,10 @@
-const CACHE_NAME = 'smart-pay-calc-v9.6';
+const CACHE_NAME = 'smart-pay-calc-v10.2';
 
 // 최초 설치 시 기기에 저장할 필수 파일 목록
 const CORE_ASSETS = [
   './',
   './index.html',
+  './widget.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -54,16 +55,19 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML 페이지 이동 요청: 네트워크 우선 시도 후 오프라인이면 캐시된 index.html 반환
+  // HTML 페이지 이동 요청: 네트워크 우선 시도 후 오프라인이면 캐시된 페이지 반환
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then(networkRes => {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', clone));
+          if (networkRes && networkRes.ok) {
+            const clone = networkRes.clone();
+            const cacheTarget = url.pathname.endsWith('widget.html') ? './widget.html' : './index.html';
+            caches.open(CACHE_NAME).then(cache => cache.put(cacheTarget, clone));
+          }
           return networkRes;
         })
-        .catch(() => caches.match('./index.html') || caches.match('./'))
+        .catch(async () => (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./')))
     );
     return;
   }
