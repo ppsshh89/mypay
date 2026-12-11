@@ -26,41 +26,45 @@
     summary { list-style: none; }
     details[open] .summary-chevron { transform: rotate(180deg); }
     .mobile-app-shell { max-width: 430px; width: 100%; min-height: 100dvh; margin: 0 auto; background: #F2F4F6; position: relative; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10); display: flex; flex-direction: column; overflow-x: hidden; box-sizing: border-box; padding-bottom: 78px; }
-    .fixed-bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; z-index: 40; padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #E5E8EB; box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.03); }
-    .fintech-card { background: #FFFFFF; border-radius: 22px; border: 1px solid rgba(15, 23, 42, 0.05); box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04); }
-    .fintech-tile { background: #F2F4F6; border-radius: 16px; }
-    .fintech-section { background: #F9FAFB; border-radius: 18px; border: 1px solid #EEF1F4; }
-    .fintech-input { background: #F9FAFB; border: 1px solid #E5E8EB; border-radius: 12px; color: #191F28; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+    .fixed-bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; z-index: 40; padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #CBD5E1; box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05); }
+    .fintech-card { background: #FFFFFF; border-radius: 22px; border: 1px solid #E2E8F0; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05); }
+    .fintech-hero-card { background: #191F28; color: #FFFFFF; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); }
+    .fintech-hero-tile { background: #242D3B; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .fintech-tile { background: #F1F5F9; border-radius: 16px; border: 1px solid #E2E8F0; }
+    .fintech-section { background: #F8FAFC; border-radius: 18px; border: 1px solid #E2E8F0; }
+    .fintech-input { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; color: #191F28; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
     .fintech-input::placeholder { color: #8B95A1; font-weight: 500; }
-    .fintech-input:focus { background: #FFFFFF; border-color: #3182F6; box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.14); outline: none; }
-    .fintech-input:disabled { background: #F2F4F6; color: #8B95A1; border-color: #E5E8EB; }
-    .badge-EARLY { background: #FEF3C7; color: #B45309; }
-    .badge-MID { background: #E5E8EB; color: #4E5968; }
-    .badge-NIGHT { background: #333D4B; color: #FFFFFF; }
-    .badge-OFF { background: #FFEBEF; color: #F04452; }
-    .cell-checked-ot:not(.cell-focused) { background: #E8F3FF !important; }
-    .cell-checked-night-ot:not(.cell-focused) { background: #EEF2FF !important; }
-    .cell-checked-hol-day:not(.cell-focused) { background: #FFF0F2 !important; }
-    .cell-checked-hol-night:not(.cell-focused) { background: #F5F0FF !important; }
-    .cell-checked-leave:not(.cell-focused) { background: #E6F8F0 !important; }
-    .cell-checked-gongga:not(.cell-focused) { background: #EBF7FF !important; }
-    .cell-checked-req-edu:not(.cell-focused) { background: #E6FAF7 !important; }
-    .month-start-bar { box-shadow: inset 0 2px 0 0 #333D4B; }
-    .cell-today:not(.cell-focused) { background-color: #F2F8FF !important; z-index: 10; }
-    .bottom-nav-active { color: #191F28 !important; font-weight: 700 !important; }
-    .bottom-nav-active svg { color: #3182F6; }
+    .fintech-input:focus { background: #FFFFFF; border-color: #3182F6; box-shadow: 0 0 0 2px #DBEAFE; outline: none; }
+    .fintech-input:disabled { background: #F1F5F9; color: #64748B; border-color: #CBD5E1; }
+    .fintech-btn-sub { background: #FFFFFF; border: 1px solid #CBD5E1; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); color: #1E293B; }
+    .fintech-btn-sub:hover { background: #F8FAFC; border-color: #94A3B8; }
+    .badge-EARLY { background: #FACC15; color: #1E293B; }
+    .badge-MID { background: #64748B; color: #FFFFFF; }
+    .badge-NIGHT { background: #1E293B; color: #FFFFFF; }
+    .badge-OFF { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; box-sizing: border-box; }
+    .cell-checked-ot:not(.cell-focused) { background: #DBEAFE !important; }
+    .cell-checked-night-ot:not(.cell-focused) { background: #E0E7FF !important; }
+    .cell-checked-hol-day:not(.cell-focused) { background: #FEE2E2 !important; }
+    .cell-checked-hol-night:not(.cell-focused) { background: #F3E8FF !important; }
+    .cell-checked-leave:not(.cell-focused) { background: #D1FAE5 !important; }
+    .cell-checked-gongga:not(.cell-focused) { background: #E0F2FE !important; }
+    .cell-checked-req-edu:not(.cell-focused) { background: #CCFBF1 !important; }
+    .month-start-bar { box-shadow: inset 0 2px 0 0 #1E293B; }
+    .cell-today:not(.cell-focused) { background-color: #EFF6FF !important; z-index: 10; }
+    .bottom-nav-active { color: #3182F6 !important; font-weight: 700 !important; }
+    .bottom-nav-active svg { color: #3182F6 !important; }
     .nowrap { white-space: nowrap; }
     .tnum { font-variant-numeric: tabular-nums; }
     .memo-chip { width: 100%; color: #191F28; font-size: clamp(7.4px, 2vw, 8.5px); font-weight: 700; letter-spacing: -.04em; line-height: 1.22; padding: 2px 3px; border-radius: 4px; word-break: keep-all; overflow-wrap: break-word; white-space: normal; text-align: left; box-sizing: border-box; }
-    .memo-chip-rec-solar { border: none; border-left: 3px solid #3182F6; padding-left: 3.5px; }
+    .memo-chip-rec-solar { border: none; border-left: 3px solid #2563EB; padding-left: 3.5px; }
     .memo-chip-rec-lunar { border: none; border-left: 3px solid #7C3AED; padding-left: 3.5px; }
     /* 메모뷰 근무 기록 솔리드 알약 배지 (360px 소형 화면 잘림 방지) */
     .work-top-chip { width: 100%; font-size: clamp(7.3px, 2.05vw, 8.6px); font-weight: 700; letter-spacing: -.05em; line-height: 1.24; padding: 1.5px 2px; border-radius: 9999px; text-align: center; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
-    .work-chip-hol-day { background: #F04452; color: #FFFFFF; }
-    .work-chip-hol-night { background: #6D28D9; color: #FEF08A; }
-    .work-chip-ot { background: #3182F6; color: #FFFFFF; }
+    .work-chip-hol-day { background: #DC2626; color: #FFFFFF; }
+    .work-chip-hol-night { background: #7E22CE; color: #FEF08A; }
+    .work-chip-ot { background: #2563EB; color: #FFFFFF; }
     .work-chip-night-ot { background: #4F46E5; color: #FFFFFF; }
-    .work-chip-leave { background: #00B26F; color: #FFFFFF; }
+    .work-chip-leave { background: #059669; color: #FFFFFF; }
     .work-chip-gongga { background: #0284C7; color: #FFFFFF; }
     .work-chip-req-edu { background: #0D9488; color: #FFFFFF; }
     @keyframes focusPulse {
@@ -100,12 +104,12 @@
             <span class="w-1.5 h-1.5 rounded-full bg-[#00B26F]"></span><span>연동중</span>
           </span>
         </div>
-        <button type="button" onclick="App.switchTab('settings')" class="shrink-0 bg-[#F2F4F6] hover:bg-[#E5E8EB]/80 px-2.5 py-1.5 rounded-2xl text-right active:scale-95 transition nowrap">
+        <button type="button" onclick="App.switchTab('settings')" class="shrink-0 bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] shadow-[0_1px_2px_rgba(15,23,42,0.05)] px-2.5 py-1.5 rounded-2xl text-right active:scale-95 transition nowrap">
           <div class="flex items-center justify-end gap-1">
-            <span id="top_vac_year_label" class="text-[9.5px] font-medium text-[#4E5968]">남은연차</span>
-            <strong id="top_vacation_badge" class="text-[11px] font-bold text-[#191F28] tracking-[-0.02em] tnum">0일(0h)</strong>
+            <span id="top_vac_year_label" class="text-[9.5px] font-semibold text-[#065F46]">남은연차</span>
+            <strong id="top_vacation_badge" class="text-[11px] font-bold text-[#047857] tracking-[-0.02em] tnum">0일(0h)</strong>
           </div>
-          <div id="top_vacation_money" class="text-[9.5px] font-semibold text-[#00B26F] tracking-[-0.01em] tnum">미사용시 +0만원</div>
+          <div id="top_vacation_money" class="text-[9.5px] font-bold text-[#047857] tracking-[-0.01em] tnum">미사용시 +0만원</div>
         </button>
       </div>
     </header>
@@ -115,36 +119,36 @@
       <div id="tab_home" class="space-y-3 w-full" style="touch-action:pan-y;">
         <div id="calendar_swipe_zone" class="bg-white border-b border-[#E5E8EB] w-full overflow-hidden" style="touch-action:pan-y;">
           <!-- 상단 1번째 줄: 월 이동 헤더 (중앙 제목 터치 시 연도·월 선택창 열림) -->
-          <div class="px-2.5 py-1.5 flex items-center justify-between gap-1.5 nowrap w-full box-border">
-            <button type="button" id="btn_prev_month" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center active:scale-95 transition shrink-0">
+          <div class="px-2.5 py-2 flex items-center justify-between gap-1.5 nowrap w-full box-border">
+            <button type="button" id="btn_prev_month" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center active:scale-95 transition shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button type="button" id="btn_ym_picker_toggle" class="min-h-[44px] px-3.5 py-1.5 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition">
-              <h2 id="big_ym_title" class="text-[17px] font-bold text-[#191F28] tracking-[-0.02em] text-center">일정 달력</h2>
+            <button type="button" id="btn_ym_picker_toggle" class="min-h-[44px] px-3.5 py-1.5 rounded-2xl fintech-btn-sub flex items-center justify-center gap-1.5 mx-auto active:scale-95 transition">
+              <h2 id="big_ym_title" class="text-[16.5px] font-bold text-[#191F28] tracking-[-0.02em] text-center">일정 달력</h2>
               <span id="big_ym_arrow" class="text-[#4E5968] inline-flex items-center transition-transform duration-150">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
               </span>
             </button>
-            <button type="button" id="btn_next_month" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center active:scale-95 transition shrink-0">
+            <button type="button" id="btn_next_month" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center active:scale-95 transition shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
 
           <!-- 연도·월 원터치 이동 선택창 (제목 터치 시 펼침) -->
-          <div id="ym_picker_bar" class="hidden bg-[#F9FAFB] border-t border-[#EEF1F4] px-3 py-2.5 space-y-2">
+          <div id="ym_picker_bar" class="hidden bg-[#F8FAFC] border-t border-[#E2E8F0] px-3 py-2.5 space-y-2">
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1">
-                <button type="button" onclick="App.changeCalendarYear(-1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-[#E5E8EB] text-[11px] font-semibold text-[#4E5968] active:scale-95 transition flex items-center justify-center gap-0.5">
+                <button type="button" onclick="App.changeCalendarYear(-1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl fintech-btn-sub text-[11px] font-semibold active:scale-95 transition flex items-center justify-center gap-0.5">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>1년</span>
                 </button>
                 <span id="ym_picker_year_label" class="text-[13px] font-bold text-[#191F28] px-2 tnum">2026년</span>
-                <button type="button" onclick="App.changeCalendarYear(1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-[#E5E8EB] text-[11px] font-semibold text-[#4E5968] active:scale-95 transition flex items-center justify-center gap-0.5">
+                <button type="button" onclick="App.changeCalendarYear(1)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl fintech-btn-sub text-[11px] font-semibold active:scale-95 transition flex items-center justify-center gap-0.5">
                   <span>1년</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="App.goToTodayFromPicker()" class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-xl bg-[#3182F6] text-white text-[11px] font-semibold active:scale-95 transition flex items-center justify-center">오늘로</button>
-                <button type="button" onclick="App.toggleYmPicker(false)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl bg-white border border-[#E5E8EB] text-[11px] font-semibold text-[#4E5968] active:scale-95 transition flex items-center justify-center gap-1">
+                <button type="button" onclick="App.goToTodayFromPicker()" class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-xl bg-[#3182F6] text-white text-[11px] font-bold shadow-sm active:scale-95 transition flex items-center justify-center">오늘로</button>
+                <button type="button" onclick="App.toggleYmPicker(false)" class="min-h-[44px] min-w-[44px] px-2.5 py-1 rounded-xl fintech-btn-sub text-[11px] font-semibold active:scale-95 transition flex items-center justify-center gap-1">
                   <span>닫기</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
               </div>
@@ -164,15 +168,15 @@
           </div>
           <div id="calendar_grid" class="grid grid-cols-7 bg-[#EEF1F4] gap-[1px] w-full"></div>
 
-          <!-- 달력 바로 밑: 토스 스타일 세그먼트 컨트롤 -->
-          <div class="py-2.5 px-4 bg-white border-t border-[#EEF1F4] w-full box-border">
-            <div class="w-[82%] mx-auto grid grid-cols-2 gap-1 bg-[#F2F4F6] p-1 rounded-[14px] box-border">
-              <button type="button" id="btm_view_btn_MEMO" class="w-full min-h-[44px] py-2 rounded-[10px] text-[12px] font-semibold transition bg-white text-[#191F28] shadow-sm flex items-center justify-center gap-1.5 active:scale-95 nowrap">
-                <svg class="w-4 h-4 text-[#3182F6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <!-- 달력 바로 밑: 고대비 세그먼트 컨트롤 -->
+          <div class="py-2.5 px-4 bg-white border-t border-[#E2E8F0] w-full box-border">
+            <div class="w-[82%] mx-auto grid grid-cols-2 gap-1 bg-[#E5E8EB] p-1 rounded-[14px] box-border">
+              <button type="button" id="btm_view_btn_MEMO" class="w-full min-h-[44px] py-2 rounded-[10px] text-[12px] font-bold transition bg-[#3182F6] text-white shadow-sm flex items-center justify-center gap-1.5 active:scale-95 nowrap">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
                 <span>메모뷰</span>
               </button>
-              <button type="button" id="btm_view_btn_PAY" class="w-full min-h-[44px] py-2 rounded-[10px] text-[12px] font-medium transition text-[#8B95A1] flex items-center justify-center gap-1.5 active:scale-95 nowrap">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <button type="button" id="btm_view_btn_PAY" class="w-full min-h-[44px] py-2 rounded-[10px] text-[12px] font-semibold transition text-[#4E5968] flex items-center justify-center gap-1.5 active:scale-95 nowrap">
+                <svg class="w-4 h-4 text-[#4E5968]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
                 <span>급여뷰</span>
               </button>
             </div>
@@ -180,70 +184,70 @@
         </div>
 
         <div class="px-3 space-y-3 w-full box-border">
-          <!-- 급여 요약 카드 (토스 잔액 카드 스타일) -->
-          <div class="fintech-card p-4 w-full box-border overflow-hidden space-y-3">
+          <!-- 급여 요약 카드 (매트 다크 히어로 카드) -->
+          <div class="fintech-hero-card p-4 w-full box-border overflow-hidden space-y-3">
             <div class="flex items-center justify-between gap-1.5 w-full">
-              <div class="inline-flex bg-[#F2F4F6] p-0.5 rounded-xl min-w-0">
-                <button type="button" id="pay_target_curr" onclick="App.onPayTabClick(0)" class="px-1.5 sm:px-2.5 py-1 rounded-[10px] text-[9.5px] sm:text-[10.5px] tracking-tighter font-semibold bg-white text-[#191F28] shadow-sm truncate">당월 급여</button>
-                <button type="button" id="pay_target_next" onclick="App.onPayTabClick(1)" class="px-1.5 sm:px-2.5 py-1 rounded-[10px] text-[9.5px] sm:text-[10.5px] tracking-tighter font-medium text-[#8B95A1] truncate">익월 급여</button>
+              <div class="inline-flex bg-[#252E3D] border border-white/10 p-0.5 rounded-xl min-w-0">
+                <button type="button" id="pay_target_curr" onclick="App.onPayTabClick(0)" class="px-1.5 sm:px-2.5 py-1 rounded-[10px] text-[9.5px] sm:text-[10.5px] tracking-tighter font-bold bg-[#3182F6] text-white shadow-sm truncate">당월 급여</button>
+                <button type="button" id="pay_target_next" onclick="App.onPayTabClick(1)" class="px-1.5 sm:px-2.5 py-1 rounded-[10px] text-[9.5px] sm:text-[10.5px] tracking-tighter font-semibold text-[#CBD5E1] truncate">익월 급여</button>
               </div>
-              <button type="button" onclick="App.resetCurrentMonth()" class="shrink-0 min-h-[34px] text-[10px] bg-[#F2F4F6] hover:bg-[#E5E8EB] active:scale-95 text-[#4E5968] px-2 py-1 rounded-xl font-semibold inline-flex items-center gap-1 nowrap">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <button type="button" onclick="App.resetCurrentMonth()" class="shrink-0 min-h-[34px] text-[10px] bg-[#252E3D] hover:bg-[#323E52] border border-white/15 shadow-sm active:scale-95 text-[#F1F5F9] px-2.5 py-1 rounded-xl font-semibold inline-flex items-center gap-1 nowrap">
+                <svg class="w-3.5 h-3.5 text-[#93C5FD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
                 <span>당월 초기화</span>
               </button>
             </div>
 
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span id="hero_pay_month_label" class="text-[12.5px] font-semibold text-[#4E5968] truncate">차감지급액 (세후 실수령)</span>
+                <span id="hero_pay_month_label" class="text-[12.5px] font-semibold text-[#CBD5E1] truncate">차감지급액 (세후 실수령)</span>
                 <div class="flex items-center gap-1 flex-wrap">
-                  <span id="even_odd_badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-[#F2F4F6] text-[#4E5968] nowrap">홀짝상여</span>
-                  <span id="auto_hol_bonus_badge" class="hidden text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-[#E8F3FF] text-[#3182F6] nowrap">명절상여</span>
-                  <span id="verified_slip_badge" class="hidden text-[9.5px] font-semibold bg-[#E8F3FF] text-[#3182F6] px-2 py-0.5 rounded-full nowrap">현황표확정</span>
-                  <span id="retro_included_badge" class="hidden text-[9.5px] font-semibold bg-[#E6F8F0] text-[#00B26F] px-2 py-0.5 rounded-full nowrap">소급포함</span>
+                  <span id="even_odd_badge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#252E3D] text-[#CBD5E1] nowrap">홀짝상여</span>
+                  <span id="auto_hol_bonus_badge" class="hidden text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#3182F6]/25 border border-[#60A5FA]/40 text-[#93C5FD] nowrap">명절상여</span>
+                  <span id="verified_slip_badge" class="hidden text-[9.5px] font-bold bg-[#3182F6] text-white px-2 py-0.5 rounded-full nowrap">현황표확정</span>
+                  <span id="retro_included_badge" class="hidden text-[9.5px] font-bold bg-[#059669] text-white px-2 py-0.5 rounded-full nowrap">소급포함</span>
                 </div>
               </div>
-              <div id="hero_net_pay" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-[#191F28] nowrap tnum">0원</div>
+              <div id="hero_net_pay" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-white nowrap tnum">0원</div>
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-xs w-full nowrap">
-              <div class="fintech-tile px-3 py-2.5 min-w-0">
-                <span class="text-[#8B95A1] text-[10px] font-medium block">지급계 (세전)</span>
-                <strong id="summary_gross" class="text-[13.5px] sm:text-[14px] font-bold text-[#191F28] tracking-[-0.015em] tnum block truncate mt-0.5">0원</strong>
+              <div class="fintech-hero-tile px-3 py-2.5 min-w-0">
+                <span class="text-[#94A3B8] text-[10px] font-medium block">지급계 (세전)</span>
+                <strong id="summary_gross" class="text-[13.5px] sm:text-[14px] font-bold text-[#60A5FA] tracking-[-0.015em] tnum block truncate mt-0.5">0원</strong>
               </div>
-              <div class="fintech-tile px-3 py-2.5 min-w-0">
-                <span class="text-[#8B95A1] text-[10px] font-medium block">공제계</span>
-                <strong id="summary_ded" class="text-[13.5px] sm:text-[14px] font-bold text-[#F04452] tracking-[-0.015em] tnum block truncate mt-0.5">-0원</strong>
+              <div class="fintech-hero-tile px-3 py-2.5 min-w-0">
+                <span class="text-[#94A3B8] text-[10px] font-medium block">공제계</span>
+                <strong id="summary_ded" class="text-[13.5px] sm:text-[14px] font-bold text-[#FB7185] tracking-[-0.015em] tnum block truncate mt-0.5">-0원</strong>
               </div>
             </div>
 
-            <div class="fintech-tile py-2.5 px-2.5 space-y-2">
+            <div class="fintech-hero-tile py-2.5 px-2.5 space-y-2">
               <div class="grid grid-cols-4 gap-1 text-center text-[10.5px] nowrap">
-                <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">공수(시간/금액)</span><strong id="stat_gongsu" class="text-[#191F28] font-bold tracking-tight tnum mt-0.5 block">0.00</strong></div>
-                <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">주평균시간</span><strong id="stat_weekly_h" class="text-[#3182F6] font-bold tracking-tight tnum mt-0.5 block">0.00h</strong></div>
-                <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">출근(근로일)</span><strong id="stat_workdays" class="text-[#191F28] font-bold tracking-tight tnum mt-0.5 block">0일</strong></div>
-                <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">유급/무급</span><strong id="stat_paid_days" class="text-[#00B26F] font-bold tracking-tight tnum mt-0.5 block">0/0</strong></div>
+                <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">공수(시간/금액)</span><strong id="stat_gongsu" class="text-white font-bold tracking-tight tnum mt-0.5 block">0.00</strong></div>
+                <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">주평균시간</span><strong id="stat_weekly_h" class="text-[#60A5FA] font-bold tracking-tight tnum mt-0.5 block">0.00h</strong></div>
+                <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">출근(근로일)</span><strong id="stat_workdays" class="text-white font-bold tracking-tight tnum mt-0.5 block">0일</strong></div>
+                <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">유급/무급</span><strong id="stat_paid_days" class="text-[#34D399] font-bold tracking-tight tnum mt-0.5 block">0/0</strong></div>
               </div>
-              <div class="pt-2 border-t border-[#E5E8EB]/80 grid grid-cols-4 gap-1 text-center text-[10px] tracking-tight nowrap">
-                <div class="truncate"><span class="text-[#8B95A1] font-medium mr-1">잔업</span><strong id="stat_ot" class="text-[#3182F6] font-semibold tnum">0h</strong></div>
-                <div class="truncate"><span class="text-[#8B95A1] font-medium mr-1">특근</span><strong id="stat_hol" class="text-[#F04452] font-semibold tnum">0회</strong></div>
-                <div class="truncate"><span class="text-[#8B95A1] font-medium mr-1">야간</span><strong id="stat_night" class="text-[#191F28] font-semibold tnum">0h</strong></div>
-                <div class="truncate"><span class="text-[#8B95A1] font-medium mr-1">휴가</span><strong id="stat_leave" class="text-[#00B26F] font-semibold tnum">0일</strong></div>
+              <div class="pt-2 border-t border-white/10 grid grid-cols-4 gap-1 text-center text-[10px] tracking-tight nowrap">
+                <div class="truncate"><span class="text-[#94A3B8] font-medium mr-1">잔업</span><strong id="stat_ot" class="text-[#60A5FA] font-bold tnum">0h</strong></div>
+                <div class="truncate"><span class="text-[#94A3B8] font-medium mr-1">특근</span><strong id="stat_hol" class="text-[#F87171] font-bold tnum">0회</strong></div>
+                <div class="truncate"><span class="text-[#94A3B8] font-medium mr-1">야간</span><strong id="stat_night" class="text-[#C084FC] font-bold tnum">0h</strong></div>
+                <div class="truncate"><span class="text-[#94A3B8] font-medium mr-1">휴가</span><strong id="stat_leave" class="text-[#34D399] font-bold tnum">0일</strong></div>
               </div>
             </div>
 
             <details class="text-xs pt-0.5">
-              <summary class="cursor-pointer text-[#4E5968] font-semibold flex justify-between items-center py-1 text-[12px] nowrap">
+              <summary class="cursor-pointer text-[#E2E8F0] font-semibold flex justify-between items-center py-1 text-[12px] nowrap">
                 <span class="inline-flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-[#8B95A1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+                  <svg class="w-4 h-4 text-[#93C5FD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
                   <span>지급·공제 상세 산출 내역</span>
                 </span>
-                <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#3182F6]">
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#60A5FA]">
                   <span>상세보기</span>
                   <svg class="w-3.5 h-3.5 summary-chevron transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                 </span>
               </summary>
-              <div id="payslip_detail_box" class="mt-2 pt-2.5 border-t border-[#EEF1F4] space-y-1.5 text-[11px] text-[#4E5968]"></div>
+              <div id="payslip_detail_box" class="mt-2 pt-2.5 border-t border-white/10 space-y-1.5 text-[11px] text-[#CBD5E1]"></div>
             </details>
           </div>
 
@@ -257,8 +261,8 @@
                   <span id="extra_section_title" class="text-[13.5px] font-bold text-[#191F28] tracking-[-0.01em] truncate">급상여 지급 현황 입력</span>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" id="btn_toggle_hol_bonus" onclick="App.toggleManualHolBonus()" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-[#F2F4F6] text-[#4E5968] hover:bg-[#E5E8EB] active:scale-95 transition">명절: 자동</button>
-                  <button type="button" onclick="App.clearMonthSlipInputs()" title="기본급·4대보험은 유지하고 급여·상여·세후·소급분만 비웁니다" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-[#F2F4F6] text-[#4E5968] hover:bg-[#FFEBEF] hover:text-[#F04452] active:scale-95 transition">비우기</button>
+                  <button type="button" id="btn_toggle_hol_bonus" onclick="App.toggleManualHolBonus()" class="fintech-btn-sub text-[10px] font-semibold px-2.5 py-1 rounded-lg active:scale-95 transition">명절: 자동</button>
+                  <button type="button" onclick="App.clearMonthSlipInputs()" title="기본급·4대보험은 유지하고 급여·상여·세후·소급분만 비웁니다" class="text-[10px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#FDA4AF] shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[#E11D48] hover:bg-[#FFF1F2] active:scale-95 transition">비우기</button>
                 </div>
               </div>
 
@@ -402,12 +406,12 @@
               <span id="memo_hub_badge" class="text-[10px] font-semibold bg-[#E8F3FF] text-[#3182F6] px-2.5 py-0.5 rounded-full shrink-0">예정 0건</span>
             </div>
             <div class="relative flex items-center">
-              <svg class="w-4 h-4 text-[#8B95A1] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <input type="text" id="input_memo_search" oninput="App.renderMemoHub()" placeholder="전체 달력 메모 검색 (예: 검진, 정비, 여행)" class="fintech-input w-full pl-9 pr-14 py-2.5 text-xs font-medium">
-              <button type="button" onclick="document.getElementById('input_memo_search').value='';App.renderMemoHub();" class="absolute right-3 text-[11px] font-semibold text-[#8B95A1] hover:text-[#191F28]">지우기</button>
+              <svg class="w-4 h-4 text-[#64748B] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="text" id="input_memo_search" oninput="App.renderMemoHub()" placeholder="전체 달력 메모 검색 (예: 검진, 정비, 여행)" class="fintech-input w-full pl-9 pr-16 py-2.5 text-xs font-medium">
+              <button type="button" onclick="document.getElementById('input_memo_search').value='';App.renderMemoHub();" class="absolute right-2 px-2 py-1 rounded-lg bg-[#F1F5F9] border border-[#CBD5E1] text-[10.5px] font-semibold text-[#1E293B] hover:bg-[#E2E8F0] active:scale-95 transition">지우기</button>
             </div>
             <div id="memo_hub_list" class="space-y-1.5 text-xs"></div>
-            <button type="button" id="btn_memo_hub_more" onclick="App.toggleMemoHubExpand()" class="hidden min-h-[44px] w-full py-2 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E8EB]/70 text-[#4E5968] font-semibold text-[11.5px] transition"></button>
+            <button type="button" id="btn_memo_hub_more" onclick="App.toggleMemoHubExpand()" class="hidden min-h-[44px] w-full py-2 rounded-xl fintech-btn-sub font-semibold text-[11.5px] transition"></button>
           </div>
         </div>
       </div>
@@ -415,46 +419,46 @@
       <!-- TAB 2: 연간 리포트 -->
       <div id="tab_report" class="hidden space-y-3 px-3 pt-3">
         <div class="fintech-card p-2.5 flex items-center justify-between">
-          <button type="button" onclick="App.changeReportYear(-1)" aria-label="이전 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center active:scale-95 transition">
+          <button type="button" onclick="App.changeReportYear(-1)" aria-label="이전 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center active:scale-95 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="text-center nowrap">
-            <span class="text-[10px] font-semibold text-[#3182F6] tracking-wide block">ANNUAL REPORT</span>
+            <span class="text-[10px] font-bold text-[#3182F6] tracking-wide block">ANNUAL REPORT</span>
             <h2 id="report_year_title" class="text-[15px] font-bold text-[#191F28] tracking-[-0.02em]">누적 연봉·특근 리포트</h2>
           </div>
-          <button type="button" onclick="App.changeReportYear(1)" aria-label="다음 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center active:scale-95 transition">
+          <button type="button" onclick="App.changeReportYear(1)" aria-label="다음 연도" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center active:scale-95 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
 
-        <div class="fintech-card p-4 space-y-3">
+        <div class="fintech-hero-card p-4 space-y-3">
           <div class="flex justify-between items-start gap-1.5 nowrap">
             <div class="min-w-0">
-              <span class="text-[11px] sm:text-[12px] tracking-tight font-semibold text-[#4E5968] block truncate">연간 실제 세후 실수령 총액 (소급·연차수당 포함)</span>
-              <strong id="rep_total_net" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-[#191F28] mt-1 block tnum">0원</strong>
+              <span class="text-[11px] sm:text-[12px] tracking-tight font-semibold text-[#CBD5E1] block truncate">연간 실제 세후 실수령 총액 (소급·연차수당 포함)</span>
+              <strong id="rep_total_net" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-white mt-1 block tnum">0원</strong>
             </div>
-            <span class="text-[10px] font-semibold bg-[#E8F3FF] text-[#3182F6] px-2 py-1 rounded-full shrink-0">1~12월 합산</span>
+            <span class="text-[10px] font-bold bg-[#3182F6] text-white px-2.5 py-1 rounded-full shrink-0 shadow-sm">1~12월 합산</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs nowrap">
-            <div class="fintech-tile px-2.5 sm:px-3 py-3 min-w-0">
-              <span class="text-[#8B95A1] text-[10px] font-medium block truncate">연간 지급계 총액 (세전)</span>
-              <strong id="rep_total_gross" class="text-[12px] sm:text-[13px] tracking-[-0.02em] font-bold text-[#191F28] tnum block truncate mt-0.5">0원</strong>
+            <div class="fintech-hero-tile px-2.5 sm:px-3 py-3 min-w-0">
+              <span class="text-[#94A3B8] text-[10px] font-medium block truncate">연간 지급계 총액 (세전)</span>
+              <strong id="rep_total_gross" class="text-[12px] sm:text-[13px] tracking-[-0.02em] font-bold text-[#60A5FA] tnum block truncate mt-0.5">0원</strong>
             </div>
-            <div class="fintech-tile px-2.5 sm:px-3 py-3 min-w-0">
-              <span class="text-[#8B95A1] text-[10px] font-medium block truncate">미사용 연차수당 (세전 별도)</span>
-              <strong id="rep_unused_vac_pay" class="text-[12px] sm:text-[13px] tracking-[-0.02em] font-bold text-[#00B26F] tnum block truncate mt-0.5">+0원</strong>
+            <div class="fintech-hero-tile px-2.5 sm:px-3 py-3 min-w-0">
+              <span class="text-[#94A3B8] text-[10px] font-medium block truncate">미사용 연차수당 (세전 별도)</span>
+              <strong id="rep_unused_vac_pay" class="text-[12px] sm:text-[13px] tracking-[-0.02em] font-bold text-[#34D399] tnum block truncate mt-0.5">+0원</strong>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-1.5 text-[10.5px] nowrap tnum">
-            <div class="fintech-tile px-2.5 py-2"><span class="text-[#8B95A1] text-[9.5px] font-medium block">급여 합계</span><strong id="rep_sum_wage" class="text-[#191F28] font-bold mt-0.5 block truncate">0원</strong></div>
-            <div class="fintech-tile px-2.5 py-2"><span class="text-[#8B95A1] text-[9.5px] font-medium block">상여·소급 합계</span><strong id="rep_sum_bonus" class="text-[#3182F6] font-bold mt-0.5 block truncate">0원</strong></div>
-            <div class="fintech-tile px-2.5 py-2"><span class="text-[#8B95A1] text-[9.5px] font-medium block">공제계 합계</span><strong id="rep_sum_ded" class="text-[#F04452] font-bold mt-0.5 block truncate">-0원</strong></div>
+            <div class="fintech-hero-tile px-2.5 py-2"><span class="text-[#94A3B8] text-[9.5px] font-medium block">급여 합계</span><strong id="rep_sum_wage" class="text-white font-bold mt-0.5 block truncate">0원</strong></div>
+            <div class="fintech-hero-tile px-2.5 py-2"><span class="text-[#94A3B8] text-[9.5px] font-medium block">상여·소급 합계</span><strong id="rep_sum_bonus" class="text-[#60A5FA] font-bold mt-0.5 block truncate">0원</strong></div>
+            <div class="fintech-hero-tile px-2.5 py-2"><span class="text-[#94A3B8] text-[9.5px] font-medium block">공제계 합계</span><strong id="rep_sum_ded" class="text-[#FB7185] font-bold mt-0.5 block truncate">-0원</strong></div>
           </div>
-          <div class="fintech-section p-2.5 grid grid-cols-4 gap-1 text-center text-[11px] nowrap">
-            <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">연간 잔업</span><strong id="rep_sum_ot" class="text-[#3182F6] font-bold tnum mt-0.5 block">0h</strong></div>
-            <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">연간 특근</span><strong id="rep_sum_hol" class="text-[#F04452] font-bold tnum mt-0.5 block">0회(0h)</strong></div>
-            <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">연간 야간</span><strong id="rep_sum_night" class="text-[#191F28] font-bold tnum mt-0.5 block">0h</strong></div>
-            <div><span class="text-[#8B95A1] text-[9.5px] font-medium block">사용 연차</span><strong id="rep_sum_vac" class="text-[#00B26F] font-bold tnum mt-0.5 block">0일</strong></div>
+          <div class="fintech-hero-tile p-2.5 grid grid-cols-4 gap-1 text-center text-[11px] nowrap">
+            <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">연간 잔업</span><strong id="rep_sum_ot" class="text-[#60A5FA] font-bold tnum mt-0.5 block">0h</strong></div>
+            <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">연간 특근</span><strong id="rep_sum_hol" class="text-[#F87171] font-bold tnum mt-0.5 block">0회(0h)</strong></div>
+            <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">연간 야간</span><strong id="rep_sum_night" class="text-[#C084FC] font-bold tnum mt-0.5 block">0h</strong></div>
+            <div><span class="text-[#94A3B8] text-[9.5px] font-medium block">사용 연차</span><strong id="rep_sum_vac" class="text-[#34D399] font-bold tnum mt-0.5 block">0일</strong></div>
           </div>
         </div>
 
@@ -495,44 +499,44 @@
       <!-- TAB 3: 예상 퇴직금 -->
       <div id="tab_severance" class="hidden space-y-3 px-3 pt-3">
         <div class="fintech-card p-2.5 flex items-center justify-between gap-1">
-          <button type="button" onclick="App.changeSeveranceMonth(-1)" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center shrink-0 active:scale-95 transition">
+          <button type="button" onclick="App.changeSeveranceMonth(-1)" aria-label="이전 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center shrink-0 active:scale-95 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="text-center min-w-0">
-            <span id="sev_sub_period" class="text-[10px] font-medium text-[#3182F6] block truncate">직전 3개월 급여 연동</span>
+            <span id="sev_sub_period" class="text-[10px] font-semibold text-[#3182F6] block truncate">직전 3개월 급여 연동</span>
             <h2 id="sev_month_title" class="text-[15px] font-bold text-[#191F28] tracking-[-0.02em] truncate">예상퇴직금 조회</h2>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="App.changeSeveranceMonth(1)" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] text-[#4E5968] flex items-center justify-center active:scale-95 transition">
+            <button type="button" onclick="App.changeSeveranceMonth(1)" aria-label="다음 달" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl fintech-btn-sub flex items-center justify-center active:scale-95 transition">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
-            <button type="button" onclick="App.resetSeveranceToOct()" class="min-h-[44px] px-2.5 h-11 bg-[#E8F3FF] text-[#3182F6] rounded-2xl font-semibold text-[11px] nowrap flex items-center justify-center active:scale-95 transition">당월기준</button>
+            <button type="button" onclick="App.resetSeveranceToOct()" class="min-h-[44px] px-2.5 h-11 bg-[#3182F6] text-white shadow-sm rounded-2xl font-bold text-[11px] nowrap flex items-center justify-center active:scale-95 transition">당월기준</button>
           </div>
         </div>
 
-        <div class="fintech-card p-4 space-y-3">
+        <div class="fintech-hero-card p-4 space-y-3">
           <div class="flex items-start justify-between gap-2 nowrap">
             <div class="min-w-0">
-              <span class="text-[12px] font-semibold text-[#4E5968] block">예상 퇴직금 실수령액 (세후)</span>
-              <strong id="sev_net_pay" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-[#191F28] block mt-1 tnum">0원</strong>
+              <span class="text-[12px] font-semibold text-[#CBD5E1] block">예상 퇴직금 실수령액 (세후)</span>
+              <strong id="sev_net_pay" class="text-[28px] sm:text-[30px] leading-tight font-bold tracking-[-0.025em] text-white block mt-1 tnum">0원</strong>
             </div>
-            <button type="button" onclick="App.toggleSeveranceTenureMode()" id="btn_sev_tenure_mode" class="shrink-0 min-h-[34px] text-[10.5px] font-semibold bg-[#F2F4F6] text-[#4E5968] px-2.5 py-1 rounded-xl active:scale-95 transition">근속: 월단위연동</button>
+            <button type="button" onclick="App.toggleSeveranceTenureMode()" id="btn_sev_tenure_mode" class="shrink-0 min-h-[34px] text-[10.5px] font-semibold bg-[#252E3D] hover:bg-[#323E52] border border-white/15 text-[#F1F5F9] shadow-sm px-2.5 py-1 rounded-xl active:scale-95 transition">근속: 월단위연동</button>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs nowrap">
-            <div class="fintech-tile p-3 min-w-0">
-              <span class="text-[#8B95A1] text-[10px] font-medium block">퇴직금 총액 (세전)</span>
-              <strong id="sev_gross_pay" class="text-[13px] font-bold text-[#191F28] tnum block truncate mt-0.5">0원</strong>
+            <div class="fintech-hero-tile p-3 min-w-0">
+              <span class="text-[#94A3B8] text-[10px] font-medium block">퇴직금 총액 (세전)</span>
+              <strong id="sev_gross_pay" class="text-[13px] font-bold text-[#60A5FA] tnum block truncate mt-0.5">0원</strong>
             </div>
-            <div class="fintech-tile p-3 min-w-0">
-              <span class="text-[#8B95A1] text-[10px] font-medium block">공제총액 (퇴직소득세)</span>
-              <strong id="sev_total_tax" class="text-[13px] font-bold text-[#F04452] tnum block truncate mt-0.5">-0원</strong>
+            <div class="fintech-hero-tile p-3 min-w-0">
+              <span class="text-[#94A3B8] text-[10px] font-medium block">공제총액 (퇴직소득세)</span>
+              <strong id="sev_total_tax" class="text-[13px] font-bold text-[#FB7185] tnum block truncate mt-0.5">-0원</strong>
             </div>
           </div>
-          <div class="fintech-section p-3 space-y-2 text-[11px] nowrap">
-            <div class="flex justify-between gap-2 text-[#4E5968]"><span class="truncate font-medium">퇴직기산일 / 산정기준일</span><strong id="sev_dates_info" class="text-[#191F28] font-semibold shrink-0 tnum">-</strong></div>
-            <div class="flex justify-between gap-2 text-[#4E5968]"><span class="truncate font-medium">3개월 평균임금 (상여 1/12 포함)</span><strong id="sev_avg_wage" class="text-[#3182F6] font-bold shrink-0 tnum">0원</strong></div>
-            <div class="flex justify-between gap-2 text-[#4E5968]"><span class="truncate font-medium">인정 근속기간</span><strong id="sev_tenure_text" class="text-[#00B26F] font-bold shrink-0 tnum">-</strong></div>
-            <div class="pt-2 border-t border-[#EEF1F4] flex justify-between gap-2 text-[10.5px] text-[#8B95A1]"><span class="truncate font-medium">퇴직소득세 / 지방소득세(10%)</span><strong id="sev_tax_detail" class="text-[#4E5968] font-semibold shrink-0 tnum">-0원 / -0원</strong></div>
+          <div class="fintech-hero-tile p-3 space-y-2 text-[11px] nowrap">
+            <div class="flex justify-between gap-2 text-[#CBD5E1]"><span class="truncate font-medium">퇴직기산일 / 산정기준일</span><strong id="sev_dates_info" class="text-white font-semibold shrink-0 tnum">-</strong></div>
+            <div class="flex justify-between gap-2 text-[#CBD5E1]"><span class="truncate font-medium">3개월 평균임금 (상여 1/12 포함)</span><strong id="sev_avg_wage" class="text-[#60A5FA] font-bold shrink-0 tnum">0원</strong></div>
+            <div class="flex justify-between gap-2 text-[#CBD5E1]"><span class="truncate font-medium">인정 근속기간</span><strong id="sev_tenure_text" class="text-[#34D399] font-bold shrink-0 tnum">-</strong></div>
+            <div class="pt-2 border-t border-white/10 flex justify-between gap-2 text-[10.5px] text-[#94A3B8]"><span class="truncate font-medium">퇴직소득세 / 지방소득세(10%)</span><strong id="sev_tax_detail" class="text-[#FDA4AF] font-semibold shrink-0 tnum">-0원 / -0원</strong></div>
           </div>
         </div>
 
@@ -629,22 +633,22 @@
           <div class="space-y-1.5 text-xs">
             <div class="flex items-center justify-between gap-1 nowrap">
               <label class="text-[11px] font-semibold text-[#4E5968] truncate">내 깃허브 개인 액세스 토큰</label>
-              <a href="https://github.com/settings/tokens/new?description=My_Pay_Vault&scopes=gist" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold bg-[#E8F3FF] text-[#3182F6] px-2.5 py-1 rounded-lg">
+              <a href="https://github.com/settings/tokens/new?description=My_Pay_Vault&scopes=gist" target="_blank" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] px-2.5 py-1 rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
                 <span>토큰 발급</span>
                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
             </div>
             <div class="flex items-center gap-1.5">
               <input type="password" id="input_gh_token" placeholder="깃허브 토큰 붙여넣기" oninput="App.saveGithubToken()" onchange="App.saveGithubToken()" class="fintech-input w-full p-2.5 font-mono text-xs">
-              <button type="button" onclick="App.toggleTokenVisibility()" class="shrink-0 min-w-[48px] min-h-[44px] px-3 py-2 rounded-xl bg-[#F2F4F6] text-[11px] font-semibold text-[#4E5968] active:scale-95 transition">보기</button>
+              <button type="button" onclick="App.toggleTokenVisibility()" class="shrink-0 min-w-[48px] min-h-[44px] px-3 py-2 rounded-xl fintech-btn-sub text-[11px] font-semibold active:scale-95 transition">보기</button>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="App.cloudBackupToGithub(false)" class="min-h-[44px] py-2.5 px-2 bg-[#3182F6] text-white font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="App.cloudBackupToGithub(false)" class="min-h-[44px] py-2.5 px-2 bg-[#3182F6] text-white font-bold shadow-sm rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
               <span>클라우드 백업</span>
             </button>
-            <button type="button" onclick="App.cloudRestoreFromGithub()" class="min-h-[44px] py-2.5 px-2 bg-[#E8F3FF] text-[#1B64DA] font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="App.cloudRestoreFromGithub()" class="min-h-[44px] py-2.5 px-2 bg-[#059669] text-white font-bold shadow-sm rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M8 12l4 4 4-4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
               <span>클라우드 복원</span>
             </button>
@@ -661,12 +665,12 @@
         <div class="fintech-card p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-1 nowrap">
             <h2 class="text-[14.5px] font-bold text-[#191F28] tracking-[-0.01em] truncate">연차 · 입사일 관리</h2>
-            <div class="inline-flex items-center gap-0.5 bg-[#F2F4F6] rounded-2xl px-1 py-0.5 shrink-0">
-              <button type="button" onclick="App.changeSettingsVacYear(-1)" aria-label="이전 연차 연도" class="min-w-[44px] min-h-[44px] text-[#4E5968] flex items-center justify-center active:scale-90">
+            <div class="inline-flex items-center gap-1 bg-[#E5E8EB] rounded-2xl p-1 shrink-0">
+              <button type="button" onclick="App.changeSettingsVacYear(-1)" aria-label="이전 연차 연도" class="min-w-[44px] min-h-[44px] rounded-xl fintech-btn-sub flex items-center justify-center active:scale-90">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
-              <span id="set_vac_year_badge" class="text-[11px] font-semibold text-[#191F28] px-1 tnum">2026년 연차</span>
-              <button type="button" onclick="App.changeSettingsVacYear(1)" aria-label="다음 연차 연도" class="min-w-[44px] min-h-[44px] text-[#4E5968] flex items-center justify-center active:scale-90">
+              <span id="set_vac_year_badge" class="text-[11px] font-bold text-[#191F28] px-1.5 tnum">2026년 연차</span>
+              <button type="button" onclick="App.changeSettingsVacYear(1)" aria-label="다음 연차 연도" class="min-w-[44px] min-h-[44px] rounded-xl fintech-btn-sub flex items-center justify-center active:scale-90">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
               </button>
             </div>
@@ -721,44 +725,44 @@
         <div class="fintech-card p-4 space-y-3">
           <div class="flex items-center justify-between nowrap">
             <h2 class="text-[14.5px] font-bold text-[#191F28] tracking-[-0.01em]">내 근무조 패턴 설정</h2>
-            <span class="text-[10.5px] font-medium text-[#3182F6]">이번 주 기준</span>
+            <span class="text-[10.5px] font-semibold text-[#3182F6]">이번 주 기준</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
-            <button type="button" id="btn_set_shift_EARLY" onclick="App.setThisWeekShift('EARLY')" class="min-h-[44px] py-2.5 rounded-xl border border-[#E5E8EB] bg-[#F9FAFB] text-[#4E5968] nowrap transition active:scale-95">이번주 초반</button>
-            <button type="button" id="btn_set_shift_MID" onclick="App.setThisWeekShift('MID')" class="min-h-[44px] py-2.5 rounded-xl border border-[#E5E8EB] bg-[#F9FAFB] text-[#4E5968] nowrap transition active:scale-95">이번주 중반</button>
-            <button type="button" id="btn_set_shift_NIGHT" onclick="App.setThisWeekShift('NIGHT')" class="min-h-[44px] py-2.5 rounded-xl border border-[#E5E8EB] bg-[#F9FAFB] text-[#4E5968] nowrap transition active:scale-95">이번주 야간</button>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#E5E8EB] text-xs font-semibold">
+            <button type="button" id="btn_set_shift_EARLY" onclick="App.setThisWeekShift('EARLY')" class="min-h-[44px] py-2.5 rounded-xl text-[#4E5968] nowrap transition active:scale-95">이번주 초반</button>
+            <button type="button" id="btn_set_shift_MID" onclick="App.setThisWeekShift('MID')" class="min-h-[44px] py-2.5 rounded-xl text-[#4E5968] nowrap transition active:scale-95">이번주 중반</button>
+            <button type="button" id="btn_set_shift_NIGHT" onclick="App.setThisWeekShift('NIGHT')" class="min-h-[44px] py-2.5 rounded-xl text-[#4E5968] nowrap transition active:scale-95">이번주 야간</button>
           </div>
         </div>
 
         <div class="fintech-card p-4 space-y-3">
           <div class="flex items-center justify-between nowrap">
             <h2 class="text-[14.5px] font-bold text-[#191F28] tracking-[-0.01em]">수동 파일 · 코드 백업 및 복원</h2>
-            <span class="text-[10px] font-medium text-[#00B26F]">기기 내 안전 보관</span>
+            <span class="text-[10px] font-semibold text-[#059669]">기기 내 안전 보관</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="App.exportBackupJsonFile()" class="min-h-[44px] py-2.5 px-2 bg-[#3182F6] text-white font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="App.exportBackupJsonFile()" class="min-h-[44px] py-2.5 px-2 bg-[#3182F6] text-white font-bold shadow-sm rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M8 12l4 4 4-4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
               <span>백업 파일 저장</span>
             </button>
-            <button type="button" onclick="App.triggerImportBackupJsonFile()" class="min-h-[44px] py-2.5 px-2 bg-[#E8F3FF] text-[#1B64DA] font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="App.triggerImportBackupJsonFile()" class="min-h-[44px] py-2.5 px-2 bg-[#059669] text-white font-bold shadow-sm rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/></svg>
               <span>백업 파일 열기</span>
             </button>
           </div>
           <input type="file" id="input_backup_json_file" accept=".json,application/json" class="hidden" onchange="App.handleBackupFileSelected(event)">
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="App.copyBackupCode()" class="min-h-[44px] py-2.5 px-3 bg-[#F2F4F6] text-[#191F28] font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
-              <svg class="w-4 h-4 text-[#4E5968]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <button type="button" onclick="App.copyBackupCode()" class="min-h-[44px] py-2.5 px-3 fintech-btn-sub font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <svg class="w-4 h-4 text-[#1E293B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>백업코드 복사</span>
             </button>
-            <button type="button" onclick="App.toggleRestoreBox()" class="min-h-[44px] py-2.5 px-3 bg-[#F2F4F6] text-[#191F28] font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
-              <svg class="w-4 h-4 text-[#4E5968]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+            <button type="button" onclick="App.toggleRestoreBox()" class="min-h-[44px] py-2.5 px-3 fintech-btn-sub font-semibold rounded-xl nowrap flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <svg class="w-4 h-4 text-[#1E293B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
               <span>코드로 복원</span>
             </button>
           </div>
           <div id="restore_code_box" class="hidden pt-1 space-y-2">
             <textarea id="textarea_restore_code" rows="3" placeholder="백업코드를 여기에 붙여넣으세요" class="fintech-input w-full p-2.5 text-[11px] font-mono resize-none"></textarea>
-            <button type="button" onclick="App.restoreFromCode()" class="min-h-[44px] w-full py-2.5 bg-[#00B26F] text-white font-semibold rounded-xl text-xs nowrap active:scale-95 transition">이 백업코드로 데이터 복원하기</button>
+            <button type="button" onclick="App.restoreFromCode()" class="min-h-[44px] w-full py-2.5 bg-[#059669] text-white font-bold shadow-sm rounded-xl text-xs nowrap active:scale-95 transition">이 백업코드로 데이터 복원하기</button>
           </div>
         </div>
       </div>
@@ -804,7 +808,7 @@
               <span id="modal_lunar_date" class="text-[11px] font-medium text-[#8B95A1] shrink-0">음력 1.1</span>
             </div>
           </div>
-          <button type="button" onclick="App.requestCloseDayModal()" aria-label="창 닫기" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl text-[#8B95A1] hover:text-[#191F28] hover:bg-[#F2F4F6] active:bg-[#E5E8EB] shrink-0 transition">
+          <button type="button" onclick="App.requestCloseDayModal()" aria-label="창 닫기" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl fintech-btn-sub shrink-0 active:scale-95 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -815,105 +819,105 @@
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-[#191F28] text-[12.5px] truncate">스케줄 · 메모 <span class="text-[10px] font-medium text-[#8B95A1]">(메모뷰 전용)</span></span>
               <div class="flex items-center gap-1.5 shrink-0">
-                <span id="modal_memo_color_dot" class="w-4 h-4 rounded-full border-2 border-[#D1D6DB] inline-block shrink-0"></span>
-                <button type="button" onclick="App.rerollMemoColor()" class="px-2 py-1 rounded-lg bg-white border border-[#E5E8EB] text-[10.5px] font-semibold text-[#4E5968] active:scale-95 transition">색상변경</button>
-                <button type="button" onclick="App.clearMemoOnly()" class="px-2 py-1 rounded-lg bg-white border border-[#E5E8EB] text-[10.5px] font-semibold text-[#F04452] active:scale-95 transition">메모삭제</button>
+                <span id="modal_memo_color_dot" class="w-4 h-4 rounded-full border-2 border-[#CBD5E1] inline-block shrink-0"></span>
+                <button type="button" onclick="App.rerollMemoColor()" class="px-2.5 py-1 rounded-lg fintech-btn-sub text-[10.5px] font-semibold active:scale-95 transition">색상변경</button>
+                <button type="button" onclick="App.clearMemoOnly()" class="px-2.5 py-1 rounded-lg bg-white border border-[#FDA4AF] shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[10.5px] font-semibold text-[#E11D48] hover:bg-[#FFF1F2] active:scale-95 transition">메모삭제</button>
               </div>
             </div>
-            <div id="modal_recurring_list_wrap" class="hidden space-y-1.5 bg-white border border-[#EEF1F4] rounded-xl p-2">
-              <div class="text-[10px] font-semibold text-[#8B95A1] px-0.5">이 날짜의 반복 일정</div>
+            <div id="modal_recurring_list_wrap" class="hidden space-y-1.5 bg-white border border-[#CBD5E1] rounded-xl p-2">
+              <div class="text-[10px] font-semibold text-[#4E5968] px-0.5">이 날짜의 반복 일정</div>
               <div id="modal_recurring_list" class="space-y-1.5"></div>
             </div>
-            <div class="grid grid-cols-4 gap-1 text-[10.5px] font-semibold">
-              <button type="button" id="btn_repeat_NONE" onclick="App.setModalRepeatType('NONE')" class="min-h-[44px] px-1 py-1 rounded-xl border border-[#3182F6] bg-[#3182F6] text-white leading-tight text-center active:scale-95 transition">반복 없음</button>
-              <button type="button" id="btn_repeat_MONTHLY" onclick="App.setModalRepeatType('MONTHLY')" class="min-h-[44px] px-1 py-1 rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] leading-tight text-center active:scale-95 transition">매월</button>
-              <button type="button" id="btn_repeat_YEARLY_SOLAR" onclick="App.setModalRepeatType('YEARLY_SOLAR')" class="min-h-[44px] px-1 py-1 rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] leading-tight text-center active:scale-95 transition">매년(양력)</button>
-              <button type="button" id="btn_repeat_YEARLY_LUNAR" onclick="App.setModalRepeatType('YEARLY_LUNAR')" class="min-h-[44px] px-1 py-1 rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] leading-tight text-center active:scale-95 transition">매년(음력)</button>
+            <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#E5E8EB] text-[10.5px] font-semibold">
+              <button type="button" id="btn_repeat_NONE" onclick="App.setModalRepeatType('NONE')" class="min-h-[44px] px-1 py-1 rounded-xl bg-[#3182F6] text-white font-bold shadow-sm leading-tight text-center active:scale-95 transition">반복 없음</button>
+              <button type="button" id="btn_repeat_MONTHLY" onclick="App.setModalRepeatType('MONTHLY')" class="min-h-[44px] px-1 py-1 rounded-xl text-[#4E5968] font-semibold leading-tight text-center active:scale-95 transition">매월</button>
+              <button type="button" id="btn_repeat_YEARLY_SOLAR" onclick="App.setModalRepeatType('YEARLY_SOLAR')" class="min-h-[44px] px-1 py-1 rounded-xl text-[#4E5968] font-semibold leading-tight text-center active:scale-95 transition">매년(양력)</button>
+              <button type="button" id="btn_repeat_YEARLY_LUNAR" onclick="App.setModalRepeatType('YEARLY_LUNAR')" class="min-h-[44px] px-1 py-1 rounded-xl text-[#4E5968] font-semibold leading-tight text-center active:scale-95 transition">매년(음력)</button>
             </div>
-            <div id="modal_repeat_hint" class="hidden text-[10.5px] font-medium text-[#3182F6] bg-[#E8F3FF] rounded-xl px-2.5 py-1.5 leading-snug"></div>
-            <div id="modal_lunar_repeat_box" class="hidden bg-white border border-[#E5E8EB] rounded-xl p-2.5 space-y-1.5">
+            <div id="modal_repeat_hint" class="hidden text-[10.5px] font-semibold text-[#1D4ED8] bg-[#DBEAFE] rounded-xl px-2.5 py-1.5 leading-snug"></div>
+            <div id="modal_lunar_repeat_box" class="hidden bg-white border border-[#CBD5E1] rounded-xl p-2.5 space-y-1.5">
               <div class="grid grid-cols-2 gap-1.5 text-xs">
-                <label class="flex items-center gap-1 bg-[#F9FAFB] border border-[#E5E8EB] rounded-xl px-2.5 min-h-[44px]">
+                <label class="flex items-center gap-1 bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl px-2.5 min-h-[44px]">
                   <span class="text-[10.5px] font-semibold text-[#4E5968] shrink-0">음력 월</span>
                   <input type="number" id="modal_lunar_month" min="1" max="12" inputmode="numeric" oninput="App.onModalLunarInput()" class="w-full text-right font-bold text-[#191F28] bg-transparent outline-none tnum">
                 </label>
-                <label class="flex items-center gap-1 bg-[#F9FAFB] border border-[#E5E8EB] rounded-xl px-2.5 min-h-[44px]">
+                <label class="flex items-center gap-1 bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl px-2.5 min-h-[44px]">
                   <span class="text-[10.5px] font-semibold text-[#4E5968] shrink-0">음력 일</span>
                   <input type="number" id="modal_lunar_day" min="1" max="30" inputmode="numeric" oninput="App.onModalLunarInput()" class="w-full text-right font-bold text-[#191F28] bg-transparent outline-none tnum">
                 </label>
               </div>
-              <div id="modal_lunar_repeat_hint" class="text-[10.5px] font-medium text-[#3182F6] px-0.5 leading-snug">매년 음력 1월 1일에 자동 표시 (평달 기준)</div>
+              <div id="modal_lunar_repeat_hint" class="text-[10.5px] font-semibold text-[#6D28D9] px-0.5 leading-snug">매년 음력 1월 1일에 자동 표시 (평달 기준)</div>
             </div>
-            <textarea id="modal_memo_input" rows="2" oninput="App.updateModalMemoColorPreview()" placeholder="일상 메모 입력 (엔터로 새 색상박스 구분)" class="w-full p-2.5 rounded-xl border border-[#E5E8EB] bg-white font-semibold text-[#191F28] text-xs box-border transition-colors focus:outline-none resize-none"></textarea>
-            <button type="button" onclick="App.saveMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-[#3182F6] text-white font-semibold text-xs active:scale-95 transition">메모 저장하기</button>
+            <textarea id="modal_memo_input" rows="2" oninput="App.updateModalMemoColorPreview()" placeholder="일상 메모 입력 (엔터로 새 색상박스 구분)" class="w-full p-2.5 rounded-xl border border-[#CBD5E1] bg-white font-semibold text-[#191F28] text-xs box-border transition-colors focus:outline-none resize-none"></textarea>
+            <button type="button" onclick="App.saveMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-[#3182F6] text-white font-bold shadow-sm text-xs active:scale-95 transition">메모 저장하기</button>
           </div>
 
           <!-- 2. 급여뷰 전용 공제 메모 & 금액 직접 입력 -->
           <div class="fintech-section p-3 space-y-2 w-full box-border">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-[#191F28] text-[12.5px] truncate">급여 공제 메모 · 금액 <span class="text-[10px] font-medium text-[#8B95A1]">(예상 세후 차감)</span></span>
-              <button type="button" onclick="App.clearPayMemoOnly()" class="px-2 py-1 rounded-lg bg-white border border-[#E5E8EB] text-[10.5px] font-semibold text-[#F04452] shrink-0 active:scale-95 transition">공제삭제</button>
+              <button type="button" onclick="App.clearPayMemoOnly()" class="px-2.5 py-1 rounded-lg bg-white border border-[#FDA4AF] shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[10.5px] font-semibold text-[#E11D48] hover:bg-[#FFF1F2] shrink-0 active:scale-95 transition">공제삭제</button>
             </div>
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-6">
-                <label class="text-[10px] font-medium text-[#4E5968] block mb-1">공제 사유 메모 (선택)</label>
+                <label class="text-[10px] font-semibold text-[#4E5968] block mb-1">공제 사유 메모 (선택)</label>
                 <input type="text" id="modal_pay_memo_input" placeholder="예: 경조금, 푸드코트" class="fintech-input w-full p-2 bg-white font-medium text-xs box-border">
               </div>
               <div class="col-span-6">
-                <label class="text-[10px] font-medium text-[#4E5968] block mb-1">차감할 금액 직접 입력</label>
+                <label class="text-[10px] font-semibold text-[#4E5968] block mb-1">차감할 금액 직접 입력</label>
                 <div class="relative">
-                  <input type="text" inputmode="numeric" autocomplete="off" id="modal_pay_ded_input" data-won-pad="pr-5" placeholder="예: 50,000원" oninput="App.formatMoneyInputEl(this)" class="fintech-input w-full p-2 bg-white font-bold text-right text-[#F04452] text-xs box-border tnum">
+                  <input type="text" inputmode="numeric" autocomplete="off" id="modal_pay_ded_input" data-won-pad="pr-5" placeholder="예: 50,000원" oninput="App.formatMoneyInputEl(this)" class="fintech-input w-full p-2 bg-white font-bold text-right text-[#E11D48] text-xs box-border tnum">
                   <span data-won-unit class="hidden pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-medium text-[#8B95A1]">원</span>
                 </div>
               </div>
             </div>
             <div class="grid grid-cols-4 gap-1 text-[10.5px] font-semibold">
-              <button type="button" onclick="App.addQuickPayDed(50000,'경조금')" class="py-1.5 rounded-lg bg-white border border-[#E5E8EB] text-[#4E5968] active:scale-95 transition">+5만(경조)</button>
-              <button type="button" onclick="App.addQuickPayDed(10000,'푸드코트')" class="py-1.5 rounded-lg bg-white border border-[#E5E8EB] text-[#4E5968] active:scale-95 transition">+1만(식대)</button>
-              <button type="button" onclick="App.addQuickPayDed(5000,'푸드코트')" class="py-1.5 rounded-lg bg-white border border-[#E5E8EB] text-[#4E5968] active:scale-95 transition">+5천</button>
-              <button type="button" onclick="App.setMoneyInputVal('modal_pay_ded_input','');" class="py-1.5 rounded-lg bg-[#F2F4F6] text-[#8B95A1] active:scale-95 transition">금액지움</button>
+              <button type="button" onclick="App.addQuickPayDed(50000,'경조금')" class="py-1.5 rounded-lg fintech-btn-sub active:scale-95 transition">+5만(경조)</button>
+              <button type="button" onclick="App.addQuickPayDed(10000,'푸드코트')" class="py-1.5 rounded-lg fintech-btn-sub active:scale-95 transition">+1만(식대)</button>
+              <button type="button" onclick="App.addQuickPayDed(5000,'푸드코트')" class="py-1.5 rounded-lg fintech-btn-sub active:scale-95 transition">+5천</button>
+              <button type="button" onclick="App.setMoneyInputVal('modal_pay_ded_input','');" class="py-1.5 rounded-lg fintech-btn-sub text-[#4E5968] active:scale-95 transition">금액지움</button>
             </div>
-            <button type="button" onclick="App.savePayMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-[#191F28] text-white font-semibold text-xs active:scale-95 transition">공제 · 메모 저장하기</button>
+            <button type="button" onclick="App.savePayMemoOnly()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-[#E11D48] text-white font-bold shadow-sm text-xs active:scale-95 transition">공제 · 메모 저장하기</button>
           </div>
 
           <!-- 특수 근태·휴일·공가·교육 50:50 2열 균등 정렬 -->
           <div class="grid grid-cols-2 gap-1.5">
             <input type="text" id="modal_comphol_name" maxlength="10" oninput="App.updateCompHolBtnLabel()" placeholder="휴일명(비우면 약정휴일)" class="fintech-input w-full h-10 px-2.5 bg-white font-medium text-[11px] box-border">
-            <button type="button" id="btn_company_holiday" onclick="App.toggleCompanyHoliday()" class="w-full h-10 px-2 rounded-xl border border-[#E5E8EB] bg-[#F9FAFB] text-[#191F28] font-semibold text-[11px] truncate box-border active:scale-95 transition">약정·임시휴일 지정</button>
-            <button type="button" id="btn_work_gongga" onclick="App.applyDay('GONGGA',0)" class="w-full h-10 px-2 rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] font-semibold text-[11px] truncate box-border active:scale-95 transition">유급공가 (검진·경조)</button>
-            <button type="button" id="btn_work_req_edu" onclick="App.applyDay('REQ_EDU',0)" class="w-full h-10 px-2 rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] font-semibold text-[11px] truncate box-border active:scale-95 transition">필수교육 (09~18시)</button>
+            <button type="button" id="btn_company_holiday" onclick="App.toggleCompanyHoliday()" class="w-full h-10 px-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 font-bold text-[11px] truncate box-border active:scale-95 transition">약정·임시휴일 지정</button>
+            <button type="button" id="btn_work_gongga" onclick="App.applyDay('GONGGA',0)" class="w-full h-10 px-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-800 font-bold text-[11px] truncate box-border active:scale-95 transition">유급공가 (검진·경조)</button>
+            <button type="button" id="btn_work_req_edu" onclick="App.applyDay('REQ_EDU',0)" class="w-full h-10 px-2 rounded-xl border border-teal-300 bg-teal-50 text-teal-800 font-bold text-[11px] truncate box-border active:scale-95 transition">필수교육 (09~18시)</button>
           </div>
 
           <div class="fintech-section p-3 w-full box-border space-y-2">
-            <div class="flex items-center justify-between gap-1"><span class="font-bold text-[#191F28] text-[12px]">주간특근 <span class="font-medium text-[#8B95A1] text-[10.5px]">(배지 초)</span></span><span class="text-[10px] font-medium text-[#8B95A1]">평일·주말 특근</span></div>
+            <div class="flex items-center justify-between gap-1"><span class="font-bold text-red-700 text-[12px]">주간특근 <span class="font-medium text-[#64748B] text-[10.5px]">(배지 초)</span></span><span class="text-[10px] font-medium text-[#64748B]">평일·주말 특근</span></div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" id="btn_hol_day_12" onclick="App.applyDay('HOLIDAY',12,'DAY')" class="min-h-[40px] py-2 rounded-xl bg-white border border-[#E5E8EB] text-[#191F28] font-semibold active:scale-95 transition">주간 12h 특근</button>
-              <button type="button" id="btn_hol_day_8" onclick="App.applyDay('HOLIDAY',8,'DAY')" class="min-h-[40px] py-2 rounded-xl bg-white border border-[#E5E8EB] text-[#191F28] font-semibold active:scale-95 transition">주간 8h 특근</button>
+              <button type="button" id="btn_hol_day_12" onclick="App.applyDay('HOLIDAY',12,'DAY')" class="min-h-[44px] py-2 rounded-xl bg-red-50 border border-red-300 text-red-700 font-bold active:scale-95 transition">주간 12h 특근</button>
+              <button type="button" id="btn_hol_day_8" onclick="App.applyDay('HOLIDAY',8,'DAY')" class="min-h-[44px] py-2 rounded-xl bg-red-50 border border-red-300 text-red-700 font-bold active:scale-95 transition">주간 8h 특근</button>
             </div>
             <div id="modal_day_hol_btns" class="grid grid-cols-5 gap-1 text-[11px]"></div>
           </div>
 
           <div class="fintech-section p-3 w-full box-border space-y-2">
-            <div class="flex items-center justify-between gap-1"><span class="font-bold text-[#191F28] text-[12px]">야간특근 <span class="font-medium text-[#8B95A1] text-[10.5px]">(배지 야)</span></span><span class="text-[10px] font-medium text-[#8B95A1]">야간가산 포함</span></div>
+            <div class="flex items-center justify-between gap-1"><span class="font-bold text-purple-800 text-[12px]">야간특근 <span class="font-medium text-[#64748B] text-[10.5px]">(배지 야)</span></span><span class="text-[10px] font-medium text-[#64748B]">야간가산 포함</span></div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" id="btn_hol_night_12" onclick="App.applyDay('HOLIDAY',12,'NIGHT')" class="min-h-[40px] py-2 rounded-xl bg-white border border-[#E5E8EB] text-[#191F28] font-semibold active:scale-95 transition">야간 12h 특근</button>
-              <button type="button" id="btn_hol_night_8" onclick="App.applyDay('HOLIDAY',8,'NIGHT')" class="min-h-[40px] py-2 rounded-xl bg-white border border-[#E5E8EB] text-[#191F28] font-semibold active:scale-95 transition">야간 8h 특근</button>
+              <button type="button" id="btn_hol_night_12" onclick="App.applyDay('HOLIDAY',12,'NIGHT')" class="min-h-[44px] py-2 rounded-xl bg-purple-50 border border-purple-300 text-purple-800 font-bold active:scale-95 transition">야간 12h 특근</button>
+              <button type="button" id="btn_hol_night_8" onclick="App.applyDay('HOLIDAY',8,'NIGHT')" class="min-h-[44px] py-2 rounded-xl bg-purple-50 border border-purple-300 text-purple-800 font-bold active:scale-95 transition">야간 8h 특근</button>
             </div>
             <div id="modal_night_hol_btns" class="grid grid-cols-5 gap-1 text-[11px]"></div>
           </div>
 
           <div class="grid grid-cols-2 gap-2 w-full box-border">
-            <div class="fintech-section p-2.5 min-w-0"><span class="font-bold text-[#191F28] block mb-1.5 text-[11.5px]">일반잔업 (1.5배)</span><div id="modal_ot_btns" class="grid grid-cols-3 gap-1"></div></div>
-            <div class="fintech-section p-2.5 min-w-0"><span class="font-bold text-[#191F28] block mb-1.5 text-[11.5px]">야간잔업 (2.0배)</span><div id="modal_night_ot_btns" class="grid grid-cols-3 gap-1"></div></div>
+            <div class="fintech-section p-2.5 min-w-0"><span class="font-bold text-blue-700 block mb-1.5 text-[11.5px]">일반잔업 (1.5배)</span><div id="modal_ot_btns" class="grid grid-cols-3 gap-1"></div></div>
+            <div class="fintech-section p-2.5 min-w-0"><span class="font-bold text-indigo-700 block mb-1.5 text-[11.5px]">야간잔업 (2.0배)</span><div id="modal_night_ot_btns" class="grid grid-cols-3 gap-1"></div></div>
           </div>
 
           <div class="fintech-section p-3 space-y-2 w-full box-border">
-            <div class="flex items-center justify-between gap-1"><span class="font-bold text-[#191F28] text-[12px]">시간차 · 반차 · 연차 휴가</span><span class="text-[10px] font-semibold bg-[#E6F8F0] text-[#00B26F] px-2 py-0.5 rounded-full">1h = 0.125일</span></div>
-            <div id="modal_leave_SubInfo" class="text-[10.5px] font-medium text-[#4E5968] bg-white px-2.5 py-1.5 rounded-xl border border-[#EEF1F4] truncate">초·중반조: 시간차 사용 시 급여차감 0원</div>
+            <div class="flex items-center justify-between gap-1"><span class="font-bold text-emerald-800 text-[12px]">시간차 · 반차 · 연차 휴가</span><span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">1h = 0.125일</span></div>
+            <div id="modal_leave_SubInfo" class="text-[10.5px] font-medium text-[#4E5968] bg-white px-2.5 py-1.5 rounded-xl border border-[#CBD5E1] truncate">초·중반조: 시간차 사용 시 급여차감 0원</div>
             <div id="modal_leave_btns" class="grid grid-cols-4 gap-1 text-[10.5px]"></div>
           </div>
 
-          <button type="button" onclick="App.applyDay('DEFAULT',0)" class="min-h-[44px] w-full py-2.5 rounded-xl bg-[#F2F4F6] text-[#4E5968] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition">
+          <button type="button" onclick="App.applyDay('DEFAULT',0)" class="min-h-[44px] w-full py-2.5 rounded-xl fintech-btn-sub font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             <span>당일 근무 설정 초기화 (기본 근무로 복구)</span>
           </button>
@@ -939,8 +943,8 @@
         </div>
         <p id="confirm_modal_message" class="text-[12.5px] font-medium text-[#4E5968] leading-relaxed whitespace-pre-line break-keep"></p>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" id="confirm_modal_cancel" onclick="App.resolveConfirmModal(false)" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#F2F4F6] text-[#4E5968] font-semibold text-xs active:scale-95 transition">취소</button>
-          <button type="button" id="confirm_modal_ok" onclick="App.resolveConfirmModal(true)" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#F04452] text-white font-semibold text-xs active:scale-95 transition">확인</button>
+          <button type="button" id="confirm_modal_cancel" onclick="App.resolveConfirmModal(false)" class="min-h-[44px] py-2.5 px-3 rounded-xl fintech-btn-sub font-semibold text-xs active:scale-95 transition">취소</button>
+          <button type="button" id="confirm_modal_ok" onclick="App.resolveConfirmModal(true)" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#E11D48] text-white font-bold shadow-sm text-xs active:scale-95 transition">확인</button>
         </div>
       </div>
     </div>
