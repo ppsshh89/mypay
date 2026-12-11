@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#090a0f">
-  <link rel="icon" type="image/jpeg" href="./icon.jpg">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <title>달력 메모 위젯</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -213,9 +213,11 @@
     };
 
     const WidgetApp = {
-      STORAGE_KEY: 'LGES_FINAL_APP_V4',
+      STORAGE_KEY: 'SMART_PAY_APP_V1',
+      LEGACY_STORAGE_KEY: 'LGES_FINAL_APP_V4',
       WIDGET_MODE_KEY: 'LGES_WIDGET_VIEW_MODE',
-      GIST_FILENAME: 'lges_pay_backup.json',
+      GIST_FILENAME: 'smart_pay_backup.json',
+      LEGACY_GIST_FILENAME: 'lges_pay_backup.json',
       ANCHOR_MONDAY: new Date(2026, 9, 19, 12, 0, 0),
       SHIFT_ORDER: ['EARLY', 'NIGHT', 'MID'],
       SHIFT_CHAR: { EARLY: '초', NIGHT: '야', MID: '중', OFF: '휴' },
@@ -241,7 +243,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const urlKey = urlParams.get('key') || urlParams.get('token');
 
-        const localRaw = localStorage.getItem(this.STORAGE_KEY);
+        const localRaw = localStorage.getItem(this.STORAGE_KEY) || localStorage.getItem(this.LEGACY_STORAGE_KEY);
         if (localRaw) {
           try { this.applyPayload(JSON.parse(localRaw)); } catch (e) {}
         }
@@ -317,13 +319,19 @@
         };
       },
 
+      activeGistFile: null,
+
       async findGistId() {
         if (this.ghGistId) return this.ghGistId;
         const res = await fetch(`https://api.github.com/gists?per_page=100&_t=${Date.now()}`, { headers: this.getHeaders(), cache: 'no-store' });
         if (!res.ok) throw new Error('Gist 조회 실패');
         const list = await res.json();
-        const found = list.find(g => g.files && g.files[this.GIST_FILENAME]);
-        if (found) { this.ghGistId = found.id; return found.id; }
+        const found = list.find(g => g.files && (g.files[this.GIST_FILENAME] || g.files[this.LEGACY_GIST_FILENAME]));
+        if (found) {
+          this.ghGistId = found.id;
+          this.activeGistFile = found.files[this.GIST_FILENAME] ? this.GIST_FILENAME : this.LEGACY_GIST_FILENAME;
+          return found.id;
+        }
         return null;
       },
 
@@ -340,7 +348,9 @@
           const res = await fetch(`https://api.github.com/gists/${gistId}?_t=${Date.now()}`, { headers: this.getHeaders(), cache: 'no-store' });
           if (!res.ok) throw new Error('로드 실패');
           const data = await res.json();
-          const content = data.files?.[this.GIST_FILENAME]?.content;
+          const fObj = data.files?.[this.GIST_FILENAME] || data.files?.[this.LEGACY_GIST_FILENAME];
+          if (fObj) this.activeGistFile = data.files?.[this.GIST_FILENAME] ? this.GIST_FILENAME : this.LEGACY_GIST_FILENAME;
+          const content = fObj?.content;
           if (content) {
             this.applyPayload(JSON.parse(content));
             this.saveLocal();
@@ -360,10 +370,11 @@
           if (!gistId) return;
           const exportData = { ...this.fullPayloadCache, records: this.records };
           delete exportData.ghToken;
+          const targetFile = this.activeGistFile || this.GIST_FILENAME;
           await fetch(`https://api.github.com/gists/${gistId}`, {
             method: 'PATCH',
             headers: { ...this.getHeaders(), 'Content-Type': 'application/json' },
-            body: JSON.stringify({ files: { [this.GIST_FILENAME]: { content: JSON.stringify(exportData, null, 2) } } })
+            body: JSON.stringify({ files: { [targetFile]: { content: JSON.stringify(exportData, null, 2) } } })
           });
         } catch (e) {}
       },
@@ -464,7 +475,7 @@
         return list;
       },
 
-      escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m])); },
+      escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); },
 
       render() {
         const now = new Date();
